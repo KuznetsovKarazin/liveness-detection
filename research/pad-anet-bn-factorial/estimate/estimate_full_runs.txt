@@ -1,0 +1,85 @@
+# macOS, Python 3.11.16, started 2026-11-28 18:35 CET; from the root of this folder; no data read, only the two public files below
+# SHA-256 663de329cbdd05c87b268f8fabb31bcafcc4e17ba224ead5716aa94caba624ae  estimate/estimate_full_runs.py
+# SHA-256 f665f4c4cd1377b838bd504d70151cdccf8c488cb2da2f9c345cccdb6e23af73  runs/20261128-ANETBN2X2-pilot-33d5d8e/public/timing.csv
+# SHA-256 2a2024955fda06e53fa4103bdb2b04e169ac63afd48070423c7cfd7844312d43  runs/20261128-ANETBN2X2-pilot-33d5d8e/status.json
+# command: python -I -B estimate/estimate_full_runs.py
+rows of timing.csv of 20261128-ANETBN2X2-pilot-33d5d8e for the views, each cell or control and each unit (wall s | CPU s):
+  fold1 | views | (views) | 29.6 | 65.0
+  v1-p4_AttackNetV1_fold1_seed42 | E00 | (re-estimation) | 25.6 | 170.4
+  v1-p4_AttackNetV1_fold1_seed42 | E00 chain | (control) | 28.8 | 194.3
+  v1-p4_AttackNetV1_fold1_seed42 | E10 | (cell) | 420.1 | 2005.5
+  v1-p4_AttackNetV1_fold1_seed42 | E01 | (cell) | 321.4 | 1715.9
+  v1-p4_AttackNetV1_fold1_seed42 | E11 | (cell) | 388.0 | 1770.3
+  v1-p4_AttackNetV1_fold1_seed42 | E01 explicit | (control) | 70.3 | 285.7
+  v1-p4_AttackNetV1_fold1_seed42 | E11 explicit | (control) | 95.5 | 289.5
+  v1-p4_AttackNetV1_fold1_seed42 | E10 101-104 | (cell) | 180.7 | 1015.5
+  v1-p4_AttackNetV1_fold1_seed42 | E10 105-108 | (cell) | 180.9 | 1020.9
+  v1-p4_AttackNetV1_fold1_seed42 | E01 101-104 | (cell) | 169.8 | 917.3
+  v1-p4_AttackNetV1_fold1_seed42 | E01 105-108 | (cell) | 165.3 | 897.3
+  v1-p4_AttackNetV1_fold1_seed42 | E11 101-104 | (cell) | 181.7 | 924.2
+  v1-p4_AttackNetV1_fold1_seed42 | E11 105-108 | (cell) | 186.9 | 905.4
+  v1-p4_AttackNetV1_fold1_seed42 | E11 repeat | (cell) | 378.1 | 1735.8
+  v1-p4_AttackNetV1_fold1_seed42 | (unit) | (unit) | 2813.1 | 13973.1
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E00 | (re-estimation) | 26.9 | 176.8
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E00 chain | (control) | 28.6 | 191.9
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E10 | (cell) | 411.6 | 1977.6
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E01 | (cell) | 325.9 | 1736.8
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E11 | (cell) | 383.1 | 1749.8
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E01 explicit | (control) | 70.7 | 286.0
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E11 explicit | (control) | 94.9 | 289.1
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E10 101-104 | (cell) | 178.3 | 1018.8
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E10 105-108 | (cell) | 186.4 | 1027.2
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E01 101-104 | (cell) | 170.2 | 916.5
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E01 105-108 | (cell) | 167.5 | 905.2
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E11 101-104 | (cell) | 179.9 | 912.9
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E11 105-108 | (cell) | 185.2 | 907.4
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | E11 repeat | (cell) | 378.7 | 1730.6
+  v2_1-p4_AttackNetV2_1_fold1_seed42 | (unit) | (unit) | 2808.6 | 13952.5
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E00 | (re-estimation) | 23.1 | 157.5
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E00 chain | (control) | 24.4 | 170.0
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E10 | (cell) | 362.9 | 1754.8
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E01 | (cell) | 249.7 | 1475.7
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E11 | (cell) | 309.9 | 1509.3
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E01 explicit | (control) | 60.0 | 271.2
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E11 explicit | (control) | 85.2 | 271.3
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E10 101-104 | (cell) | 152.4 | 894.6
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E10 105-108 | (cell) | 151.4 | 896.8
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E01 101-104 | (cell) | 125.8 | 756.9
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E01 105-108 | (cell) | 125.5 | 756.1
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E11 101-104 | (cell) | 138.9 | 759.0
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E11 105-108 | (cell) | 137.9 | 767.6
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | E11 repeat | (cell) | 301.0 | 1499.1
+  v2_2-p4_AttackNetV2_2_fold1_seed42 | (unit) | (unit) | 2265.0 | 12047.4
+
+measured in 20261128-ANETBN2X2-pilot-33d5d8e (timing.csv, status.json):
+  wall: views of one fold 29.6 s; outside the units and the views 6.7 s; run total 7922.9 s
+  wall: AttackNetV1 unit 2813.1 s, of which explicit duplicates 165.7 s, Monte Carlo halves 1065.2 s, repetition of E11 378.1 s
+  wall: AttackNetV2_1 unit 2808.6 s, of which explicit duplicates 165.6 s, Monte Carlo halves 1067.5 s, repetition of E11 378.7 s
+  wall: AttackNetV2_2 unit 2265.0 s, of which explicit duplicates 145.2 s, Monte Carlo halves 831.8 s, repetition of E11 301.0 s
+  CPU: views of one fold 65.0 s; outside the units and the views 5.9 s; run total 40043.9 s
+  CPU: AttackNetV1 unit 13973.1 s, of which explicit duplicates 575.2 s, Monte Carlo halves 5680.7 s, repetition of E11 1735.8 s
+  CPU: AttackNetV2_1 unit 13952.5 s, of which explicit duplicates 575.1 s, Monte Carlo halves 5688.0 s, repetition of E11 1730.6 s
+  CPU: AttackNetV2_2 unit 12047.4 s, of which explicit duplicates 542.5 s, Monte Carlo halves 4831.0 s, repetition of E11 1499.1 s
+
+unit costs used (wall s): network, first unit or not, duplicates, halves, repetition
+  p4-36: AttackNetV1, first unit x 1: duplicates yes, halves yes, repetition yes: 2813.1 s each
+  p4-36: AttackNetV1, other units x 11: duplicates no, halves yes, repetition no: 2269.2 s each
+  p4-36: AttackNetV2_1, first unit x 1: duplicates yes, halves yes, repetition yes: 2808.6 s each
+  p4-36: AttackNetV2_1, other units x 11: duplicates no, halves yes, repetition no: 2264.3 s each
+  p4-36: AttackNetV2_2, first unit x 1: duplicates yes, halves yes, repetition yes: 2265.0 s each
+  p4-36: AttackNetV2_2, other units x 11: duplicates no, halves yes, repetition no: 1818.7 s each
+  p12-36: AttackNetV1, first unit x 1: duplicates yes, halves no, repetition yes: 1747.8 s each
+  p12-36: AttackNetV1, other units x 11: duplicates no, halves no, repetition no: 1204.0 s each
+  p12-36: AttackNetV2_1, first unit x 1: duplicates yes, halves no, repetition yes: 1741.0 s each
+  p12-36: AttackNetV2_1, other units x 11: duplicates no, halves no, repetition no: 1196.8 s each
+  p12-36: AttackNetV2_2, first unit x 1: duplicates yes, halves no, repetition yes: 1433.1 s each
+  p12-36: AttackNetV2_2, other units x 11: duplicates no, halves no, repetition no: 986.9 s each
+
+scope | folds | wall s | wall h | wall min | cap min | wall / cap | CPU s | CPU h | synthetic estimate s (NOTE.md §3) | wall / synthetic
+pilot | 1 | 7922.9 | 2.20 | 132.0 | 220 | 0.600 | 40043.9 | 11.12 | 6552 | 1.209
+p4-36 | 4 | 77886.8 | 21.64 | 1298.1 | 2180 | 0.595 | 406700.7 | 112.97 | 65218 | 1.194
+p12-36 | 4 | 42311.6 | 11.75 | 705.2 | 1140 | 0.619 | 212304.7 | 58.97 | 34024 | 1.244
+
+check: the pilot recomposed from its parts is 7922.9 s against the measured 7922.9 s
+p4-36 + p12-36: 120198.4 s wall (33.39 h)
+exit 0

@@ -1,0 +1,683 @@
+{
+ "schema": "pad-anet-bn-factorial/1",
+ "run_id": "20261128-ANETBN2X2-pilot-33d5d8e",
+ "commit": "33d5d8e",
+ "dirty": false,
+ "config_sha256": "7096555839ae4edc91916e024c514bd4387c3917ed3570030a062c4e3ed931e9",
+ "command": "trial",
+ "command_line": "python -I -B scripts/pad_anet_bn_factorial.py trial --config delivery/anetbn2x2/pad_anet_bn_factorial.json --out-root results/anetbn2x2 --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": []
+ },
+ "status": "PASS",
+ "started": "2026-11-28T16:13:42+0100",
+ "finished": "2026-11-28T18:25:45+0100",
+ "wall_seconds": 7922.9,
+ "process_cpu_seconds": 40043.9,
+ "cap_minutes": 220,
+ "stopped": null,
+ "scope": {
+  "name": "pilot",
+  "units": [
+   "v1-p4_AttackNetV1_fold1_seed42",
+   "v2_1-p4_AttackNetV2_1_fold1_seed42",
+   "v2_2-p4_AttackNetV2_2_fold1_seed42"
+  ],
+  "rule": "the first position of each of the three runs at patience 4 in plan/run_order.csv and plan/run_matrix.csv (fold 1, seed 42), one checkpoint per network: the same neutral rule as the registered pilot, fixed before any outcome, not chosen on results; the trial is followed by the separate registration of the extension (code, configuration and measured time), then by the complete runs p4-36 and p12-36 on fitting/dev, then by the test",
+  "report_cell_metrics": true
+ },
+ "complete_units": 3,
+ "peak_rss_gb": 6.694,
+ "controls": [
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5808038711547852, \"threshold_eer_reference\": 0.5808038711547852, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7235851287841797, \"threshold_eer_reference\": 0.7235851287841797, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7235851287841797, \"threshold_eer_reference\": 0.7235851287841797, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"ca17bc0a235d6ba136e45341814916570bec0ef8aff50213be8bdf65d1408fd1\", \"unchanged\": true, \"checkpoint_sha256\": \"78b11f06a4398dfac1b4a70edadf1d58b5a62b038c8d501f167d87300d6ba3d6\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1659865826368332, \"threshold_eer_reference\": 0.1659865826368332, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6986560821533203, \"threshold_eer_reference\": 0.6986560821533203, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6986560821533203, \"threshold_eer_reference\": 0.6986560821533203, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"0fabdb157bfc549f66e0db9408fde1867f6d4afced8a7d83f8757b3662971033\", \"unchanged\": true, \"checkpoint_sha256\": \"3c4414067811320c01f5469437ff69c3284252c3c4e14b1442f4fc13ead7150c\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.20843079686164856, \"threshold_eer_reference\": 0.20843079686164856, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5668714642524719, \"threshold_eer_reference\": 0.5668714642524719, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5668714642524719, \"threshold_eer_reference\": 0.5668714642524719, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"e6137f6192fbf2fdcbc041e7127d065bbf01c8cbe5a8ca87cb369d2486058b81\", \"unchanged\": true, \"checkpoint_sha256\": \"2de64581c1edbdafbf130c826e51cdabdee2a084e0c8fdf37ad1731f8207be61\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ]
+ ],
+ "timing_units": [
+  {
+   "unit": "v1-p4_AttackNetV1_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T16:14:18+0100",
+   "finished": "2026-11-28T17:01:11+0100",
+   "wall_seconds": 2813.08,
+   "process_cpu_seconds": 13973.08
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T17:01:11+0100",
+   "finished": "2026-11-28T17:48:00+0100",
+   "wall_seconds": 2808.578,
+   "process_cpu_seconds": 13952.5
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T17:48:00+0100",
+   "finished": "2026-11-28T18:25:45+0100",
+   "wall_seconds": 2264.952,
+   "process_cpu_seconds": 12047.44
+  }
+ ],
+ "machine": {
+  "processor": "Apple M5 Pro",
+  "core_levels": [
+   {
+    "name": "Super",
+    "physical_cores": 5
+   },
+   {
+    "name": "Performance",
+    "physical_cores": 10
+   }
+  ],
+  "ram_gb": 24.0,
+  "os": "macOS 27.2.1",
+  "logical_cpus": 15,
+  "architecture": "arm64"
+ },
+ "environment": {
+  "python": "3.11.16",
+  "numpy": "1.26.4",
+  "platform": "darwin",
+  "tensorflow": "2.15.0",
+  "tensorflow-metal": "1.1.0",
+  "keras": "2.15.0",
+  "opencv": "4.11.0",
+  "tensorflow_installed": "2.15.0"
+ },
+ "machine_rule": {
+  "trial_run": "20261122-ANETTRIAL-a951ed0",
+  "machine": {
+   "processor": {
+    "trial": "Apple M5 Pro",
+    "now": "Apple M5 Pro",
+    "equal": true
+   },
+   "core_levels": {
+    "trial": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "now": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "equal": true
+   },
+   "ram_gb": {
+    "trial": 24.0,
+    "now": 24.0,
+    "equal": true
+   },
+   "os": {
+    "trial": "macOS 27.2.1",
+    "now": "macOS 27.2.1",
+    "equal": true
+   },
+   "logical_cpus": {
+    "trial": 15,
+    "now": 15,
+    "equal": true
+   },
+   "architecture": {
+    "trial": "arm64",
+    "now": "arm64",
+    "equal": true
+   }
+  },
+  "versions": {
+   "python": {
+    "trial": "3.11.16",
+    "now": "3.11.16",
+    "equal": true
+   },
+   "numpy": {
+    "trial": "1.26.4",
+    "now": "1.26.4",
+    "equal": true
+   },
+   "tensorflow_installed": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "keras": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "platform": {
+    "trial": "darwin",
+    "now": "darwin",
+    "equal": true
+   }
+  },
+  "equal": true
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "threads_rule": {
+  "fields": {
+   "requested": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "effective": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "environment": {
+    "trial": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "now": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "equal": true
+   },
+   "set_by_this_runner": {
+    "trial": true,
+    "now": true,
+    "equal": true
+   }
+  },
+  "equal": true,
+  "trial_run": "20261122-ANETTRIAL-a951ed0"
+ },
+ "code_sha256": {
+  "scripts/pad_anet_run.py": "b8229c231ddd9d54aa01ba9b7287f696009930243081787e9d7c2c2d9d38a3cc",
+  "scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+  "keras.src.layers.preprocessing.image_preprocessing": "f388f243a3ff77377bb06ba248ddba6a0728a18654761823f002096df376b306",
+  "scripts/pad_anet_bn_factorial.py": "b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb"
+ },
+ "recipe": {
+  "operations": [
+   "RandomFlip",
+   "RandomRotation",
+   "RandomZoom",
+   "RandomTranslation",
+   "RandomBrightness",
+   "RandomContrast",
+   "GaussianNoise"
+  ],
+  "divisions_by_255": 1,
+  "applied_with_training_true": true
+ },
+ "views": {
+  "fold1": {
+   "min": -0.11406612396240234,
+   "max": 1.1861931085586548,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  }
+ },
+ "parent_runs": {
+  "anet_v1_p4": {
+   "run_id": "20261122-ANETRUN-v1-p4-b8e0b3c",
+   "status_sha256": "ff043d44dc8e9c9ae88fababcfdc83f06c6e86b67af8b2bf741cc63823109cd2",
+   "restricted_sha256sums_sha256": "ed3ddbc0e46581a23bb21bfe161c6a6647d643e6ad11eb1405ffe5ad04850ce5"
+  },
+  "anet_v2_1_p4": {
+   "run_id": "20261122-ANETRUN-v2_1-p4-9dfca6b",
+   "status_sha256": "9772afac352235d318384f81cf5890cef389c3c528c553d09403796858710921",
+   "restricted_sha256sums_sha256": "274be4e3461aabfc545da405f7df471d65ab09f0cefac66f78d9cce4a3abb05d"
+  },
+  "anet_v2_2_p4": {
+   "run_id": "20261122-ANETRUN-v2_2-p4-bd28e4b",
+   "status_sha256": "e999c1c57a7c1ef14d9a16b22739e49c4135bed396845e5804c17a10be0fd30b",
+   "restricted_sha256sums_sha256": "cff7598f1c7010f5fe18e14332008ae909f7e7ccd8652c41faac808b87238b02"
+  },
+  "anet_v1_p12": {
+   "run_id": "20261123-ANETRUN-v1-p12-1ef418b",
+   "status_sha256": "755c7ddb2c4a1e03b8f74d9cd3b94a82fba8770fae87c78b850dd8205b2d75ef",
+   "restricted_sha256sums_sha256": "18fb2213cbe58d12ca5f6e80c80323b38073131892be138ab4170faaa3c7043b"
+  },
+  "anet_v2_1_p12": {
+   "run_id": "20261123-ANETRUN-v2_1-p12-903e3c9",
+   "status_sha256": "77b3c6f8d6d61494094fe1ce71a494ff3c1518f3ae7e5976866cc00149139a2c",
+   "restricted_sha256sums_sha256": "f4360f854b97aec2bc4128af21792e3112b9fd430f31c164ad4c820eb75901af"
+  },
+  "anet_v2_2_p12": {
+   "run_id": "20261123-ANETRUN-v2_2-p12-b5c214a",
+   "status_sha256": "a58448f12dc4a0e25352d24bb8ccb6edc08052faec07240986a1c01b48cac0ec",
+   "restricted_sha256sums_sha256": "e634b8eee216145e50f1c16637793076406dd6dfe1de2e96dc001429adacfa31"
+  }
+ },
+ "inputs_sha256": {
+  "comparison": "6f5297d08d4913ff8e84127c6c0e0852bc1fbecc3a821065a3d3290f242fea66",
+  "package_sums": "4e5fde80df4abe95cef56a9904608781b3fcded3f81ea2750a9057236581240b",
+  "trial_status": "5f696a58dcbe260148f02295dd39897b60ff3519e4ca5cd81e7dc7d27152ce2c",
+  "trial_json": "8f6724517ae846778d74fa284a919321ddf5c2d007266e4599f0bb2a7a222e1a",
+  "run_matrix": "95bcadb1a757f8178b8f1de4384f21eaf7f894cc0148c5e7338876c45c9b8874",
+  "run_order": "6df598392d9fa1eb60f402cae29473bdaf9cfa44a0edbcc94b42713c90ee6450",
+  "run_caps": "a9d9ba28d8131a44ab6f5849f71d5c2a3753bae1220ad88b4fe466a23603de98",
+  "bn_recalibration_config": "d97e2e7497fb038708f09613bab6b8602ddac53976a31d84f8771c87c3d52865",
+  "configuration": "7096555839ae4edc91916e024c514bd4387c3917ed3570030a062c4e3ed931e9",
+  "anetrun_configuration": "44b4deee427fa0ffa100feaa12eebb54614b5694c8132e64d4b887a1d86bca8d"
+ },
+ "test_read": "no test frame is assembled or evaluated and no test score or metric is read. check-inputs and trial read: this configuration; the registered engine scripts/pad_arch_bn_factorial.py (SHA-256, run with the declared substitutions); the configuration of the six ANETRUN runs (delivery/anetrun/pad_anet_run.json, pinned) and the files it pins that this command checks: the PR A configuration with what pad_anet_comparison.load_config reads (the C2 pre-registration and the configurations it pins, the PR #27 configuration), the code files, the status.json and trial.json of the official C5 trial with the PR A package SHA256SUMS, run_matrix.csv, run_order.csv and run_caps.csv by SHA-256 (not regenerated: their regeneration reads the public results of the C2 evaluation, which hold test metrics); the source of pad_anet_comparison.py (the augmentation recipe of anet_trainer, read with the AST) and of the Keras 2.15 preprocessing module (SHA-256); what pad_arch_comparison.load_inputs reads (the M2 manifests, the cache hashed whole, the extracted frames file loaded whole: both frame files also hold frames of the held-out subjects; the cells run, the folds run status, restricted SHA256SUMS and extracted_frames.csv, the LivenessNet architecture file, the status and restricted SHA256SUMS of the two accepted runs and one accepted card); of each ANETRUN run its status.json and restricted SHA256SUMS and, per unit of the scope, only <unit>.keras, <unit>_card.json, <unit>_bn_statistics.json, <unit>_dev_ordinary.csv and <unit>_dev_re-estimated.csv (development rows only). trial, in addition: the image arrays of the cache, loaded whole into the frame store, of which only the fitting and development frames of arm B are assembled (an explicit check refuses any other role). No command loads the fold schema (fold<k>_test.csv), opens a test score file or anything under results/archeval or results/aneteval or the other folders of read_guard.forbidden_paths (the delivery/ folders that hold test metrics): an audit hook on every Python open compares the opened file by identity and refuses the forbidden folders and names, any undeclared file under results/ and data/, and any file outside the repository other than the Python installation, the system folders, the temporary folder and the Keras configuration folder"
+}
