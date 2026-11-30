@@ -1,0 +1,268 @@
+{
+ "schema": "pad-bn-factorial-eval-config/1",
+ "task": "The evaluation on the NUAA test of the three new BN states (E10, E01, E11) of the registered 2x2 BN re-estimation (delivery/archbn2x2/NOTE.md, PR #43, and its extension to the three AttackNets, delivery/anetbn2x2/NOTE.md, PR #44): one file for the five networks and one evaluation; E00 from the test scores of the evaluations 20261121-ARCHEVAL-332fbdf and 20261124-ANETEVAL-7c22b1a; the registered analysis of NOTE.md §6 and of the extension note §5 points 1-3",
+ "authorisation": "the code and this configuration are published before any test score of the new states is computed (extension note §5 point 4); evaluate refuses to start without the registration record of PRs #43 and #44 and is passed --i-am-authorized once, after the publication",
+ "operations": "after PRs #43 and #44 are merged: delivery/bn2x2eval/make_record.py --public-clone <folder> --branch research/pad-2026 writes delivery/bn2x2eval/registration_record.json (no path in it); commit; check-inputs and evaluate launched from a zsh with setopt nobgnice through delivery/bn2x2eval/launch.zsh (BN2X2EVAL_LOG_DIR=<a folder outside the repository> [BN2X2EVAL_ATTEMPT=1] nohup zsh delivery/bn2x2eval/launch.zsh check-inputs | evaluate > <a log file outside the repository> 2>&1 &), with the launch conditions of the 2x2 launcher; evaluate once; one heavy process at a time. make_config.py regenerated the configuration of each of the four complete runs with the registered make_config.py of its 2x2 (--scope of the run, --note of the registered note) and checked that its SHA-256 is the config_sha256 of the run's status.json",
+ "registration": {
+  "record": "delivery/bn2x2eval/registration_record.json",
+  "branch": "research/pad-2026",
+  "pull_requests": {
+   "43": {
+    "package": "research/pad-arch-bn-factorial",
+    "files": {
+     "livenesslab/delivery/archbn2x2/NOTE.md": "3b27c4995c0218910123dad2233b499331df2e97c8929de2333623d68b78c153",
+     "livenesslab/delivery/archbn2x2/pad_arch_bn_factorial.json": "387e60764ba99a13d7cc155a489ae89c661a33889403d13ca9130bbc87cd1b7f",
+     "livenesslab/scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+     "runs/20261124-ARCHBN2X2-pilot-6c4d6d8/status.json": "13756e1f75088c3d2ef9f1f41ab05321490c0082c644a627c495fbd264a9a0b2"
+    },
+    "configuration_sha256": "387e60764ba99a13d7cc155a489ae89c661a33889403d13ca9130bbc87cd1b7f",
+    "trial": {
+     "run_id": "20261124-ARCHBN2X2-pilot-6c4d6d8",
+     "status": "PASS",
+     "status_sha256": "13756e1f75088c3d2ef9f1f41ab05321490c0082c644a627c495fbd264a9a0b2"
+    },
+    "head_commit": "6695b29919d4400acd004193915d5cfaf62a0036"
+   },
+   "44": {
+    "package": "research/pad-anet-bn-factorial",
+    "files": {
+     "livenesslab/delivery/anetbn2x2/NOTE.md": "57bb9b1005cf01ac3ca48c588c6cf454dae1e987a4ee71d39a24b1624307137c",
+     "livenesslab/delivery/anetbn2x2/pad_anet_bn_factorial.json": "7096555839ae4edc91916e024c514bd4387c3917ed3570030a062c4e3ed931e9",
+     "livenesslab/scripts/pad_anet_bn_factorial.py": "b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb",
+     "livenesslab/scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+     "runs/20261128-ANETBN2X2-pilot-33d5d8e/status.json": "2a2024955fda06e53fa4103bdb2b04e169ac63afd48070423c7cfd7844312d43"
+    },
+    "configuration_sha256": "7096555839ae4edc91916e024c514bd4387c3917ed3570030a062c4e3ed931e9",
+    "trial": {
+     "run_id": "20261128-ANETBN2X2-pilot-33d5d8e",
+     "status": "PASS",
+     "status_sha256": "2a2024955fda06e53fa4103bdb2b04e169ac63afd48070423c7cfd7844312d43"
+    },
+    "head_commit": "cca92eb7fd4d7b5b3049eacb35c544e9c4e2f8df"
+   }
+  }
+ },
+ "trials": {
+  "archbn2x2": {
+   "configuration": {
+    "path": "delivery/archbn2x2/pad_arch_bn_factorial.json",
+    "sha256": "ab7ab177f92379a369d5df5815df3aea10a414271297e78efe949ff3e199211e"
+   },
+   "runs": {
+    "4": {
+     "run_id": "20261127-ARCHBN2X2-p4-24-c9f9d70",
+     "folder": "results/archbn2x2/20261127-ARCHBN2X2-p4-24-c9f9d70",
+     "status_sha256": "0b6dda350cd90202b694b3995f6d7bd7e160d6b82f8c3b66db50f0f330f2e125",
+     "config_sha256": "f7a501e15d0508ab44d028e997d0b60afb26929812c4201d9cbdddce6bfc82e4",
+     "public_sha256sums_sha256": "641d3b48394b34c62f2c8c6725f98194a8d9df8df814ed3c1e098c7103f3e607",
+     "restricted_sha256sums_sha256": "8e278c0d52450159878739704c5a822566dcd5464882734e5c4d8f5fc790e61c"
+    },
+    "12": {
+     "run_id": "20261128-ARCHBN2X2-p12-24-19bcaef",
+     "folder": "results/archbn2x2/20261128-ARCHBN2X2-p12-24-19bcaef",
+     "status_sha256": "f00f4123e3e08385d48148a678f8433e43163c76f0171d6722120e4d445fbcab",
+     "config_sha256": "ab7ab177f92379a369d5df5815df3aea10a414271297e78efe949ff3e199211e",
+     "public_sha256sums_sha256": "a98b981cf4a685be3ad6d3f79f136cf9bf1c0c150e3a211fa7c4d9c29b500c29",
+     "restricted_sha256sums_sha256": "84bd2d705a5b4d37e681da3da2ae61b651826056d591b98c31f16e4538bb85e0"
+    }
+   }
+  },
+  "anetbn2x2": {
+   "configuration": {
+    "path": "delivery/anetbn2x2/pad_anet_bn_factorial.json",
+    "sha256": "8ba08266bdd0b5acf19ad5f82ecc98fcc1533bce119dcb30a63886b2e6979e24"
+   },
+   "runs": {
+    "4": {
+     "run_id": "20261128-ANETBN2X2-p4-36-1ad187d",
+     "folder": "results/anetbn2x2/20261128-ANETBN2X2-p4-36-1ad187d",
+     "status_sha256": "238df0c98eb75540da8204e11400ad99709cc1b3ae15a6d7d40253c0b25ba5e9",
+     "config_sha256": "8f221e6c7647c4439e99b96bc9ea58640306be411bad8838fbe11ed5660bbc2b",
+     "public_sha256sums_sha256": "dd9939f513b52dd774ec7237032ee90bc247a95bc711c0ac9214758541ad9a1a",
+     "restricted_sha256sums_sha256": "9e22a1ad7a6d526002b4d068ac3d6f9d10ccd300d148edec6c5477029b9d5542"
+    },
+    "12": {
+     "run_id": "20261129-ANETBN2X2-p12-36-25abf8f",
+     "folder": "results/anetbn2x2/20261129-ANETBN2X2-p12-36-25abf8f",
+     "status_sha256": "3e3ad444e1485f4612093df23e34d5980004b2f5fc37bfddc6f67cc8ba6529c7",
+     "config_sha256": "8ba08266bdd0b5acf19ad5f82ecc98fcc1533bce119dcb30a63886b2e6979e24",
+     "public_sha256sums_sha256": "1275d438010ce503e95e996f09654611f8a8b9155ac1ba79dece4d4a6d0e6208",
+     "restricted_sha256sums_sha256": "d8d8c8420a4e1ec8d5be3d50a0d7aef1a9ead3d2c27982c8d76c858c4fb23b53"
+    }
+   }
+  }
+ },
+ "evaluations": {
+  "archeval": {
+   "run_id": "20261121-ARCHEVAL-332fbdf",
+   "folder": "results/archeval/20261121-ARCHEVAL-332fbdf",
+   "status_sha256": "becb769ba5e20052b5194120370099d5338f3ea6c84460a7ab32b26b2d185fa5",
+   "public_sha256sums_sha256": "c8a5d339d73da3826e95620dad586015989461ffe04b1cd26bb8c9b2bb19ffeb",
+   "restricted_sha256sums_sha256": "d69c29e632a6fbe1cec42b166fa378e8ed38030353ae6c19c25ab7adbf0e42a7",
+   "units_sha256": "677f9ec889d417b52664f22f030e3920e034e3d3206d62a2a81b0ee0395adb86"
+  },
+  "aneteval": {
+   "run_id": "20261124-ANETEVAL-7c22b1a",
+   "folder": "results/aneteval/20261124-ANETEVAL-7c22b1a",
+   "status_sha256": "4a1a044fba7da7676b44b09e33da70985639a7764468c1026680ed86f2b0c18c",
+   "public_sha256sums_sha256": "1f6815b08c04b94f54f99863b260ffd16e86da8684a748d1c27e06403061a252",
+   "restricted_sha256sums_sha256": "95afed119e768d18f7bffef75fcc2538dac27fcf5085d4ccf342c69164941edb",
+   "units_sha256": "33a648f46d91d717f0f2a848f97c1981307085bb0f920e98b596235b6ffbce62"
+  }
+ },
+ "code": {
+  "scripts/pad_bn_factorial_definitions.py": "9a1eb2963e14a8fb134b33f31bcb93f8f5e448b6fee06833105d2830c63ba467",
+  "scripts/pad_anet_eval.py": "3892b1b2439cb02511dcd22fe91bfb4bcc6df76cb052e90af979fd9ecb27993e",
+  "scripts/pad_arch_eval.py": "645db0e5461cecf5f2dece4d7e86ec7bb0e5613710cfe360e6426b57565cd52d",
+  "scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+  "scripts/pad_anet_bn_factorial.py": "b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb",
+  "scripts/pad_arch_definitions.py": "7bef6b62c9df355ca9ce1eb971dea142825b5aebb48c313d45087cbb899b5bff",
+  "scripts/pad_anet_definitions.py": "8e17acd107ffc7e09072d81e6247fe2c476381dd1508673178d789a70f5531b5",
+  "scripts/pad_arch_run.py": "c79a8eb834a1bee1e467513cee5cc548321ab5e7c0be007a5f7ad6240b9d503a",
+  "scripts/pad_anet_run.py": "b8229c231ddd9d54aa01ba9b7287f696009930243081787e9d7c2c2d9d38a3cc",
+  "scripts/pad_anet_comparison.py": "4f6e4324bf6f4bf1971e6b8797e0763bfbb308fe792c11a35365da667b72cb10",
+  "scripts/pad_arch_comparison.py": "8f9a7c314acef2b6c00bd37b9d3089c94ea5c6acfc55b27b89ce8ddd6d8f7451",
+  "scripts/pad_arch_models.py": "72790b4fdc8a9f56e4ef5494c8f7fdd87cbfa3bf752eb471e531b524848a5832",
+  "scripts/pad_anet_models.py": "cbdc735b2fca528d776cf1dc846a0ffbf6db2af85f1f1e3715d4c7fa709f403b",
+  "scripts/nuaa_bn_recalibration.py": "8c228ef400f5ef4337612477b23113fb6b8cac5364a5ff026e2c0ac8096734f5",
+  "scripts/nuaa_bn_test.py": "909869a8b127ae96d0a184f6294ac1017bd28fbcec20c2d83355b9b370b7dfbb",
+  "scripts/nuaa_folds_run.py": "82fed566cfa8ac0b280b55edbf430e7051dff1ae83d17a902d78157f2c72ffb2",
+  "scripts/nuaa_session_ablation_run.py": "9c45255199b87a41126b77867d5bbcf0da6f6ecf1684bf8fdd89185f463a276e",
+  "scripts/m2_writers.py": "22760abc368dede3aa0a690a241f6622afe1ba586940422497db8a33994ee34a",
+  "scripts/path_guard.py": "e5fa9c835c23745ff932e157a44d3104eb9713d86bbdecc9cdbbd3caa7a7ee34"
+ },
+ "analysis": {
+  "threshold": 0.5,
+  "primary_patience": 4,
+  "metrics": [
+   "acer",
+   "apcer",
+   "bpcer"
+  ],
+  "draws": {
+   "seed": 20261122,
+   "size": 10000,
+   "identifiers": 16,
+   "quantiles": [
+    0.025,
+    0.975
+   ]
+  },
+  "rule": "registered NOTE.md §6.1 (effects A, D, I per unit, unweighted mean over the twelve units, all twelve reported), §6.2 (gaps ResNet-18 - LivenessNet and the three differences of the gaps), extension note §5 point 1 (the same gaps of each AttackNet against LivenessNet on the same unit; individual intervals, no correction for multiplicity, no gap against ResNet-18 or between two AttackNets), §6.3 (16 identifiers, the registered draws, valid draws metric by metric, 95% percentile interval, invalid draws counted), §6.4 last sentence (montecarlo_test), §6.5 (figure_data), §6.6; the same quantities and intervals, with the same draws, at patience 4 (primary) and at patience 12 (descriptive); threshold 0.5 only; percentage points; one file per registration (_arch: PR #43; _anet: PR #44, with the gaps of each AttackNet against LivenessNet)"
+ },
+ "tolerances": {
+  "dev_probability_max_abs_diff": 1e-05,
+  "dev_decisions_discordant": 0,
+  "rule": "registered S9: the dev scores of each new state within 1e-5 of those saved by the 2x2, 0 discordant decisions at 0.5, the frame identifiers equal row by row"
+ },
+ "monte_carlo": {
+  "runs": {
+   "archbn2x2": "p4-24",
+   "anetbn2x2": "p4-36"
+  },
+  "k_within": 2.0,
+  "rule": "registered NOTE.md §1 and §6.4: the Monte Carlo halves exist at patience 4 only, so the test effects at patience 4 are put next to the development scale s_MC and |H-bar| / 2 of the public montecarlo.csv of the patience-4 runs; a comparison across partitions, descriptive only"
+ },
+ "group_policy": "PROTOCOL §1 and NOTE.md §6.3: the question to the maintainers of the dataset is still open, so the 'no answer' branch holds: the 16 manifest identifiers (subject_id of the score rows), each in the test of one fold, and the limitation",
+ "attempt_rule": "a choice of the author, as in C5: --attempt N required, the last attempt + 1, a new attempt in a new folder",
+ "after_stop": "a choice of the author, as in C5: no automatic resume; an evaluation that stops keeps its folder and outcome; test_read_started is recorded in status.json (false at the start, rewritten true before the fold schema and any test frame); a new attempt after an attempt with test_read_started, or one left RUNNING, or with a non-empty restricted/, or an unreadable one, is a second reading of the test, refused unless --second-reading, given only after the outcome has been reported on the C2 card; after the reading of the test the restricted test scores already computed are kept, with their SHA256SUMS",
+ "dev_reproduction": "before any test frame: every new state (the 2x2 statistics installed on a copy of the parent checkpoint, only the moving tensors changed) scored on the dev of its fold and compared with the dev scores saved by the 2x2 (tolerances); one state out: MISMATCH, the test is not read",
+ "test": "after every dev reproduction and a re-verification: test_read_started written to status.json; the fold schema; per fold the test frames assembled once, equal row by row to those of every E00 file of the fold, and scored by the new states of the fold",
+ "non_finite_test": "as in C5: a new state with non-finite test scores is reported with the count of such frames; the evaluation stops before the analysis (outcome NON_FINITE_TEST, the restricted test scores kept in restricted/ with their SHA256SUMS, no public result)",
+ "cap": {
+  "hours": 3.0,
+  "unit": "hours of wall time (elapsed real time, not CPU time)",
+  "estimate": {
+   "sources": {
+    "archeval": {
+     "run_id": "20261121-ARCHEVAL-332fbdf",
+     "wall_seconds": 1847.6,
+     "model_states": 96,
+     "seconds_per_state": 19.245833333333334
+    },
+    "aneteval": {
+     "run_id": "20261124-ANETEVAL-7c22b1a",
+     "wall_seconds": 2259.2,
+     "model_states": 144,
+     "seconds_per_state": 15.688888888888888
+    }
+   },
+   "new_states": {
+    "archeval": 96,
+    "aneteval": 216
+   },
+   "estimate_seconds": 5236.4,
+   "estimate_hours": 1.455
+  },
+  "rule": "a choice of the author: about twice the estimate (estimate), rounded up to a multiple of 0.5 h; checked before the dev reproduction and the test scoring of each unit, before the test assembly of each fold and before the analysis; at the cap or by SIGUSR1: INCOMPLETE, no result"
+ },
+ "read_guard": {
+  "forbidden_paths": [
+   "delivery/pad-arch-eval-results",
+   "delivery/pad-attacknet-eval-results",
+   "delivery/pad-arch-score-results",
+   "delivery/pad-arch-session-results",
+   "delivery/pad-arch-eval-paper",
+   "delivery/pad-attacknet-eval-paper"
+  ],
+  "name_patterns_before_test": [
+   "fold[0-9]*_test.csv",
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "name_patterns_after_test": [
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "rule": "the rules of the guard of the 2x2 (pad_arch_bn_factorial.guard_problem, audit hook on every Python open, file identity): under results/ and data/ only the declared files and folders (those of the two 2x2 commands, the files of the four runs and of the two evaluations listed by the command, the evaluation folder); the forbidden folders; the four forbidden names of the 2x2 before test_read_started, the three of the test score files after it (when the fold schema folder and the schema configuration are added); one exact exception: the 120 declared E00 files, by file identity, and the files that the command writes in restricted/ of its own evaluation folder, by the identity of that folder and their names"
+ },
+ "outputs": {
+  "run": [
+   "status.json",
+   "run.log"
+  ],
+  "public": [
+   "results.json",
+   "report.md",
+   "effects_arch.csv",
+   "effects_anet.csv",
+   "gaps_arch.csv",
+   "gaps_anet.csv",
+   "units_arch.csv",
+   "units_anet.csv",
+   "montecarlo_test_arch.csv",
+   "montecarlo_test_anet.csv",
+   "figure_data_arch.csv",
+   "figure_data_anet.csv",
+   "reproduction_arch.csv",
+   "reproduction_anet.csv",
+   "one_class_arch.csv",
+   "one_class_anet.csv",
+   "controls.csv",
+   "SHA256SUMS"
+  ],
+  "restricted": [
+   "<unit>_test_scores.csv",
+   "identifier_counts.csv",
+   "SHA256SUMS"
+  ]
+ },
+ "choices_of_the_author": {
+  "one_file": "a choice of the author: one file and one evaluation for the five networks (the file written for the two networks, extended)",
+  "states_computed": "a choice of the author: only the new states are scored on the test; for ResNet-18 only E10 (E01 = E00 and E11 = E10 by construction)",
+  "e00_from_files": "a choice of the author: E00 on the test is the re-estimated state of the two earlier evaluations, read from their restricted files anchored to their SHA256SUMS, after the exact reproduction of their public units.csv",
+  "registration_record": "a choice of the author: the record written by make_record.py from the public clone, in a file of its own",
+  "units_order": "a choice of the author: units in (fold, seed) order, identifiers in sorted order",
+  "invalid_draws": "a choice of the author: fewer than two valid draws give an interval NA (the registered script stops)",
+  "not_evaluable_units": "a choice of the author: a unit not evaluable for a metric (a class absent) is left out of the mean and of the validity rule of that metric, and counted",
+  "cap": "a choice of the author: the cap of evaluate (cap.rule)",
+  "attempts": "a choice of the author: --attempt N required, a new attempt in a new folder; the official output root results/bn2x2eval",
+  "outputs": "a choice of the author: the names and columns of the outputs",
+  "launch_conditions": "a choice of the author: delivery/bn2x2eval/launch.zsh with the launch conditions of the 2x2 launcher",
+  "restricted_counts": "a choice of the author: the per-identifier counts of every unit and cell in restricted/identifier_counts.csv",
+  "gap_cell_intervals_resnet18": "a choice of the author: the interval of the gap per cell G(cell) of ResNet-18 minus LivenessNet (registered §6.2 fixes only its mean); for the AttackNets it is the rule of the extension note §5 point 1"
+ },
+ "test_read": "the NUAA test of the three new states is read once, by evaluate, after every check that does not need it. check-inputs: this configuration and the registration record when present; the two 2x2 configurations (pad_arch_bn_factorial.load_config and the engine of pad_anet_bn_factorial) and the configurations of their parent runs with what pad_arch_run.load_pins and pad_anet_bn_factorial.load_pins read; the code files pinned here; of the four complete 2x2 runs (p4-24, p12-24, p4-36, p12-36) status.json, the two SHA256SUMS, public/controls.csv, cells.csv, montecarlo.csv and summary.json, and of restricted/ only <unit>_<cell>_all_bn.json and <unit>_<cell>_all_dev.csv of the cells used (E10, E01, E11; for ResNet-18 also E00 and the two copies); of each parent run status.json and the restricted SHA256SUMS; of the evaluations 20261121-ARCHEVAL-332fbdf and 20261124-ANETEVAL-7c22b1a status.json, the two SHA256SUMS, public/units.csv and the 120 restricted <unit>_test_scores.csv (the E00 test scores, already published as aggregates: read to reproduce units.csv exactly and to give E00); what pad_arch_comparison.load_inputs reads (manifests, cache and extracted frames hashed and loaded whole). evaluate, in addition: the dev frames of each fold and each parent checkpoint (the new states scored on the dev); only after every dev reproduction and a re-verification, the fold schema and the test frames of each fold, assembled once and scored by the new states of the fold. An audit hook on every Python open, with the rules of the 2x2 guard, refuses before opening: any file under results/ and data/ outside the declared set; the forbidden folders; any file with more than one hard link outside the Python installation and the system folders; the four forbidden names of the 2x2 (fold test manifests and test score files) before test_read_started and the three of the test score files after it, with one exception to the names only (every other rule applies): the 120 declared E00 files reached by their declared paths, and the files that the command writes in restricted/ of its own evaluation folder; and anything outside the repository other than the Python installation, the system folders, the temporary folder and the Keras configuration folder"
+}

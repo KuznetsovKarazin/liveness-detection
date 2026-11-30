@@ -1,0 +1,5 @@
+start 2026-11-30 16:08:55
+$ python -I -B delivery/bn2x2eval/make_record.py --public-clone <clone of the public repository> --branch research/pad-2026 --ref upstream/research/pad-2026
+refused: PR #43: no merge commit on the first-parent chain of upstream/research/pad-2026 has the head 6695b29919d4 as its second parent (not merged, or merged with squash or in another form): nothing written
+exit=1
+end 2026-11-30 16:08:55
