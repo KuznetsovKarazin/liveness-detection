@@ -1,0 +1,145 @@
+== 2x2 trial 20261128-ARCHBN2X2-p12-24-19bcaef: configuration ab7ab177f923, scope p12-24 (24 units), cap 820 min, pid 65474
+   views of fold 1 generated: 8 x 1400 frames in 32 s
+   p12_LivenessNet_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed42: E00 through the chain reproduced
+   p12_LivenessNet_fold1_seed42 E10: cell done in 326 s
+   p12_LivenessNet_fold1_seed42 E01: cell done in 220 s
+   p12_LivenessNet_fold1_seed42 E11: cell done in 262 s
+   p12_LivenessNet_fold1_seed42: explicit E01 within the reference tolerance
+   p12_LivenessNet_fold1_seed42: explicit E11 within the reference tolerance
+   p12_LivenessNet_fold1_seed42 E11 repeat: cell done in 261 s
+   p12_LivenessNet_fold1_seed42: repetition of E11 bit-identical
+== p12_LivenessNet_fold1_seed42: controls pass; cells E00, E10, E01, E11, duplicates checked, repetition identical
+   p12_ResNet-18_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed42 E10: cell done in 1526 s
+   p12_ResNet-18_fold1_seed42: explicit E01 within the reference tolerance
+   p12_ResNet-18_fold1_seed42: explicit E11 within the reference tolerance
+== p12_ResNet-18_fold1_seed42: controls pass; cells E00, E10, E01, E11, duplicates checked
+   p12_LivenessNet_fold1_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed43: E00 through the chain reproduced
+   p12_LivenessNet_fold1_seed43 E10: cell done in 325 s
+   p12_LivenessNet_fold1_seed43 E01: cell done in 200 s
+   p12_LivenessNet_fold1_seed43 E11: cell done in 255 s
+== p12_LivenessNet_fold1_seed43: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold1_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed43 E10: cell done in 1425 s
+== p12_ResNet-18_fold1_seed43: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold1_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold1_seed44: E00 through the chain reproduced
+   p12_LivenessNet_fold1_seed44 E10: cell done in 306 s
+   p12_LivenessNet_fold1_seed44 E01: cell done in 202 s
+   p12_LivenessNet_fold1_seed44 E11: cell done in 257 s
+== p12_LivenessNet_fold1_seed44: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold1_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold1_seed44 E10: cell done in 1477 s
+== p12_ResNet-18_fold1_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 2 generated: 8 x 1400 frames in 32 s
+   p12_LivenessNet_fold2_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed42: E00 through the chain reproduced
+   p12_LivenessNet_fold2_seed42 E10: cell done in 314 s
+   p12_LivenessNet_fold2_seed42 E01: cell done in 212 s
+   p12_LivenessNet_fold2_seed42 E11: cell done in 262 s
+== p12_LivenessNet_fold2_seed42: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold2_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed42 E10: cell done in 1458 s
+== p12_ResNet-18_fold2_seed42: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold2_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed43: E00 through the chain reproduced
+   p12_LivenessNet_fold2_seed43 E10: cell done in 308 s
+   p12_LivenessNet_fold2_seed43 E01: cell done in 209 s
+   p12_LivenessNet_fold2_seed43 E11: cell done in 263 s
+== p12_LivenessNet_fold2_seed43: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold2_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed43 E10: cell done in 1469 s
+== p12_ResNet-18_fold2_seed43: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold2_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold2_seed44: E00 through the chain reproduced
+   p12_LivenessNet_fold2_seed44 E10: cell done in 304 s
+   p12_LivenessNet_fold2_seed44 E01: cell done in 204 s
+   p12_LivenessNet_fold2_seed44 E11: cell done in 264 s
+== p12_LivenessNet_fold2_seed44: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold2_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold2_seed44 E10: cell done in 1492 s
+== p12_ResNet-18_fold2_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 3 generated: 8 x 1400 frames in 29 s
+   p12_LivenessNet_fold3_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed42: E00 through the chain reproduced
+   p12_LivenessNet_fold3_seed42 E10: cell done in 294 s
+   p12_LivenessNet_fold3_seed42 E01: cell done in 193 s
+   p12_LivenessNet_fold3_seed42 E11: cell done in 251 s
+== p12_LivenessNet_fold3_seed42: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold3_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed42 E10: cell done in 1448 s
+== p12_ResNet-18_fold3_seed42: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold3_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed43: E00 through the chain reproduced
+   p12_LivenessNet_fold3_seed43 E10: cell done in 296 s
+   p12_LivenessNet_fold3_seed43 E01: cell done in 197 s
+   p12_LivenessNet_fold3_seed43 E11: cell done in 254 s
+== p12_LivenessNet_fold3_seed43: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold3_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed43 E10: cell done in 1430 s
+== p12_ResNet-18_fold3_seed43: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold3_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold3_seed44: E00 through the chain reproduced
+   p12_LivenessNet_fold3_seed44 E10: cell done in 297 s
+   p12_LivenessNet_fold3_seed44 E01: cell done in 197 s
+   p12_LivenessNet_fold3_seed44 E11: cell done in 250 s
+== p12_LivenessNet_fold3_seed44: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold3_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold3_seed44 E10: cell done in 1414 s
+== p12_ResNet-18_fold3_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 4 generated: 8 x 1400 frames in 29 s
+   p12_LivenessNet_fold4_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed42: E00 through the chain reproduced
+   p12_LivenessNet_fold4_seed42 E10: cell done in 302 s
+   p12_LivenessNet_fold4_seed42 E01: cell done in 206 s
+   p12_LivenessNet_fold4_seed42 E11: cell done in 264 s
+== p12_LivenessNet_fold4_seed42: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold4_seed42: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed42 E10: cell done in 1474 s
+== p12_ResNet-18_fold4_seed42: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold4_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed43: E00 through the chain reproduced
+   p12_LivenessNet_fold4_seed43 E10: cell done in 301 s
+   p12_LivenessNet_fold4_seed43 E01: cell done in 196 s
+   p12_LivenessNet_fold4_seed43 E11: cell done in 256 s
+== p12_LivenessNet_fold4_seed43: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold4_seed43: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed43 E10: cell done in 1444 s
+== p12_ResNet-18_fold4_seed43: controls pass; cells E00, E10, E01, E11
+   p12_LivenessNet_fold4_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_LivenessNet_fold4_seed44: E00 through the chain reproduced
+   p12_LivenessNet_fold4_seed44 E10: cell done in 304 s
+   p12_LivenessNet_fold4_seed44 E01: cell done in 200 s
+   p12_LivenessNet_fold4_seed44 E11: cell done in 251 s
+== p12_LivenessNet_fold4_seed44: controls pass; cells E00, E10, E01, E11
+   p12_ResNet-18_fold4_seed44: baseline reproduced (max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   p12_ResNet-18_fold4_seed44 E10: cell done in 1426 s
+== p12_ResNet-18_fold4_seed44: controls pass; cells E00, E10, E01, E11
+run folder: 20261128-ARCHBN2X2-p12-24-19bcaef, wall 32166 s, process CPU 188830 s, peak memory 6.86 GB
+RESULT: PASS (trial)

@@ -1,0 +1,264 @@
+{
+ "schema": "pad-arch-bn-factorial/1",
+ "run_id": "20261128-ARCHBN2X2-p12-24-19bcaef",
+ "commit": "19bcaef",
+ "dirty": false,
+ "config_sha256": "ab7ab177f92379a369d5df5815df3aea10a414271297e78efe949ff3e199211e",
+ "command": "trial",
+ "command_line": "python -I -B scripts/pad_arch_bn_factorial.py trial --config delivery/archbn2x2/pad_arch_bn_factorial.json --out-root results/archbn2x2 --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": []
+ },
+ "status": "PASS",
+ "passed": true,
+ "started": "2026-11-28T07:16:11+0100",
+ "finished": "2026-11-28T16:12:17+0100",
+ "wall_seconds": 32166.2,
+ "process_cpu_seconds": 188830.2,
+ "machine_rule": {
+  "trial_run": "20261119-ARCHTRIAL-b8f7cca",
+  "machine": {
+   "processor": {
+    "trial": "Apple M5 Pro",
+    "now": "Apple M5 Pro",
+    "equal": true
+   },
+   "core_levels": {
+    "trial": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "now": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "equal": true
+   },
+   "ram_gb": {
+    "trial": 24.0,
+    "now": 24.0,
+    "equal": true
+   },
+   "os": {
+    "trial": "macOS 27.2.1",
+    "now": "macOS 27.2.1",
+    "equal": true
+   },
+   "logical_cpus": {
+    "trial": 15,
+    "now": 15,
+    "equal": true
+   },
+   "architecture": {
+    "trial": "arm64",
+    "now": "arm64",
+    "equal": true
+   }
+  },
+  "versions": {
+   "python": {
+    "trial": "3.11.16",
+    "now": "3.11.16",
+    "equal": true
+   },
+   "numpy": {
+    "trial": "1.26.4",
+    "now": "1.26.4",
+    "equal": true
+   },
+   "tensorflow_installed": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "keras": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "platform": {
+    "trial": "darwin",
+    "now": "darwin",
+    "equal": true
+   }
+  },
+  "equal": true
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "cap_minutes": 820,
+ "cap_unit": "minutes of wall time (elapsed real time, not CPU time)",
+ "read_guard": {
+  "forbidden_folders": 1,
+  "forbidden_name_patterns": [
+   "fold[0-9]*_test.csv",
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "allowlisted_zones": 2,
+  "outside_allowed": 14
+ },
+ "scope": {
+  "name": "p12-24",
+  "units": [
+   "p12_LivenessNet_fold1_seed42",
+   "p12_ResNet-18_fold1_seed42",
+   "p12_LivenessNet_fold1_seed43",
+   "p12_ResNet-18_fold1_seed43",
+   "p12_LivenessNet_fold1_seed44",
+   "p12_ResNet-18_fold1_seed44",
+   "p12_LivenessNet_fold2_seed42",
+   "p12_ResNet-18_fold2_seed42",
+   "p12_LivenessNet_fold2_seed43",
+   "p12_ResNet-18_fold2_seed43",
+   "p12_LivenessNet_fold2_seed44",
+   "p12_ResNet-18_fold2_seed44",
+   "p12_LivenessNet_fold3_seed42",
+   "p12_ResNet-18_fold3_seed42",
+   "p12_LivenessNet_fold3_seed43",
+   "p12_ResNet-18_fold3_seed43",
+   "p12_LivenessNet_fold3_seed44",
+   "p12_ResNet-18_fold3_seed44",
+   "p12_LivenessNet_fold4_seed42",
+   "p12_ResNet-18_fold4_seed42",
+   "p12_LivenessNet_fold4_seed43",
+   "p12_ResNet-18_fold4_seed43",
+   "p12_LivenessNet_fold4_seed44",
+   "p12_ResNet-18_fold4_seed44"
+  ]
+ },
+ "threads_rule": {
+  "fields": {
+   "requested": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "effective": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "environment": {
+    "trial": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "now": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "equal": true
+   },
+   "set_by_this_runner": {
+    "trial": true,
+    "now": true,
+    "equal": true
+   }
+  },
+  "equal": true,
+  "trial_run": "20261119-ARCHTRIAL-b8f7cca"
+ },
+ "views": {
+  "fold1": {
+   "min": -0.11406612396240234,
+   "max": 1.1861931085586548,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold2": {
+   "min": -0.10697241872549057,
+   "max": 1.1943621635437012,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold3": {
+   "min": -0.10697241872549057,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold4": {
+   "min": -0.11406612396240234,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  }
+ },
+ "stopped": null,
+ "complete_units": [
+  "p12_LivenessNet_fold1_seed42",
+  "p12_ResNet-18_fold1_seed42",
+  "p12_LivenessNet_fold1_seed43",
+  "p12_ResNet-18_fold1_seed43",
+  "p12_LivenessNet_fold1_seed44",
+  "p12_ResNet-18_fold1_seed44",
+  "p12_LivenessNet_fold2_seed42",
+  "p12_ResNet-18_fold2_seed42",
+  "p12_LivenessNet_fold2_seed43",
+  "p12_ResNet-18_fold2_seed43",
+  "p12_LivenessNet_fold2_seed44",
+  "p12_ResNet-18_fold2_seed44",
+  "p12_LivenessNet_fold3_seed42",
+  "p12_ResNet-18_fold3_seed42",
+  "p12_LivenessNet_fold3_seed43",
+  "p12_ResNet-18_fold3_seed43",
+  "p12_LivenessNet_fold3_seed44",
+  "p12_ResNet-18_fold3_seed44",
+  "p12_LivenessNet_fold4_seed42",
+  "p12_ResNet-18_fold4_seed42",
+  "p12_LivenessNet_fold4_seed43",
+  "p12_ResNet-18_fold4_seed43",
+  "p12_LivenessNet_fold4_seed44",
+  "p12_ResNet-18_fold4_seed44"
+ ],
+ "peak_rss_gb": 6.861,
+ "public_sha256sums_sha256": "a98b981cf4a685be3ad6d3f79f136cf9bf1c0c150e3a211fa7c4d9c29b500c29",
+ "restricted_sha256sums_sha256": "84bd2d705a5b4d37e681da3da2ae61b651826056d591b98c31f16e4538bb85e0",
+ "run_log_sha256": "e0ae77f8c03ac90cc8c3477f5525d1feddf7f0264ffa6ecb4acac58344e44bc3"
+}
