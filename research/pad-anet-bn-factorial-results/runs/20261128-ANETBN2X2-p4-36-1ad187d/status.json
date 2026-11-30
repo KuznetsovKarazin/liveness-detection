@@ -1,0 +1,288 @@
+{
+ "schema": "pad-anet-bn-factorial/1",
+ "run_id": "20261128-ANETBN2X2-p4-36-1ad187d",
+ "commit": "1ad187d",
+ "dirty": false,
+ "config_sha256": "8f221e6c7647c4439e99b96bc9ea58640306be411bad8838fbe11ed5660bbc2b",
+ "command": "trial",
+ "command_line": "python -I -B scripts/pad_anet_bn_factorial.py trial --config delivery/anetbn2x2/pad_anet_bn_factorial.json --out-root results/anetbn2x2 --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": []
+ },
+ "status": "PASS",
+ "passed": true,
+ "started": "2026-11-28T19:08:23+0100",
+ "finished": "2026-11-29T16:42:34+0100",
+ "wall_seconds": 77651.8,
+ "process_cpu_seconds": 405485.3,
+ "machine_rule": {
+  "trial_run": "20261122-ANETTRIAL-a951ed0",
+  "machine": {
+   "processor": {
+    "trial": "Apple M5 Pro",
+    "now": "Apple M5 Pro",
+    "equal": true
+   },
+   "core_levels": {
+    "trial": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "now": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "equal": true
+   },
+   "ram_gb": {
+    "trial": 24.0,
+    "now": 24.0,
+    "equal": true
+   },
+   "os": {
+    "trial": "macOS 27.2.1",
+    "now": "macOS 27.2.1",
+    "equal": true
+   },
+   "logical_cpus": {
+    "trial": 15,
+    "now": 15,
+    "equal": true
+   },
+   "architecture": {
+    "trial": "arm64",
+    "now": "arm64",
+    "equal": true
+   }
+  },
+  "versions": {
+   "python": {
+    "trial": "3.11.16",
+    "now": "3.11.16",
+    "equal": true
+   },
+   "numpy": {
+    "trial": "1.26.4",
+    "now": "1.26.4",
+    "equal": true
+   },
+   "tensorflow_installed": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "keras": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "platform": {
+    "trial": "darwin",
+    "now": "darwin",
+    "equal": true
+   }
+  },
+  "equal": true
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "cap_minutes": 2180,
+ "cap_unit": "minutes of wall time (elapsed real time, not CPU time)",
+ "read_guard": {
+  "forbidden_folders": 8,
+  "forbidden_name_patterns": [
+   "fold[0-9]*_test.csv",
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "allowlisted_zones": 2,
+  "outside_allowed": 14
+ },
+ "scope": {
+  "name": "p4-36",
+  "units": [
+   "v1-p4_AttackNetV1_fold1_seed42",
+   "v2_1-p4_AttackNetV2_1_fold1_seed42",
+   "v2_2-p4_AttackNetV2_2_fold1_seed42",
+   "v1-p4_AttackNetV1_fold1_seed43",
+   "v2_1-p4_AttackNetV2_1_fold1_seed43",
+   "v2_2-p4_AttackNetV2_2_fold1_seed43",
+   "v1-p4_AttackNetV1_fold1_seed44",
+   "v2_1-p4_AttackNetV2_1_fold1_seed44",
+   "v2_2-p4_AttackNetV2_2_fold1_seed44",
+   "v1-p4_AttackNetV1_fold2_seed42",
+   "v2_1-p4_AttackNetV2_1_fold2_seed42",
+   "v2_2-p4_AttackNetV2_2_fold2_seed42",
+   "v1-p4_AttackNetV1_fold2_seed43",
+   "v2_1-p4_AttackNetV2_1_fold2_seed43",
+   "v2_2-p4_AttackNetV2_2_fold2_seed43",
+   "v1-p4_AttackNetV1_fold2_seed44",
+   "v2_1-p4_AttackNetV2_1_fold2_seed44",
+   "v2_2-p4_AttackNetV2_2_fold2_seed44",
+   "v1-p4_AttackNetV1_fold3_seed42",
+   "v2_1-p4_AttackNetV2_1_fold3_seed42",
+   "v2_2-p4_AttackNetV2_2_fold3_seed42",
+   "v1-p4_AttackNetV1_fold3_seed43",
+   "v2_1-p4_AttackNetV2_1_fold3_seed43",
+   "v2_2-p4_AttackNetV2_2_fold3_seed43",
+   "v1-p4_AttackNetV1_fold3_seed44",
+   "v2_1-p4_AttackNetV2_1_fold3_seed44",
+   "v2_2-p4_AttackNetV2_2_fold3_seed44",
+   "v1-p4_AttackNetV1_fold4_seed42",
+   "v2_1-p4_AttackNetV2_1_fold4_seed42",
+   "v2_2-p4_AttackNetV2_2_fold4_seed42",
+   "v1-p4_AttackNetV1_fold4_seed43",
+   "v2_1-p4_AttackNetV2_1_fold4_seed43",
+   "v2_2-p4_AttackNetV2_2_fold4_seed43",
+   "v1-p4_AttackNetV1_fold4_seed44",
+   "v2_1-p4_AttackNetV2_1_fold4_seed44",
+   "v2_2-p4_AttackNetV2_2_fold4_seed44"
+  ]
+ },
+ "threads_rule": {
+  "fields": {
+   "requested": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "effective": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "environment": {
+    "trial": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "now": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "equal": true
+   },
+   "set_by_this_runner": {
+    "trial": true,
+    "now": true,
+    "equal": true
+   }
+  },
+  "equal": true,
+  "trial_run": "20261122-ANETTRIAL-a951ed0"
+ },
+ "views": {
+  "fold1": {
+   "min": -0.11406612396240234,
+   "max": 1.1861931085586548,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold2": {
+   "min": -0.10697241872549057,
+   "max": 1.1943621635437012,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold3": {
+   "min": -0.10697241872549057,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold4": {
+   "min": -0.11406612396240234,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  }
+ },
+ "stopped": null,
+ "complete_units": [
+  "v1-p4_AttackNetV1_fold1_seed42",
+  "v2_1-p4_AttackNetV2_1_fold1_seed42",
+  "v2_2-p4_AttackNetV2_2_fold1_seed42",
+  "v1-p4_AttackNetV1_fold1_seed43",
+  "v2_1-p4_AttackNetV2_1_fold1_seed43",
+  "v2_2-p4_AttackNetV2_2_fold1_seed43",
+  "v1-p4_AttackNetV1_fold1_seed44",
+  "v2_1-p4_AttackNetV2_1_fold1_seed44",
+  "v2_2-p4_AttackNetV2_2_fold1_seed44",
+  "v1-p4_AttackNetV1_fold2_seed42",
+  "v2_1-p4_AttackNetV2_1_fold2_seed42",
+  "v2_2-p4_AttackNetV2_2_fold2_seed42",
+  "v1-p4_AttackNetV1_fold2_seed43",
+  "v2_1-p4_AttackNetV2_1_fold2_seed43",
+  "v2_2-p4_AttackNetV2_2_fold2_seed43",
+  "v1-p4_AttackNetV1_fold2_seed44",
+  "v2_1-p4_AttackNetV2_1_fold2_seed44",
+  "v2_2-p4_AttackNetV2_2_fold2_seed44",
+  "v1-p4_AttackNetV1_fold3_seed42",
+  "v2_1-p4_AttackNetV2_1_fold3_seed42",
+  "v2_2-p4_AttackNetV2_2_fold3_seed42",
+  "v1-p4_AttackNetV1_fold3_seed43",
+  "v2_1-p4_AttackNetV2_1_fold3_seed43",
+  "v2_2-p4_AttackNetV2_2_fold3_seed43",
+  "v1-p4_AttackNetV1_fold3_seed44",
+  "v2_1-p4_AttackNetV2_1_fold3_seed44",
+  "v2_2-p4_AttackNetV2_2_fold3_seed44",
+  "v1-p4_AttackNetV1_fold4_seed42",
+  "v2_1-p4_AttackNetV2_1_fold4_seed42",
+  "v2_2-p4_AttackNetV2_2_fold4_seed42",
+  "v1-p4_AttackNetV1_fold4_seed43",
+  "v2_1-p4_AttackNetV2_1_fold4_seed43",
+  "v2_2-p4_AttackNetV2_2_fold4_seed43",
+  "v1-p4_AttackNetV1_fold4_seed44",
+  "v2_1-p4_AttackNetV2_1_fold4_seed44",
+  "v2_2-p4_AttackNetV2_2_fold4_seed44"
+ ],
+ "peak_rss_gb": 7.356,
+ "public_sha256sums_sha256": "dd9939f513b52dd774ec7237032ee90bc247a95bc711c0ac9214758541ad9a1a",
+ "restricted_sha256sums_sha256": "9e22a1ad7a6d526002b4d068ac3d6f9d10ccd300d148edec6c5477029b9d5542",
+ "run_log_sha256": "2a61d1669c7d5726cc9b5c9c0d1d7a2279be6b90d4d3d5ae2d4ffed4be570801"
+}

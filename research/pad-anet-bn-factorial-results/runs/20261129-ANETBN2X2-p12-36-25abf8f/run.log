@@ -1,0 +1,272 @@
+===== 2026-11-29T16:44:24+0100 run =====
+== 2x2 trial 20261129-ANETBN2X2-p12-36-25abf8f: configuration 8ba08266bdd0, scope p12-36 (36 units), cap 1140 min, pid 75446
+   views of fold 1 generated: 8 x 1400 frames in 28 s
+   v1-p12_AttackNetV1_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed42: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold1_seed42 E10: cell done in 421 s
+   v1-p12_AttackNetV1_fold1_seed42 E01: cell done in 316 s
+   v1-p12_AttackNetV1_fold1_seed42 E11: cell done in 376 s
+   v1-p12_AttackNetV1_fold1_seed42: explicit E01 within the reference tolerance
+   v1-p12_AttackNetV1_fold1_seed42: explicit E11 within the reference tolerance
+   v1-p12_AttackNetV1_fold1_seed42 E11 repeat: cell done in 382 s
+   v1-p12_AttackNetV1_fold1_seed42: repetition of E11 bit-identical
+== v1-p12_AttackNetV1_fold1_seed42: controls pass; cells E00, E10, E01, E11, duplicates checked, repetition identical
+   v2_1-p12_AttackNetV2_1_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed42: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold1_seed42 E10: cell done in 412 s
+   v2_1-p12_AttackNetV2_1_fold1_seed42 E01: cell done in 321 s
+   v2_1-p12_AttackNetV2_1_fold1_seed42 E11: cell done in 379 s
+   v2_1-p12_AttackNetV2_1_fold1_seed42: explicit E01 within the reference tolerance
+   v2_1-p12_AttackNetV2_1_fold1_seed42: explicit E11 within the reference tolerance
+   v2_1-p12_AttackNetV2_1_fold1_seed42 E11 repeat: cell done in 376 s
+   v2_1-p12_AttackNetV2_1_fold1_seed42: repetition of E11 bit-identical
+== v2_1-p12_AttackNetV2_1_fold1_seed42: controls pass; cells E00, E10, E01, E11, duplicates checked, repetition identical
+   v2_2-p12_AttackNetV2_2_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed42: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold1_seed42 E10: cell done in 369 s
+   v2_2-p12_AttackNetV2_2_fold1_seed42 E01: cell done in 250 s
+   v2_2-p12_AttackNetV2_2_fold1_seed42 E11: cell done in 306 s
+   v2_2-p12_AttackNetV2_2_fold1_seed42: explicit E01 within the reference tolerance
+   v2_2-p12_AttackNetV2_2_fold1_seed42: explicit E11 within the reference tolerance
+   v2_2-p12_AttackNetV2_2_fold1_seed42 E11 repeat: cell done in 306 s
+   v2_2-p12_AttackNetV2_2_fold1_seed42: repetition of E11 bit-identical
+== v2_2-p12_AttackNetV2_2_fold1_seed42: controls pass; cells E00, E10, E01, E11, duplicates checked, repetition identical
+   v1-p12_AttackNetV1_fold1_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed43: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold1_seed43 E10: cell done in 409 s
+   v1-p12_AttackNetV1_fold1_seed43 E01: cell done in 317 s
+   v1-p12_AttackNetV1_fold1_seed43 E11: cell done in 381 s
+== v1-p12_AttackNetV1_fold1_seed43: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold1_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed43: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold1_seed43 E10: cell done in 411 s
+   v2_1-p12_AttackNetV2_1_fold1_seed43 E01: cell done in 318 s
+   v2_1-p12_AttackNetV2_1_fold1_seed43 E11: cell done in 378 s
+== v2_1-p12_AttackNetV2_1_fold1_seed43: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold1_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed43: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold1_seed43 E10: cell done in 363 s
+   v2_2-p12_AttackNetV2_2_fold1_seed43 E01: cell done in 248 s
+   v2_2-p12_AttackNetV2_2_fold1_seed43 E11: cell done in 311 s
+== v2_2-p12_AttackNetV2_2_fold1_seed43: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold1_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold1_seed44: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold1_seed44 E10: cell done in 413 s
+   v1-p12_AttackNetV1_fold1_seed44 E01: cell done in 322 s
+   v1-p12_AttackNetV1_fold1_seed44 E11: cell done in 379 s
+== v1-p12_AttackNetV1_fold1_seed44: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold1_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold1_seed44: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold1_seed44 E10: cell done in 413 s
+   v2_1-p12_AttackNetV2_1_fold1_seed44 E01: cell done in 323 s
+   v2_1-p12_AttackNetV2_1_fold1_seed44 E11: cell done in 379 s
+== v2_1-p12_AttackNetV2_1_fold1_seed44: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold1_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold1_seed44: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold1_seed44 E10: cell done in 362 s
+   v2_2-p12_AttackNetV2_2_fold1_seed44 E01: cell done in 249 s
+   v2_2-p12_AttackNetV2_2_fold1_seed44 E11: cell done in 319 s
+== v2_2-p12_AttackNetV2_2_fold1_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 2 generated: 8 x 1400 frames in 29 s
+   v1-p12_AttackNetV1_fold2_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed42: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold2_seed42 E10: cell done in 418 s
+   v1-p12_AttackNetV1_fold2_seed42 E01: cell done in 324 s
+   v1-p12_AttackNetV1_fold2_seed42 E11: cell done in 379 s
+== v1-p12_AttackNetV1_fold2_seed42: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold2_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed42: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold2_seed42 E10: cell done in 425 s
+   v2_1-p12_AttackNetV2_1_fold2_seed42 E01: cell done in 324 s
+   v2_1-p12_AttackNetV2_1_fold2_seed42 E11: cell done in 389 s
+== v2_1-p12_AttackNetV2_1_fold2_seed42: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold2_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed42: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold2_seed42 E10: cell done in 373 s
+   v2_2-p12_AttackNetV2_2_fold2_seed42 E01: cell done in 249 s
+   v2_2-p12_AttackNetV2_2_fold2_seed42 E11: cell done in 317 s
+== v2_2-p12_AttackNetV2_2_fold2_seed42: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold2_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed43: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold2_seed43 E10: cell done in 420 s
+   v1-p12_AttackNetV1_fold2_seed43 E01: cell done in 324 s
+   v1-p12_AttackNetV1_fold2_seed43 E11: cell done in 385 s
+== v1-p12_AttackNetV1_fold2_seed43: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold2_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed43: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold2_seed43 E10: cell done in 417 s
+   v2_1-p12_AttackNetV2_1_fold2_seed43 E01: cell done in 323 s
+   v2_1-p12_AttackNetV2_1_fold2_seed43 E11: cell done in 379 s
+== v2_1-p12_AttackNetV2_1_fold2_seed43: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold2_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed43: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold2_seed43 E10: cell done in 367 s
+   v2_2-p12_AttackNetV2_2_fold2_seed43 E01: cell done in 247 s
+   v2_2-p12_AttackNetV2_2_fold2_seed43 E11: cell done in 312 s
+== v2_2-p12_AttackNetV2_2_fold2_seed43: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold2_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold2_seed44: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold2_seed44 E10: cell done in 416 s
+   v1-p12_AttackNetV1_fold2_seed44 E01: cell done in 322 s
+   v1-p12_AttackNetV1_fold2_seed44 E11: cell done in 379 s
+== v1-p12_AttackNetV1_fold2_seed44: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold2_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold2_seed44: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold2_seed44 E10: cell done in 415 s
+   v2_1-p12_AttackNetV2_1_fold2_seed44 E01: cell done in 321 s
+   v2_1-p12_AttackNetV2_1_fold2_seed44 E11: cell done in 379 s
+== v2_1-p12_AttackNetV2_1_fold2_seed44: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold2_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold2_seed44: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold2_seed44 E10: cell done in 365 s
+   v2_2-p12_AttackNetV2_2_fold2_seed44 E01: cell done in 247 s
+   v2_2-p12_AttackNetV2_2_fold2_seed44 E11: cell done in 308 s
+== v2_2-p12_AttackNetV2_2_fold2_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 3 generated: 8 x 1400 frames in 28 s
+   v1-p12_AttackNetV1_fold3_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed42: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold3_seed42 E10: cell done in 408 s
+   v1-p12_AttackNetV1_fold3_seed42 E01: cell done in 322 s
+   v1-p12_AttackNetV1_fold3_seed42 E11: cell done in 373 s
+== v1-p12_AttackNetV1_fold3_seed42: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold3_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed42: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold3_seed42 E10: cell done in 409 s
+   v2_1-p12_AttackNetV2_1_fold3_seed42 E01: cell done in 319 s
+   v2_1-p12_AttackNetV2_1_fold3_seed42 E11: cell done in 372 s
+== v2_1-p12_AttackNetV2_1_fold3_seed42: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold3_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed42: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold3_seed42 E10: cell done in 355 s
+   v2_2-p12_AttackNetV2_2_fold3_seed42 E01: cell done in 247 s
+   v2_2-p12_AttackNetV2_2_fold3_seed42 E11: cell done in 302 s
+== v2_2-p12_AttackNetV2_2_fold3_seed42: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold3_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed43: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold3_seed43 E10: cell done in 407 s
+   v1-p12_AttackNetV1_fold3_seed43 E01: cell done in 320 s
+   v1-p12_AttackNetV1_fold3_seed43 E11: cell done in 378 s
+== v1-p12_AttackNetV1_fold3_seed43: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold3_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed43: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold3_seed43 E10: cell done in 408 s
+   v2_1-p12_AttackNetV2_1_fold3_seed43 E01: cell done in 320 s
+   v2_1-p12_AttackNetV2_1_fold3_seed43 E11: cell done in 370 s
+== v2_1-p12_AttackNetV2_1_fold3_seed43: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold3_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed43: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold3_seed43 E10: cell done in 357 s
+   v2_2-p12_AttackNetV2_2_fold3_seed43 E01: cell done in 246 s
+   v2_2-p12_AttackNetV2_2_fold3_seed43 E11: cell done in 304 s
+== v2_2-p12_AttackNetV2_2_fold3_seed43: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold3_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold3_seed44: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold3_seed44 E10: cell done in 405 s
+   v1-p12_AttackNetV1_fold3_seed44 E01: cell done in 320 s
+   v1-p12_AttackNetV1_fold3_seed44 E11: cell done in 372 s
+== v1-p12_AttackNetV1_fold3_seed44: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold3_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold3_seed44: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold3_seed44 E10: cell done in 408 s
+   v2_1-p12_AttackNetV2_1_fold3_seed44 E01: cell done in 319 s
+   v2_1-p12_AttackNetV2_1_fold3_seed44 E11: cell done in 378 s
+== v2_1-p12_AttackNetV2_1_fold3_seed44: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold3_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold3_seed44: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold3_seed44 E10: cell done in 360 s
+   v2_2-p12_AttackNetV2_2_fold3_seed44 E01: cell done in 247 s
+   v2_2-p12_AttackNetV2_2_fold3_seed44 E11: cell done in 304 s
+== v2_2-p12_AttackNetV2_2_fold3_seed44: controls pass; cells E00, E10, E01, E11
+   views of fold 4 generated: 8 x 1400 frames in 27 s
+   v1-p12_AttackNetV1_fold4_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed42: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold4_seed42 E10: cell done in 409 s
+   v1-p12_AttackNetV1_fold4_seed42 E01: cell done in 320 s
+   v1-p12_AttackNetV1_fold4_seed42 E11: cell done in 375 s
+== v1-p12_AttackNetV1_fold4_seed42: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold4_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed42: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold4_seed42 E10: cell done in 410 s
+   v2_1-p12_AttackNetV2_1_fold4_seed42 E01: cell done in 321 s
+   v2_1-p12_AttackNetV2_1_fold4_seed42 E11: cell done in 372 s
+== v2_1-p12_AttackNetV2_1_fold4_seed42: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold4_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed42: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold4_seed42 E10: cell done in 360 s
+   v2_2-p12_AttackNetV2_2_fold4_seed42 E01: cell done in 248 s
+   v2_2-p12_AttackNetV2_2_fold4_seed42 E11: cell done in 303 s
+== v2_2-p12_AttackNetV2_2_fold4_seed42: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold4_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed43: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold4_seed43 E10: cell done in 408 s
+   v1-p12_AttackNetV1_fold4_seed43 E01: cell done in 320 s
+   v1-p12_AttackNetV1_fold4_seed43 E11: cell done in 372 s
+== v1-p12_AttackNetV1_fold4_seed43: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold4_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed43: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold4_seed43 E10: cell done in 407 s
+   v2_1-p12_AttackNetV2_1_fold4_seed43 E01: cell done in 320 s
+   v2_1-p12_AttackNetV2_1_fold4_seed43 E11: cell done in 373 s
+== v2_1-p12_AttackNetV2_1_fold4_seed43: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold4_seed43: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed43: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed43: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold4_seed43 E10: cell done in 358 s
+   v2_2-p12_AttackNetV2_2_fold4_seed43 E01: cell done in 246 s
+   v2_2-p12_AttackNetV2_2_fold4_seed43 E11: cell done in 300 s
+== v2_2-p12_AttackNetV2_2_fold4_seed43: controls pass; cells E00, E10, E01, E11
+   v1-p12_AttackNetV1_fold4_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p12_AttackNetV1_fold4_seed44: E00 through the chain reproduced
+   v1-p12_AttackNetV1_fold4_seed44 E10: cell done in 405 s
+   v1-p12_AttackNetV1_fold4_seed44 E01: cell done in 321 s
+   v1-p12_AttackNetV1_fold4_seed44 E11: cell done in 372 s
+== v1-p12_AttackNetV1_fold4_seed44: controls pass; cells E00, E10, E01, E11
+   v2_1-p12_AttackNetV2_1_fold4_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p12_AttackNetV2_1_fold4_seed44: E00 through the chain reproduced
+   v2_1-p12_AttackNetV2_1_fold4_seed44 E10: cell done in 411 s
+   v2_1-p12_AttackNetV2_1_fold4_seed44 E01: cell done in 320 s
+   v2_1-p12_AttackNetV2_1_fold4_seed44 E11: cell done in 377 s
+== v2_1-p12_AttackNetV2_1_fold4_seed44: controls pass; cells E00, E10, E01, E11
+   v2_2-p12_AttackNetV2_2_fold4_seed44: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed44: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p12_AttackNetV2_2_fold4_seed44: E00 through the chain reproduced
+   v2_2-p12_AttackNetV2_2_fold4_seed44 E10: cell done in 360 s
+   v2_2-p12_AttackNetV2_2_fold4_seed44 E01: cell done in 256 s
+   v2_2-p12_AttackNetV2_2_fold4_seed44 E11: cell done in 303 s
+== v2_2-p12_AttackNetV2_2_fold4_seed44: controls pass; cells E00, E10, E01, E11
+run folder: 20261129-ANETBN2X2-p12-36-25abf8f, wall 41845 s, process CPU 209730 s, peak memory 6.99 GB
+RESULT: PASS (trial)

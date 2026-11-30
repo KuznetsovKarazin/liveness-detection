@@ -1,0 +1,97 @@
+scope,control,rows,rows_passed,field,value
+p4-36,structure,36,36,pass,36
+p4-36,structure,36,36,chain (rows true),36
+p4-36,baseline,36,36,pass,36
+p4-36,baseline,36,36,max_abs_diff (maximum),0.0
+p4-36,baseline,36,36,identical (rows true),36
+p4-36,baseline,36,36,discordant_05 (maximum),0
+p4-36,baseline,36,36,discordant_eer (maximum),0
+p4-36,baseline,36,36,threshold_abs_diff (maximum),0.0
+p4-36,E00,36,36,pass,36
+p4-36,E00,36,36,statistics.identical (rows true),36
+p4-36,E00,36,36,statistics.max_abs_diff (maximum),0.0
+p4-36,E00,36,36,statistics.outside (maximum),0
+p4-36,E00,36,36,stored_statistics_identical (rows true),36
+p4-36,E00,36,36,dev.pass (rows true),36
+p4-36,E00,36,36,dev.max_abs_diff (maximum),0.0
+p4-36,E00,36,36,dev.identical (rows true),36
+p4-36,E00,36,36,dev.discordant_05 (maximum),0
+p4-36,E00,36,36,dev.discordant_eer (maximum),0
+p4-36,E00,36,36,dev.threshold_abs_diff (maximum),0.0
+p4-36,E00_chain,36,36,pass,36
+p4-36,E00_chain,36,36,statistics.identical (rows true),36
+p4-36,E00_chain,36,36,statistics.max_abs_diff (maximum),0.0
+p4-36,E00_chain,36,36,statistics.outside (maximum),0
+p4-36,E00_chain,36,36,dev.pass (rows true),36
+p4-36,E00_chain,36,36,dev.max_abs_diff (maximum),0.0
+p4-36,E00_chain,36,36,dev.identical (rows true),36
+p4-36,E00_chain,36,36,dev.discordant_05 (maximum),0
+p4-36,E00_chain,36,36,dev.discordant_eer (maximum),0
+p4-36,E00_chain,36,36,dev.threshold_abs_diff (maximum),0.0
+p4-36,duplicates_E01,3,3,pass,3
+p4-36,duplicates_E01,3,3,statistics.identical (rows true),3
+p4-36,duplicates_E01,3,3,statistics.max_abs_diff (maximum),0.0
+p4-36,duplicates_E01,3,3,statistics.outside (maximum),0
+p4-36,duplicates_E11,3,3,pass,3
+p4-36,duplicates_E11,3,3,statistics.identical (rows true),3
+p4-36,duplicates_E11,3,3,statistics.max_abs_diff (maximum),0.0
+p4-36,duplicates_E11,3,3,statistics.outside (maximum),0
+p4-36,determinism,3,3,pass,3
+p4-36,determinism,3,3,statistics_identical (rows true),3
+p4-36,determinism,3,3,dev_identical (rows true),3
+p4-36,determinism,3,3,max_abs_diff (maximum),0.0
+p4-36,determinism,3,3,views_regenerated_identical (rows true),3
+p4-36,weights,36,36,pass,36
+p4-36,weights,36,36,unchanged (rows true),36
+p4-36,masks_E01,108,108,pass,108
+p4-36,masks_E01,108,108,max_deviation_over_band (maximum),0.4676
+p4-36,masks_E11,108,108,pass,108
+p4-36,masks_E11,108,108,max_deviation_over_band (maximum),0.4676
+p12-36,structure,36,36,pass,36
+p12-36,structure,36,36,chain (rows true),36
+p12-36,baseline,36,36,pass,36
+p12-36,baseline,36,36,max_abs_diff (maximum),0.0
+p12-36,baseline,36,36,identical (rows true),36
+p12-36,baseline,36,36,discordant_05 (maximum),0
+p12-36,baseline,36,36,discordant_eer (maximum),0
+p12-36,baseline,36,36,threshold_abs_diff (maximum),0.0
+p12-36,E00,36,36,pass,36
+p12-36,E00,36,36,statistics.identical (rows true),36
+p12-36,E00,36,36,statistics.max_abs_diff (maximum),0.0
+p12-36,E00,36,36,statistics.outside (maximum),0
+p12-36,E00,36,36,stored_statistics_identical (rows true),36
+p12-36,E00,36,36,dev.pass (rows true),36
+p12-36,E00,36,36,dev.max_abs_diff (maximum),0.0
+p12-36,E00,36,36,dev.identical (rows true),36
+p12-36,E00,36,36,dev.discordant_05 (maximum),0
+p12-36,E00,36,36,dev.discordant_eer (maximum),0
+p12-36,E00,36,36,dev.threshold_abs_diff (maximum),0.0
+p12-36,E00_chain,36,36,pass,36
+p12-36,E00_chain,36,36,statistics.identical (rows true),36
+p12-36,E00_chain,36,36,statistics.max_abs_diff (maximum),0.0
+p12-36,E00_chain,36,36,statistics.outside (maximum),0
+p12-36,E00_chain,36,36,dev.pass (rows true),36
+p12-36,E00_chain,36,36,dev.max_abs_diff (maximum),0.0
+p12-36,E00_chain,36,36,dev.identical (rows true),36
+p12-36,E00_chain,36,36,dev.discordant_05 (maximum),0
+p12-36,E00_chain,36,36,dev.discordant_eer (maximum),0
+p12-36,E00_chain,36,36,dev.threshold_abs_diff (maximum),0.0
+p12-36,duplicates_E01,3,3,pass,3
+p12-36,duplicates_E01,3,3,statistics.identical (rows true),3
+p12-36,duplicates_E01,3,3,statistics.max_abs_diff (maximum),0.0
+p12-36,duplicates_E01,3,3,statistics.outside (maximum),0
+p12-36,duplicates_E11,3,3,pass,3
+p12-36,duplicates_E11,3,3,statistics.identical (rows true),3
+p12-36,duplicates_E11,3,3,statistics.max_abs_diff (maximum),0.0
+p12-36,duplicates_E11,3,3,statistics.outside (maximum),0
+p12-36,determinism,3,3,pass,3
+p12-36,determinism,3,3,statistics_identical (rows true),3
+p12-36,determinism,3,3,dev_identical (rows true),3
+p12-36,determinism,3,3,max_abs_diff (maximum),0.0
+p12-36,determinism,3,3,views_regenerated_identical (rows true),3
+p12-36,weights,36,36,pass,36
+p12-36,weights,36,36,unchanged (rows true),36
+p12-36,masks_E01,36,36,pass,36
+p12-36,masks_E01,36,36,max_deviation_over_band (maximum),0.3699
+p12-36,masks_E11,36,36,pass,36
+p12-36,masks_E11,36,36,max_deviation_over_band (maximum),0.3699
