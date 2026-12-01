@@ -1,0 +1,30 @@
+# macOS, Python 3.11.16, NumPy 1.26.4, TensorFlow 2.15.0, git 2.50.1, started 2026-11-28 18:26 CET; synthetic suite (8x8 frames, tiny AttackNets and LivenessNet with random weights, fake ANETRUN parent runs; no real frame, checkpoint or score); TensorFlow on the CPU; the files are identified by the SHA-256 below, not by the state of the work tree
+# SHA-256 b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb  scripts/pad_anet_bn_factorial.py
+# SHA-256 4d1be380aca6c7cc7b7bb5cc7dc4d4e167cb8760d8cb6d43a3e1b5a12b1f234d  scripts/check_pad_anet_bn_factorial.py
+# SHA-256 920e21b46c7c726250047ec583c6a0ceafd37202c054626ab51b8c76be24eab9  scripts/check_pad_anet_bn_factorial_mutations.py
+# SHA-256 f3f6ce0057fe01d0587bc817522a378d9547eb30a06f7b238b9d092ed35de2ce  delivery/anetbn2x2/make_config.py
+# SHA-256 8620993e324f32aff8b6cdfe8ede5f14952cc369c04c01c89de8556413f637c4  delivery/anetbn2x2/launch.zsh
+# SHA-256 57bb9b1005cf01ac3ca48c588c6cf454dae1e987a4ee71d39a24b1624307137c  delivery/anetbn2x2/NOTE.md
+# SHA-256 7096555839ae4edc91916e024c514bd4387c3917ed3570030a062c4e3ed931e9  delivery/anetbn2x2/pad_anet_bn_factorial.json
+# SHA-256 17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31  scripts/pad_arch_bn_factorial.py
+# SHA-256 52b4225aa5c2911309c91e20da3b63c080eb32c9df28e664cd466754c027a6a6  scripts/check_pad_arch_bn_factorial.py
+# SHA-256 64fd336b7df2fcf3ff17fd2b3d249adb7f7e5611ec515cfd90c3a7b8b3f97b28  scripts/check_pad_arch_bn_factorial_mutations.py
+# SHA-256 015cb73544c413f151c110fad54e64e9dcd39f48bf30f6f71137f7fe52e6631f  delivery/archbn2x2/launch.zsh
+# SHA-256 44b4deee427fa0ffa100feaa12eebb54614b5694c8132e64d4b887a1d86bca8d  delivery/anetrun/pad_anet_run.json
+# SHA-256 b8229c231ddd9d54aa01ba9b7287f696009930243081787e9d7c2c2d9d38a3cc  scripts/pad_anet_run.py
+# SHA-256 4f6e4324bf6f4bf1971e6b8797e0763bfbb308fe792c11a35365da667b72cb10  scripts/pad_anet_comparison.py
+# SHA-256 cbdc735b2fca528d776cf1dc846a0ffbf6db2af85f1f1e3715d4c7fa709f403b  scripts/pad_anet_models.py
+# SHA-256 8f9a7c314acef2b6c00bd37b9d3089c94ea5c6acfc55b27b89ce8ddd6d8f7451  scripts/pad_arch_comparison.py
+# SHA-256 8c228ef400f5ef4337612477b23113fb6b8cac5364a5ff026e2c0ac8096734f5  scripts/nuaa_bn_recalibration.py
+# SHA-256 7a7daf930592ad7b829e5857c5432f265c564079e6c73d195d51675c94b2dca1  scripts/check_pad_anet_run.py
+# SHA-256 a83c02b0788bd6f98262abf00f5fe970abed501f231edba348820482aea64d30  src/livedetection/src/architectures.py
+# command: python -I -B scripts/check_pad_anet_bn_factorial.py
+...................................................................
+----------------------------------------------------------------------
+Ran 67 tests in 33.849s
+
+OK
+tests run: 67, failures: 0, errors: 0, skipped: 0
+RESULT: PASS
+exit 0
+# finished 2026-11-28 18:27 CET, wall 34 s

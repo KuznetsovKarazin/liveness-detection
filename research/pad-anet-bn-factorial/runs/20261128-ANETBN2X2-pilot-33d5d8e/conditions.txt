@@ -1,0 +1,42 @@
+Conditions of trial, attempt 1, written by delivery/anetbn2x2/launch.zsh (not by the trial).
+== conditions before
+2026-11-28 16:13:39 +0100
+load averages: 2.85 6.45 7.54
+CPU usage: 4.48% user, 7.65% sys, 87.86% idle 
+Now drawing from 'AC Power'
+powermode 0
+System-wide memory free percentage: 64%
+== system
+ProductName:  macOS
+ProductVersion:  27.2.1
+BuildVersion:  26B131
+== power (pmset -g: powermode, lowpowermode; pmset -g batt: power source)
+ powermode 0
+Now drawing from 'AC Power'
+== nice of the launching shell
+0
+== environment: number of TF_NUM_ variables set
+0
+== temporary folder (default of macOS: yes/no; views folders left; free GB)
+yes
+0
+374
+== git (commit, lines of git status --porcelain)
+33d5d8e
+0
+== check-inputs
+CHECK-INPUTS: configuration 7096555839ae; ANETRUN configuration 44b4deee427f and its pins; code pinned; recipe RandomFlip, RandomRotation, RandomZoom, RandomTranslation, RandomBrightness, RandomContrast, GaussianNoise equal to the training source; machine and versions equal to the trial; thread variables TF_NUM_INTRAOP_THREADS absent, TF_NUM_INTEROP_THREADS absent; parent runs 20261122-ANETRUN-v1-p4-b8e0b3c, 20261122-ANETRUN-v2_1-p4-9dfca6b, 20261122-ANETRUN-v2_2-p4-bd28e4b, 20261123-ANETRUN-v1-p12-1ef418b, 20261123-ANETRUN-v2_1-p12-903e3c9, 20261123-ANETRUN-v2_2-p12-b5c214a PASS with anchored SHA256SUMS; 3 units (pilot) with their five files and keys; read guard on (8 forbidden folders, 2 allowlisted zones); no frame assembled; TensorFlow not imported; nothing written
+RESULT: PASS (check-inputs)
+check-inputs exit 0
+== command
+caffeinate -dims .venv/bin/python -I -B scripts/pad_anet_bn_factorial.py trial --attempt 1 --i-am-authorized
+trial exit 0
+== conditions after
+2026-11-28 18:25:46 +0100
+load averages: 8.26 6.95 6.68
+CPU usage: 4.20% user, 6.77% sys, 89.2% idle 
+Now drawing from 'AC Power'
+powermode 0
+System-wide memory free percentage: 54%
+== views folders left in TMPDIR
+0

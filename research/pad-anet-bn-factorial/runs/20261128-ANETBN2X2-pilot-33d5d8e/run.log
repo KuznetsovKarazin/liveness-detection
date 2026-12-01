@@ -1,0 +1,56 @@
+===== 2026-11-28T16:13:42+0100 run =====
+== 2x2 trial 20261128-ANETBN2X2-pilot-33d5d8e: configuration 7096555839ae, scope pilot (3 units), cap 220 min, pid 21243
+   views of fold 1 generated: 8 x 1400 frames in 30 s
+   v1-p4_AttackNetV1_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v1-p4_AttackNetV1_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v1-p4_AttackNetV1_fold1_seed42: E00 through the chain reproduced
+   v1-p4_AttackNetV1_fold1_seed42 E10: cell done in 420 s
+   v1-p4_AttackNetV1_fold1_seed42 E01: cell done in 321 s
+   v1-p4_AttackNetV1_fold1_seed42 E11: cell done in 388 s
+   v1-p4_AttackNetV1_fold1_seed42: explicit E01 within the reference tolerance
+   v1-p4_AttackNetV1_fold1_seed42: explicit E11 within the reference tolerance
+   v1-p4_AttackNetV1_fold1_seed42 E10 101-104: cell done in 181 s
+   v1-p4_AttackNetV1_fold1_seed42 E10 105-108: cell done in 181 s
+   v1-p4_AttackNetV1_fold1_seed42 E01 101-104: cell done in 170 s
+   v1-p4_AttackNetV1_fold1_seed42 E01 105-108: cell done in 165 s
+   v1-p4_AttackNetV1_fold1_seed42 E11 101-104: cell done in 182 s
+   v1-p4_AttackNetV1_fold1_seed42 E11 105-108: cell done in 187 s
+   v1-p4_AttackNetV1_fold1_seed42 E11 repeat: cell done in 378 s
+   v1-p4_AttackNetV1_fold1_seed42: repetition of E11 bit-identical
+== v1-p4_AttackNetV1_fold1_seed42: controls pass; cells E00, E10, E01, E11 with halves, duplicates checked, repetition identical
+   v2_1-p4_AttackNetV2_1_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_1-p4_AttackNetV2_1_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_1-p4_AttackNetV2_1_fold1_seed42: E00 through the chain reproduced
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E10: cell done in 412 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E01: cell done in 326 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E11: cell done in 383 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42: explicit E01 within the reference tolerance
+   v2_1-p4_AttackNetV2_1_fold1_seed42: explicit E11 within the reference tolerance
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E10 101-104: cell done in 178 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E10 105-108: cell done in 186 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E01 101-104: cell done in 170 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E01 105-108: cell done in 167 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E11 101-104: cell done in 180 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E11 105-108: cell done in 185 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42 E11 repeat: cell done in 379 s
+   v2_1-p4_AttackNetV2_1_fold1_seed42: repetition of E11 bit-identical
+== v2_1-p4_AttackNetV2_1_fold1_seed42: controls pass; cells E00, E10, E01, E11 with halves, duplicates checked, repetition identical
+   v2_2-p4_AttackNetV2_2_fold1_seed42: baseline reproduced (max |dp| 0.0e+00)
+   v2_2-p4_AttackNetV2_2_fold1_seed42: E00 reproduced (statistics identical: yes, max |dp| 0.0e+00)
+   v2_2-p4_AttackNetV2_2_fold1_seed42: E00 through the chain reproduced
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E10: cell done in 363 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E01: cell done in 250 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E11: cell done in 310 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42: explicit E01 within the reference tolerance
+   v2_2-p4_AttackNetV2_2_fold1_seed42: explicit E11 within the reference tolerance
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E10 101-104: cell done in 152 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E10 105-108: cell done in 151 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E01 101-104: cell done in 126 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E01 105-108: cell done in 125 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E11 101-104: cell done in 139 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E11 105-108: cell done in 138 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42 E11 repeat: cell done in 301 s
+   v2_2-p4_AttackNetV2_2_fold1_seed42: repetition of E11 bit-identical
+== v2_2-p4_AttackNetV2_2_fold1_seed42: controls pass; cells E00, E10, E01, E11 with halves, duplicates checked, repetition identical
+run folder: 20261128-ANETBN2X2-pilot-33d5d8e, wall 7923 s, process CPU 40044 s, peak memory 6.69 GB
+RESULT: PASS (trial)
