@@ -1,0 +1,14 @@
+test_same_input_same_bytes (__main__.MakeFigureTest.test_same_input_same_bytes) ... ok
+test_stop_missing_column (__main__.MakeFigureTest.test_stop_missing_column) ... ok
+test_stop_non_finite (__main__.MakeFigureTest.test_stop_non_finite) ... ok
+test_stop_row_count (__main__.MakeFigureTest.test_stop_row_count) ... ok
+test_stop_unexpected_network (__main__.MakeFigureTest.test_stop_unexpected_network) ... ok
+test_usage (__main__.MakeFigureTest.test_usage) ... ok
+test_valid_data_writes_four_files (__main__.MakeFigureTest.test_valid_data_writes_four_files) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.036s
+
+OK
+tests run: 7, failures: 0, errors: 0, skipped: 0
+RESULT: PASS

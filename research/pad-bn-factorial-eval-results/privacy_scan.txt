@@ -1,0 +1,58 @@
+privacy scan, 2026-12-02T15:09:58+01:00
+reference sets: 16 subject_id, 12614 sample_id, 24898 file names and stems
+reference sets read from the frame manifests of the official NUAA split (not from restricted files); per file: CSV fields compared; maximal digit runs not preceded by a decimal point, outside whole hexadecimal digests (64 or 40 digits, counted), compared with the subject_id; tokens and their file names compared with all three sets; absolute paths; PDF: raw bytes and decompressed streams; PNG: raw bytes and compressed text chunks
+RESULTS.md: csv fields 0, matches 0; digit runs 2144, matches 0; hex digests 0; token matches 0; absolute paths 0
+check_derive.py: csv fields 0, matches 0; digit runs 795, matches 0; hex digests 0; token matches 0; absolute paths 0
+check_derive_stops.py: csv fields 0, matches 0; digit runs 15, matches 0; hex digests 0; token matches 0; absolute paths 0
+check_make_figure.py: csv fields 0, matches 0; digit runs 31, matches 0; hex digests 0; token matches 0; absolute paths 0
+derive.py: csv fields 0, matches 0; digit runs 536, matches 0; hex digests 7; token matches 0; absolute paths 0
+derived/cell_means_anet.csv: csv fields 250, matches 0; digit runs 232, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/cell_means_arch.csv: csv fields 170, matches 0; digit runs 136, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/controls_summary.csv: csv fields 27, matches 0; digit runs 32, matches 0; hex digests 6; token matches 0; absolute paths 0
+derived/derive.log.txt: csv fields 0, matches 0; digit runs 180, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/effects_summary_anet.csv: csv fields 935, matches 0; digit runs 684, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/effects_summary_arch.csv: csv fields 629, matches 0; digit runs 414, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/gaps_summary_anet.csv: csv fields 2159, matches 0; digit runs 1668, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/gaps_summary_arch.csv: csv fields 731, matches 0; digit runs 528, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/montecarlo_test_summary_anet.csv: csv fields 336, matches 0; digit runs 241, matches 0; hex digests 0; token matches 0; absolute paths 0
+derived/montecarlo_test_summary_arch.csv: csv fields 228, matches 0; digit runs 137, matches 0; hex digests 0; token matches 0; absolute paths 0
+figures/figure_anet.pdf: csv fields 0, matches 0; digit runs 6583, matches 0; hex digests 0; token matches 0; absolute paths 0; PDF streams decompressed 25
+figures/figure_anet.png: csv fields 0, matches 0; digit runs 5579, matches 0; hex digests 0; token matches 0; absolute paths 0
+figures/figure_arch.pdf: csv fields 0, matches 0; digit runs 5036, matches 0; hex digests 0; token matches 0; absolute paths 0; PDF streams decompressed 19
+figures/figure_arch.png: csv fields 0, matches 0; digit runs 4039, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-anet-bn-factorial-results/runs/20261128-ANETBN2X2-p4-36-1ad187d/public/cells.csv: csv fields 9025, matches 0; digit runs 10013, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-anet-bn-factorial-results/runs/20261128-ANETBN2X2-p4-36-1ad187d/public/montecarlo.csv: csv fields 4224, matches 0; digit runs 5856, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-anet-bn-factorial-results/runs/20261129-ANETBN2X2-p12-36-25abf8f/public/cells.csv: csv fields 3625, matches 0; digit runs 3865, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-arch-bn-factorial-results/runs/20261127-ARCHBN2X2-p4-24-c9f9d70/public/cells.csv: csv fields 6025, matches 0; digit runs 6009, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-arch-bn-factorial-results/runs/20261127-ARCHBN2X2-p4-24-c9f9d70/public/montecarlo.csv: csv fields 2820, matches 0; digit runs 2597, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-arch-bn-factorial-results/runs/20261128-ARCHBN2X2-p12-24-19bcaef/public/cells.csv: csv fields 2425, matches 0; digit runs 2328, matches 0; hex digests 0; token matches 0; absolute paths 0
+inputs/pad-attacknet-eval-results/runs/20261124-ANETEVAL-7c22b1a/public/units.csv: csv fields 5772, matches 0; digit runs 6097, matches 0; hex digests 480; token matches 0; absolute paths 0
+make_figure.py: csv fields 0, matches 0; digit runs 107, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/conditions.txt: csv fields 0, matches 0; digit runs 62, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/console.log: csv fields 0, matches 0; digit runs 1702, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/SHA256SUMS: csv fields 0, matches 0; digit runs 0, matches 0; hex digests 17; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/controls.csv: csv fields 27, matches 0; digit runs 32, matches 0; hex digests 6; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/effects_anet.csv: csv fields 10545, matches 0; digit runs 7596, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/effects_arch.csv: csv fields 7035, matches 0; digit runs 4518, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/figure_data_anet.csv: csv fields 657, matches 0; digit runs 723, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/figure_data_arch.csv: csv fields 441, matches 0; digit runs 427, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/gaps_anet.csv: csv fields 26224, matches 0; digit runs 20303, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/gaps_arch.csv: csv fields 8752, matches 0; digit runs 5856, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/montecarlo_test_anet.csv: csv fields 3872, matches 0; digit runs 2758, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/montecarlo_test_arch.csv: csv fields 2585, matches 0; digit runs 1538, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/one_class_anet.csv: csv fields 175, matches 0; digit runs 184, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/one_class_arch.csv: csv fields 119, matches 0; digit runs 104, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/report.md: csv fields 0, matches 0; digit runs 73, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/reproduction_anet.csv: csv fields 2821, matches 0; digit runs 3385, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/reproduction_arch.csv: csv fields 1261, matches 0; digit runs 1369, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/results.json: csv fields 0, matches 0; digit runs 277, matches 0; hex digests 32; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/units_anet.csv: csv fields 4335, matches 0; digit runs 4009, matches 0; hex digests 288; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/public/units_arch.csv: csv fields 2895, matches 0; digit runs 2497, matches 0; hex digests 192; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/registration_record.json: csv fields 0, matches 0; digit runs 42, matches 0; hex digests 17; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/run.log: csv fields 0, matches 0; digit runs 1709, matches 0; hex digests 0; token matches 0; absolute paths 0
+runs/20261202-BN2X2EVAL-e695eba/status.json: csv fields 0, matches 0; digit runs 146, matches 0; hex digests 9; token matches 0; absolute paths 0
+test_logs/check_derive.txt: csv fields 0, matches 0; digit runs 12, matches 0; hex digests 0; token matches 0; absolute paths 0
+test_logs/check_derive_stops.txt: csv fields 0, matches 0; digit runs 56, matches 0; hex digests 0; token matches 0; absolute paths 0
+test_logs/check_make_figure.txt: csv fields 0, matches 0; digit runs 6, matches 0; hex digests 0; token matches 0; absolute paths 0
+test_logs/make_figure.txt: csv fields 0, matches 0; digit runs 2, matches 0; hex digests 0; token matches 0; absolute paths 0
+files scanned: 54; identifier and path matches: 0

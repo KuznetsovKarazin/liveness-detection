@@ -1,0 +1,459 @@
+{
+ "schema": "pad-bn-factorial-eval/1",
+ "run_id": "20261202-BN2X2EVAL-e695eba",
+ "commit": "e695eba",
+ "dirty": false,
+ "config_sha256": "5121e9c49c57122dd727e44d6c8f6cf4e3af2ce621565b93bb5e2eed4c6cf826",
+ "command": "evaluate",
+ "command_line": "python -I -B scripts/pad_bn_factorial_eval.py evaluate --config delivery/bn2x2eval/pad_bn_factorial_eval.json --out-root results/bn2x2eval --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": [],
+  "second_reading": false,
+  "earlier_readings": []
+ },
+ "second_reading": false,
+ "hooks": {
+  "official_configuration": true,
+  "set": [],
+  "changed": []
+ },
+ "registration": {
+  "43": {
+   "merged_commit": "e4b25a6734a1ff24fdaed068cf0b6be215f1edf2",
+   "head_commit": "6695b29919d4400acd004193915d5cfaf62a0036"
+  },
+  "44": {
+   "merged_commit": "78f2bc4c5559f711943e20bd84118585094ce22c",
+   "head_commit": "cca92eb7fd4d7b5b3049eacb35c544e9c4e2f8df"
+  }
+ },
+ "registration_record_sha256": "5d38eb0fe43e427434b2b6102cb09bd41f273a970442d441f0f76a37a8b3f3a5",
+ "status": "PASS",
+ "started": "2026-12-02T12:44:06+0100",
+ "finished": "2026-12-02T14:01:54+0100",
+ "wall_seconds": 4668.5,
+ "process_cpu_seconds": 40127.0,
+ "guardian": {
+  "threshold": 0.5,
+  "units": 120,
+  "cells": 4,
+  "networks": 5
+ },
+ "identifiers": 16,
+ "draws": {
+  "seed": 20261122,
+  "size": 10000
+ },
+ "registrations": {
+  "arch": {
+   "registration": "PR #43 (LivenessNet, ResNet-18)",
+   "effects_acer_patience_4": {
+    "LivenessNet": {
+     "augmentation": {
+      "estimate": -1.8923726227189999,
+      "low": -3.085396451745338,
+      "high": -0.6550229240175973,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "dropout": {
+      "estimate": 0.322692166107076,
+      "low": -0.24639535966880974,
+      "high": 0.8482424980087846,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "interaction": {
+      "estimate": -0.2016272886688708,
+      "low": -0.479263628087624,
+      "high": -0.010840647339750207,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     }
+    },
+    "ResNet-18": {
+     "augmentation": {
+      "estimate": -2.3710099166419942,
+      "low": -5.713829000658743,
+      "high": 2.4396287968135377,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "dropout": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "interaction": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     }
+    }
+   }
+  },
+  "anet": {
+   "registration": "PR #44 (AttackNetV1, AttackNetV2_1, AttackNetV2_2)",
+   "effects_acer_patience_4": {
+    "AttackNetV1": {
+     "augmentation": {
+      "estimate": -4.723275004415547,
+      "low": -6.945181132149145,
+      "high": -0.5179687561946791,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "dropout": {
+      "estimate": -0.9019176903398586,
+      "low": -2.8653647677308074,
+      "high": 2.368053595478644,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "interaction": {
+      "estimate": 1.012444353004473,
+      "low": -1.409753630351077,
+      "high": 2.612929678192648,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     }
+    },
+    "AttackNetV2_1": {
+     "augmentation": {
+      "estimate": -4.532884556873031,
+      "low": -7.769654721829811,
+      "high": -0.6865801531989129,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "dropout": {
+      "estimate": 0.8589765134108726,
+      "low": -1.8238290686585086,
+      "high": 3.0445966872302415,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "interaction": {
+      "estimate": 2.6338388464219817,
+      "low": -0.23585317174548504,
+      "high": 4.9844088670410445,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     }
+    },
+    "AttackNetV2_2": {
+     "augmentation": {
+      "estimate": -4.221266419406258,
+      "low": -8.493400508878382,
+      "high": -1.0284800346894907,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "dropout": {
+      "estimate": -0.6718658467346819,
+      "low": -1.7536609561040724,
+      "high": 1.3687568474144598,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     },
+     "interaction": {
+      "estimate": 2.052925759184475,
+      "low": 0.47199132586987036,
+      "high": 3.662891816150433,
+      "valid": 9076,
+      "invalid": 924,
+      "units": 12
+     }
+    }
+   }
+  }
+ },
+ "e00_bit_identity": {
+  "units": 120,
+  "statistics_identical": 120,
+  "stored_statistics_identical": 120,
+  "dev_scores_identical": 120
+ },
+ "e00_units_reproduced": {
+  "archeval": {
+   "units_csv_sha256": "677f9ec889d417b52664f22f030e3920e034e3d3206d62a2a81b0ee0395adb86",
+   "exact": true
+  },
+  "aneteval": {
+   "units_csv_sha256": "33a648f46d91d717f0f2a848f97c1981307085bb0f920e98b596235b6ffbce62",
+   "exact": true
+  }
+ },
+ "dev_reproduction": {
+  "checked": 312,
+  "passed": 312
+ },
+ "test_frames_per_fold": [
+  3242,
+  3114,
+  3439,
+  2819
+ ],
+ "test_frame_ids_sha256": {
+  "1": "fe6b52de98454d83d7a0fef656bc336a629dad7674ed36589934197d37226386",
+  "2": "2f5a34f410d97af0b31a567cca5f2a25846ed2961981727df47d72135247980f",
+  "3": "456c0a9e6f2c18004849aebda8a695d2f1e72b2c766f3b5320189582a2e2fa1f",
+  "4": "4e315c1d6bc03045be8783caf52cef168ba4b5cc307fbd638d4d35701ad897e1"
+ },
+ "machine": {
+  "processor": "Apple M5 Pro",
+  "core_levels": [
+   {
+    "name": "Super",
+    "physical_cores": 5
+   },
+   {
+    "name": "Performance",
+    "physical_cores": 10
+   }
+  ],
+  "ram_gb": 24.0,
+  "os": "macOS 27.2.1",
+  "logical_cpus": 15,
+  "architecture": "arm64"
+ },
+ "environment": {
+  "python": "3.11.16",
+  "numpy": "1.26.4",
+  "platform": "darwin",
+  "tensorflow": "2.15.0",
+  "tensorflow-metal": "1.1.0",
+  "keras": "2.15.0",
+  "opencv": "4.11.0",
+  "tensorflow_installed": "2.15.0"
+ },
+ "machine_rule": {
+  "archbn2x2": {
+   "trial_run": "20261119-ARCHTRIAL-b8f7cca",
+   "machine": {
+    "processor": {
+     "trial": "Apple M5 Pro",
+     "now": "Apple M5 Pro",
+     "equal": true
+    },
+    "core_levels": {
+     "trial": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "now": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "equal": true
+    },
+    "ram_gb": {
+     "trial": 24.0,
+     "now": 24.0,
+     "equal": true
+    },
+    "os": {
+     "trial": "macOS 27.2.1",
+     "now": "macOS 27.2.1",
+     "equal": true
+    },
+    "logical_cpus": {
+     "trial": 15,
+     "now": 15,
+     "equal": true
+    },
+    "architecture": {
+     "trial": "arm64",
+     "now": "arm64",
+     "equal": true
+    }
+   },
+   "versions": {
+    "python": {
+     "trial": "3.11.16",
+     "now": "3.11.16",
+     "equal": true
+    },
+    "numpy": {
+     "trial": "1.26.4",
+     "now": "1.26.4",
+     "equal": true
+    },
+    "tensorflow_installed": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "keras": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "platform": {
+     "trial": "darwin",
+     "now": "darwin",
+     "equal": true
+    }
+   },
+   "equal": true
+  },
+  "anetbn2x2": {
+   "trial_run": "20261122-ANETTRIAL-a951ed0",
+   "machine": {
+    "processor": {
+     "trial": "Apple M5 Pro",
+     "now": "Apple M5 Pro",
+     "equal": true
+    },
+    "core_levels": {
+     "trial": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "now": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "equal": true
+    },
+    "ram_gb": {
+     "trial": 24.0,
+     "now": 24.0,
+     "equal": true
+    },
+    "os": {
+     "trial": "macOS 27.2.1",
+     "now": "macOS 27.2.1",
+     "equal": true
+    },
+    "logical_cpus": {
+     "trial": 15,
+     "now": 15,
+     "equal": true
+    },
+    "architecture": {
+     "trial": "arm64",
+     "now": "arm64",
+     "equal": true
+    }
+   },
+   "versions": {
+    "python": {
+     "trial": "3.11.16",
+     "now": "3.11.16",
+     "equal": true
+    },
+    "numpy": {
+     "trial": "1.26.4",
+     "now": "1.26.4",
+     "equal": true
+    },
+    "tensorflow_installed": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "keras": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "platform": {
+     "trial": "darwin",
+     "now": "darwin",
+     "equal": true
+    }
+   },
+   "equal": true
+  }
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "checks": {
+  "configuration_unchanged": true,
+  "code_unchanged": 20,
+  "trial_runs_unchanged": 4,
+  "evaluations_unchanged": 2
+ },
+ "code_sha256": {
+  "scripts/pad_bn_factorial_definitions.py": "9a1eb2963e14a8fb134b33f31bcb93f8f5e448b6fee06833105d2830c63ba467",
+  "scripts/pad_anet_eval.py": "3892b1b2439cb02511dcd22fe91bfb4bcc6df76cb052e90af979fd9ecb27993e",
+  "scripts/pad_arch_eval.py": "645db0e5461cecf5f2dece4d7e86ec7bb0e5613710cfe360e6426b57565cd52d",
+  "scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+  "scripts/pad_anet_bn_factorial.py": "b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb",
+  "scripts/pad_arch_definitions.py": "7bef6b62c9df355ca9ce1eb971dea142825b5aebb48c313d45087cbb899b5bff",
+  "scripts/pad_anet_definitions.py": "8e17acd107ffc7e09072d81e6247fe2c476381dd1508673178d789a70f5531b5",
+  "scripts/pad_arch_run.py": "c79a8eb834a1bee1e467513cee5cc548321ab5e7c0be007a5f7ad6240b9d503a",
+  "scripts/pad_anet_run.py": "b8229c231ddd9d54aa01ba9b7287f696009930243081787e9d7c2c2d9d38a3cc",
+  "scripts/pad_anet_comparison.py": "4f6e4324bf6f4bf1971e6b8797e0763bfbb308fe792c11a35365da667b72cb10",
+  "scripts/pad_arch_comparison.py": "8f9a7c314acef2b6c00bd37b9d3089c94ea5c6acfc55b27b89ce8ddd6d8f7451",
+  "scripts/pad_arch_models.py": "72790b4fdc8a9f56e4ef5494c8f7fdd87cbfa3bf752eb471e531b524848a5832",
+  "scripts/pad_anet_models.py": "cbdc735b2fca528d776cf1dc846a0ffbf6db2af85f1f1e3715d4c7fa709f403b",
+  "scripts/nuaa_bn_recalibration.py": "8c228ef400f5ef4337612477b23113fb6b8cac5364a5ff026e2c0ac8096734f5",
+  "scripts/nuaa_bn_test.py": "909869a8b127ae96d0a184f6294ac1017bd28fbcec20c2d83355b9b370b7dfbb",
+  "scripts/nuaa_folds_run.py": "82fed566cfa8ac0b280b55edbf430e7051dff1ae83d17a902d78157f2c72ffb2",
+  "scripts/nuaa_session_ablation_run.py": "9c45255199b87a41126b77867d5bbcf0da6f6ecf1684bf8fdd89185f463a276e",
+  "scripts/m2_writers.py": "22760abc368dede3aa0a690a241f6622afe1ba586940422497db8a33994ee34a",
+  "scripts/path_guard.py": "e5fa9c835c23745ff932e157a44d3104eb9713d86bbdecc9cdbbd3caa7a7ee34",
+  "scripts/pad_bn_factorial_eval.py": "a91cb03315a780d3775b7ca26c430e870eb1f1bec0654c2eae60e6b72451bd2a"
+ },
+ "test_read": "the NUAA test of the three new states is read once, by evaluate, after every check that does not need it. check-inputs: this configuration and the registration record when present; the two 2x2 configurations (pad_arch_bn_factorial.load_config and the engine of pad_anet_bn_factorial) and the configurations of their parent runs with what pad_arch_run.load_pins and pad_anet_bn_factorial.load_pins read; the code files pinned here; of the four complete 2x2 runs (p4-24, p12-24, p4-36, p12-36) status.json, the two SHA256SUMS, public/controls.csv, cells.csv, montecarlo.csv and summary.json, and of restricted/ only <unit>_<cell>_all_bn.json and <unit>_<cell>_all_dev.csv of the cells used (E10, E01, E11; for ResNet-18 also E00 and the two copies); of each parent run status.json and the restricted SHA256SUMS; of the evaluations 20261121-ARCHEVAL-332fbdf and 20261124-ANETEVAL-7c22b1a status.json, the two SHA256SUMS, public/units.csv and the 120 restricted <unit>_test_scores.csv (the E00 test scores, already published as aggregates: read to reproduce units.csv exactly and to give E00); what pad_arch_comparison.load_inputs reads (manifests, cache and extracted frames hashed and loaded whole). evaluate, in addition: the dev frames of each fold and each parent checkpoint (the new states scored on the dev); only after every dev reproduction and a re-verification, the fold schema and the test frames of each fold, assembled once and scored by the new states of the fold. An audit hook on every Python open, with the rules of the 2x2 guard, refuses before opening: any file under results/ and data/ outside the declared set; the forbidden folders; any file with more than one hard link outside the Python installation and the system folders; the four forbidden names of the 2x2 (fold test manifests and test score files) before test_read_started and the three of the test score files after it, with one exception to the names only (every other rule applies): the 120 declared E00 files reached by their declared paths, and the files that the command writes in restricted/ of its own evaluation folder; and anything outside the repository other than the Python installation, the system folders, the temporary folder and the Keras configuration folder"
+}

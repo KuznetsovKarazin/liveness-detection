@@ -1,0 +1,127 @@
+registration,network,patience,subset,metric,quantity,mean_pp,low_pp,high_pp,interval_vs_zero,valid_draws,invalid_draws,units_positive,units_negative,units_zero,min_unit_pp,max_unit_pp
+anet,AttackNetV1,4,primary,acer,G(E00),11.394015,4.618204,17.595688,above zero,9076,924,8,4,0,-12.594338,54.195657
+anet,AttackNetV1,4,primary,acer,G(E10),8.563112,2.046650,15.376772,above zero,9076,924,8,4,0,-7.566632,33.988224
+anet,AttackNetV1,4,primary,acer,G(E01),10.169405,4.014610,17.252403,above zero,9076,924,7,5,0,-16.383259,59.094079
+anet,AttackNetV1,4,primary,acer,G(E11),8.552574,2.617117,15.229007,above zero,9076,924,8,4,0,-13.285881,39.839240
+anet,AttackNetV1,4,primary,acer,augmentation difference of the gaps,-2.830902,-4.852525,1.117803,contains zero,9076,924,5,7,0,-22.218786,7.399326
+anet,AttackNetV1,4,primary,acer,dropout difference of the gaps,-1.224610,-3.200612,2.184048,contains zero,9076,924,6,6,0,-14.789434,10.158148
+anet,AttackNetV1,4,primary,acer,interaction difference of the gaps,1.214072,-1.220448,2.917962,contains zero,9076,924,7,5,0,-5.059482,17.557214
+anet,AttackNetV1,4,primary,apcer,G(E00),29.867970,21.150257,39.997106,above zero,9346,654,10,2,0,-10.137276,72.855750
+anet,AttackNetV1,4,primary,apcer,G(E10),29.020918,20.988527,38.489454,above zero,9346,654,11,1,0,-10.401267,72.807018
+anet,AttackNetV1,4,primary,apcer,G(E01),28.825106,20.266571,38.742332,above zero,9346,654,10,2,0,-15.839493,70.175439
+anet,AttackNetV1,4,primary,apcer,G(E11),29.012083,20.569870,38.343890,above zero,9346,654,11,1,0,-7.550158,68.177388
+anet,AttackNetV1,4,primary,apcer,augmentation difference of the gaps,-0.847052,-2.376080,0.534697,contains zero,9346,654,3,9,0,-10.665201,16.420275
+anet,AttackNetV1,4,primary,apcer,dropout difference of the gaps,-1.042864,-2.016071,-0.008343,below zero,9346,654,6,6,0,-11.351637,5.676606
+anet,AttackNetV1,4,primary,apcer,interaction difference of the gaps,1.034028,0.028972,1.732125,above zero,9346,654,7,5,0,-1.949318,7.497360
+anet,AttackNetV1,4,primary,bpcer,G(E00),-7.079941,-19.912905,1.972347,contains zero,9307,693,5,7,0,-48.278285,44.744526
+anet,AttackNetV1,4,primary,bpcer,G(E10),-11.894694,-24.529967,-2.082216,below zero,9307,693,4,8,0,-52.189781,31.482783
+anet,AttackNetV1,4,primary,bpcer,G(E01),-8.486296,-17.591149,-0.033882,below zero,9307,693,5,7,0,-48.613139,55.401460
+anet,AttackNetV1,4,primary,bpcer,G(E11),-11.906934,-22.226010,-2.879489,below zero,9307,693,4,8,0,-53.649635,25.509487
+anet,AttackNetV1,4,primary,bpcer,augmentation difference of the gaps,-4.814753,-8.514247,2.718716,contains zero,9307,693,7,5,0,-47.591241,13.945946
+anet,AttackNetV1,4,primary,bpcer,dropout difference of the gaps,-1.406356,-5.345691,5.154405,contains zero,9307,693,5,7,0,-35.255474,19.682769
+anet,AttackNetV1,4,primary,bpcer,interaction difference of the gaps,1.394115,-3.441408,4.837939,contains zero,9307,693,5,7,0,-8.854533,33.795620
+anet,AttackNetV1,12,descriptive,acer,G(E00),11.712236,3.625465,20.056149,above zero,9076,924,9,3,0,-23.238249,54.195657
+anet,AttackNetV1,12,descriptive,acer,G(E10),7.572768,-0.027818,15.834844,contains zero,9076,924,8,4,0,-24.935272,31.976872
+anet,AttackNetV1,12,descriptive,acer,G(E01),10.349717,1.973028,19.617822,above zero,9076,924,8,4,0,-24.540512,59.094079
+anet,AttackNetV1,12,descriptive,acer,G(E11),7.773690,-0.035987,16.348032,contains zero,9076,924,8,4,0,-22.452524,39.839240
+anet,AttackNetV1,12,descriptive,acer,augmentation difference of the gaps,-4.139469,-6.926418,-0.084930,below zero,9076,924,2,10,0,-22.218786,5.027706
+anet,AttackNetV1,12,descriptive,acer,dropout difference of the gaps,-1.362519,-3.095455,0.875129,contains zero,9076,924,6,6,0,-14.789434,4.898421
+anet,AttackNetV1,12,descriptive,acer,interaction difference of the gaps,1.563441,-0.674276,3.654263,contains zero,9076,924,6,6,0,-5.059482,17.557214
+anet,AttackNetV1,12,descriptive,apcer,G(E00),31.685162,23.834232,41.105134,above zero,9346,654,11,1,0,-2.692714,63.646789
+anet,AttackNetV1,12,descriptive,apcer,G(E10),29.190810,21.626440,38.175401,above zero,9346,654,11,1,0,-0.897571,66.800459
+anet,AttackNetV1,12,descriptive,apcer,G(E01),32.913707,24.953722,42.283425,above zero,9346,654,12,0,0,2.270327,62.786697
+anet,AttackNetV1,12,descriptive,apcer,G(E11),30.297017,22.674335,39.089792,above zero,9346,654,12,0,0,1.689546,66.685780
+anet,AttackNetV1,12,descriptive,apcer,augmentation difference of the gaps,-2.494352,-3.511177,-1.608164,below zero,9346,654,3,9,0,-10.940077,3.153670
+anet,AttackNetV1,12,descriptive,apcer,dropout difference of the gaps,1.228545,0.282124,2.146661,above zero,9346,654,7,5,0,-4.617922,5.676606
+anet,AttackNetV1,12,descriptive,apcer,interaction difference of the gaps,-0.122338,-0.579593,0.313626,contains zero,9346,654,5,7,0,-2.375924,1.742344
+anet,AttackNetV1,12,descriptive,bpcer,G(E00),-8.260689,-23.290884,6.150324,contains zero,9307,693,4,8,0,-48.278285,44.744526
+anet,AttackNetV1,12,descriptive,bpcer,G(E10),-14.045274,-27.983646,-1.838247,below zero,9307,693,4,8,0,-52.189781,37.245257
+anet,AttackNetV1,12,descriptive,bpcer,G(E01),-12.214272,-26.829515,2.319737,contains zero,9307,693,4,8,0,-51.351351,55.401460
+anet,AttackNetV1,12,descriptive,bpcer,G(E11),-14.749636,-28.995477,-1.258087,below zero,9307,693,4,8,0,-53.649635,34.293746
+anet,AttackNetV1,12,descriptive,bpcer,augmentation difference of the gaps,-5.784585,-11.563354,2.211290,contains zero,9307,693,7,5,0,-47.591241,13.945946
+anet,AttackNetV1,12,descriptive,bpcer,dropout difference of the gaps,-3.953583,-7.012008,0.350708,contains zero,9307,693,5,7,0,-35.255474,10.656934
+anet,AttackNetV1,12,descriptive,bpcer,interaction difference of the gaps,3.249221,-1.221020,7.424198,contains zero,9307,693,7,5,0,-8.854533,33.795620
+anet,AttackNetV2_1,4,primary,acer,G(E00),12.727701,8.887858,16.765842,above zero,9076,924,9,3,0,-10.563287,29.645318
+anet,AttackNetV2_1,4,primary,acer,G(E10),10.087189,4.551922,15.606993,above zero,9076,924,10,2,0,-21.051029,26.408916
+anet,AttackNetV2_1,4,primary,acer,G(E01),13.263985,8.114648,17.659702,above zero,9076,924,8,4,0,-7.709752,30.887715
+anet,AttackNetV2_1,4,primary,acer,G(E11),13.458939,8.752040,17.248330,above zero,9076,924,9,3,0,-4.900283,27.802978
+anet,AttackNetV2_1,4,primary,acer,augmentation difference of the gaps,-2.640512,-5.730130,1.010000,contains zero,9076,924,4,8,0,-10.755541,4.186696
+anet,AttackNetV2_1,4,primary,acer,dropout difference of the gaps,0.536284,-2.045035,2.630831,contains zero,9076,924,5,7,0,-10.830062,9.398271
+anet,AttackNetV2_1,4,primary,acer,interaction difference of the gaps,2.835466,0.001744,5.221293,above zero,9076,924,8,4,0,-4.548826,12.528038
+anet,AttackNetV2_1,4,primary,apcer,G(E00),31.201513,25.354371,37.701590,above zero,9346,654,10,2,0,-11.140444,79.385965
+anet,AttackNetV2_1,4,primary,apcer,G(E10),34.911157,30.074025,40.565313,above zero,9346,654,10,2,0,-9.345301,77.923977
+anet,AttackNetV2_1,4,primary,apcer,G(E01),24.563707,18.899157,29.698228,above zero,9346,654,10,2,0,-14.836325,78.947368
+anet,AttackNetV2_1,4,primary,apcer,G(E11),26.927210,21.829482,31.873720,above zero,9346,654,10,2,0,-17.476241,77.046784
+anet,AttackNetV2_1,4,primary,apcer,augmentation difference of the gaps,3.709643,0.982791,7.530933,above zero,9346,654,9,3,0,-4.357798,11.793372
+anet,AttackNetV2_1,4,primary,apcer,dropout difference of the gaps,-6.637806,-10.460214,-3.977335,below zero,9346,654,1,11,0,-19.785575,0.369588
+anet,AttackNetV2_1,4,primary,apcer,interaction difference of the gaps,-1.346141,-3.922401,0.963545,contains zero,9346,654,5,7,0,-10.995052,4.472477
+anet,AttackNetV2_1,4,primary,bpcer,G(E00),-5.746112,-13.534167,0.642426,contains zero,9307,693,5,7,0,-37.947997,17.518248
+anet,AttackNetV2_1,4,primary,bpcer,G(E10),-14.736779,-26.928088,-4.391820,below zero,9307,693,3,9,0,-40.899508,5.692200
+anet,AttackNetV2_1,4,primary,bpcer,G(E01),1.964263,-6.191657,8.599630,contains zero,9307,693,7,5,0,-36.191145,40.729927
+anet,AttackNetV2_1,4,primary,bpcer,G(E11),-0.009331,-8.399542,5.802378,contains zero,9307,693,7,5,0,-37.245257,27.125791
+anet,AttackNetV2_1,4,primary,bpcer,augmentation difference of the gaps,-8.990667,-14.158264,-3.158896,below zero,9307,693,2,10,0,-28.978102,1.729730
+anet,AttackNetV2_1,4,primary,bpcer,dropout difference of the gaps,7.710375,2.844494,10.632569,above zero,9307,693,7,4,1,-1.874549,23.567568
+anet,AttackNetV2_1,4,primary,bpcer,interaction difference of the gaps,7.017073,1.332168,11.826080,above zero,9307,693,10,2,0,-7.518248,27.541456
+anet,AttackNetV2_1,12,descriptive,acer,G(E00),13.689701,10.093147,17.242534,above zero,9076,924,10,2,0,-1.979425,29.645318
+anet,AttackNetV2_1,12,descriptive,acer,G(E10),11.289050,5.297798,16.677108,above zero,9076,924,11,1,0,-10.827021,26.408916
+anet,AttackNetV2_1,12,descriptive,acer,G(E01),14.913464,9.689374,19.380044,above zero,9076,924,11,1,0,-1.135705,30.887715
+anet,AttackNetV2_1,12,descriptive,acer,G(E11),14.180248,9.176489,17.748341,above zero,9076,924,11,1,0,-1.497834,27.802978
+anet,AttackNetV2_1,12,descriptive,acer,augmentation difference of the gaps,-2.400652,-6.216482,1.133068,contains zero,9076,924,3,9,0,-12.036502,4.186696
+anet,AttackNetV2_1,12,descriptive,acer,dropout difference of the gaps,1.223763,-1.805028,3.628100,contains zero,9076,924,7,5,0,-10.830062,9.514712
+anet,AttackNetV2_1,12,descriptive,acer,interaction difference of the gaps,1.667436,-0.701616,4.025088,contains zero,9076,924,6,6,0,-4.548826,12.528038
+anet,AttackNetV2_1,12,descriptive,apcer,G(E00),32.877734,27.098355,38.668369,above zero,9346,654,12,0,0,12.565998,68.372320
+anet,AttackNetV2_1,12,descriptive,apcer,G(E10),34.747392,30.086006,39.228232,above zero,9346,654,12,0,0,10.454065,66.959064
+anet,AttackNetV2_1,12,descriptive,apcer,G(E01),27.919598,21.446799,33.559870,above zero,9346,654,12,0,0,9.556494,69.249513
+anet,AttackNetV2_1,12,descriptive,apcer,G(E11),28.023646,22.566541,32.976030,above zero,9346,654,12,0,0,2.217529,67.933723
+anet,AttackNetV2_1,12,descriptive,apcer,augmentation difference of the gaps,1.869658,-1.054392,6.092061,contains zero,9346,654,7,5,0,-4.357798,11.793372
+anet,AttackNetV2_1,12,descriptive,apcer,dropout difference of the gaps,-4.958136,-8.723891,-2.190466,below zero,9346,654,2,10,0,-19.785575,5.543823
+anet,AttackNetV2_1,12,descriptive,apcer,interaction difference of the gaps,-1.765611,-3.835691,0.099807,contains zero,9346,654,5,7,0,-10.995052,4.472477
+anet,AttackNetV2_1,12,descriptive,bpcer,G(E00),-5.498332,-12.652410,-0.222013,below zero,9307,693,6,6,0,-37.947997,20.449754
+anet,AttackNetV2_1,12,descriptive,bpcer,G(E10),-12.169293,-24.754174,-2.249303,below zero,9307,693,4,8,0,-40.899508,11.454673
+anet,AttackNetV2_1,12,descriptive,bpcer,G(E01),1.907329,-6.073059,8.067596,contains zero,9307,693,7,5,0,-36.191145,40.729927
+anet,AttackNetV2_1,12,descriptive,bpcer,G(E11),0.336850,-8.153130,5.789657,contains zero,9307,693,7,5,0,-37.245257,35.910049
+anet,AttackNetV2_1,12,descriptive,bpcer,augmentation difference of the gaps,-6.670961,-12.545874,-1.679763,below zero,9307,693,4,8,0,-20.908435,6.496350
+anet,AttackNetV2_1,12,descriptive,bpcer,dropout difference of the gaps,7.405661,1.885044,11.278034,above zero,9307,693,8,3,1,-1.874549,23.675676
+anet,AttackNetV2_1,12,descriptive,bpcer,interaction difference of the gaps,5.100482,-0.283031,9.995680,contains zero,9307,693,8,4,0,-7.518248,27.541456
+anet,AttackNetV2_2,4,primary,acer,G(E00),6.221585,1.491292,11.266640,above zero,9076,924,5,7,0,-10.259026,30.462650
+anet,AttackNetV2_2,4,primary,acer,G(E10),3.892692,-3.728189,10.182715,contains zero,9076,924,5,7,0,-13.178571,31.541469
+anet,AttackNetV2_2,4,primary,acer,G(E01),5.227027,0.082995,11.491754,above zero,9076,924,6,6,0,-22.889980,35.431762
+anet,AttackNetV2_2,4,primary,acer,G(E11),5.152687,-1.100972,11.130535,contains zero,9076,924,5,7,0,-13.323658,34.849871
+anet,AttackNetV2_2,4,primary,acer,augmentation difference of the gaps,-2.328894,-6.507429,0.312657,contains zero,9076,924,6,6,0,-14.294440,10.021433
+anet,AttackNetV2_2,4,primary,acer,dropout difference of the gaps,-0.994558,-2.010588,0.995573,contains zero,9076,924,8,4,0,-12.630954,4.969112
+anet,AttackNetV2_2,4,primary,acer,interaction difference of the gaps,2.254553,0.735577,3.855483,above zero,9076,924,10,2,0,-1.660710,5.801478
+anet,AttackNetV2_2,4,primary,apcer,G(E00),21.309834,15.822435,27.732323,above zero,9346,654,8,4,0,-5.491024,76.267057
+anet,AttackNetV2_2,4,primary,apcer,G(E10),21.305028,14.349821,27.928635,above zero,9346,654,9,3,0,-13.357973,78.654971
+anet,AttackNetV2_2,4,primary,apcer,G(E01),21.162016,15.512021,27.681289,above zero,9346,654,10,2,0,-11.269929,71.442495
+anet,AttackNetV2_2,4,primary,apcer,G(E11),23.333302,17.298358,29.330467,above zero,9346,654,10,2,0,-9.081309,73.343080
+anet,AttackNetV2_2,4,primary,apcer,augmentation difference of the gaps,-0.004806,-3.676866,1.860101,contains zero,9346,654,6,6,0,-10.718057,6.706982
+anet,AttackNetV2_2,4,primary,apcer,dropout difference of the gaps,-0.147819,-1.403559,1.650818,contains zero,9346,654,6,6,0,-6.981858,7.602957
+anet,AttackNetV2_2,4,primary,apcer,interaction difference of the gaps,2.176093,1.322542,2.977722,above zero,9346,654,9,3,0,-1.146789,7.602957
+anet,AttackNetV2_2,4,primary,bpcer,G(E00),-8.866664,-19.059065,-1.200285,below zero,9307,693,3,8,1,-38.978102,18.321168
+anet,AttackNetV2_2,4,primary,bpcer,G(E10),-13.519645,-30.969536,-2.774102,below zero,9307,693,3,8,1,-38.832117,13.562895
+anet,AttackNetV2_2,4,primary,bpcer,G(E01),-10.707961,-21.183218,-0.156630,below zero,9307,693,4,7,1,-47.891892,14.452555
+anet,AttackNetV2_2,4,primary,bpcer,G(E11),-13.027929,-27.079760,-2.819454,below zero,9307,693,5,7,0,-40.583942,13.843992
+anet,AttackNetV2_2,4,primary,bpcer,augmentation difference of the gaps,-4.652981,-12.983131,0.795361,contains zero,9307,693,5,7,0,-31.074261,15.027027
+anet,AttackNetV2_2,4,primary,bpcer,dropout difference of the gaps,-1.841297,-4.678113,2.589588,contains zero,9307,693,5,6,1,-32.864865,13.722628
+anet,AttackNetV2_2,4,primary,bpcer,interaction difference of the gaps,2.333013,-0.312842,5.286255,contains zero,9307,693,7,5,0,-4.525547,8.291276
+anet,AttackNetV2_2,12,descriptive,acer,G(E00),8.824233,4.892909,12.844125,above zero,9076,924,9,3,0,-7.819887,26.422935
+anet,AttackNetV2_2,12,descriptive,acer,G(E10),4.251313,-3.333806,10.366194,contains zero,9076,924,8,4,0,-13.178571,21.186508
+anet,AttackNetV2_2,12,descriptive,acer,G(E01),9.586845,5.220795,13.890360,above zero,9076,924,9,3,0,-6.264063,26.724011
+anet,AttackNetV2_2,12,descriptive,acer,G(E11),5.927702,-0.629300,11.447914,contains zero,9076,924,8,4,0,-13.323658,25.260999
+anet,AttackNetV2_2,12,descriptive,acer,augmentation difference of the gaps,-4.572920,-10.303015,-0.435653,below zero,9076,924,4,8,0,-14.294440,2.687568
+anet,AttackNetV2_2,12,descriptive,acer,dropout difference of the gaps,0.762612,-0.407081,1.650832,contains zero,9076,924,10,2,0,-2.041985,3.795171
+anet,AttackNetV2_2,12,descriptive,acer,interaction difference of the gaps,0.913777,-0.531619,3.163083,contains zero,9076,924,6,6,0,-4.253946,6.719472
+anet,AttackNetV2_2,12,descriptive,apcer,G(E00),22.548584,17.130886,28.302982,above zero,9346,654,11,1,0,-2.418911,55.506823
+anet,AttackNetV2_2,12,descriptive,apcer,G(E10),22.172384,15.576907,28.098443,above zero,9346,654,12,0,0,3.298516,56.042885
+anet,AttackNetV2_2,12,descriptive,apcer,G(E01),24.460991,19.036894,30.093790,above zero,9346,654,11,1,0,-5.442551,54.727096
+anet,AttackNetV2_2,12,descriptive,apcer,G(E11),23.661785,17.062643,29.427587,above zero,9346,654,12,0,0,2.748763,56.189084
+anet,AttackNetV2_2,12,descriptive,apcer,augmentation difference of the gaps,-0.376200,-2.216751,0.936834,contains zero,9346,654,6,6,0,-10.559662,8.772936
+anet,AttackNetV2_2,12,descriptive,apcer,dropout difference of the gaps,1.912407,0.900941,2.808242,above zero,9346,654,8,4,0,-3.023639,5.860612
+anet,AttackNetV2_2,12,descriptive,apcer,interaction difference of the gaps,-0.423006,-1.136200,0.006059,contains zero,9346,654,4,8,0,-2.692714,2.253986
+anet,AttackNetV2_2,12,descriptive,bpcer,G(E00),-4.900118,-12.495807,2.131053,contains zero,9307,693,5,7,0,-33.357664,18.321168
+anet,AttackNetV2_2,12,descriptive,bpcer,G(E10),-13.669758,-29.663279,-3.474009,below zero,9307,693,3,9,0,-34.379562,4.427266
+anet,AttackNetV2_2,12,descriptive,bpcer,G(E01),-5.287301,-13.987095,2.414177,contains zero,9307,693,5,6,1,-34.890511,14.452555
+anet,AttackNetV2_2,12,descriptive,bpcer,G(E11),-11.806381,-24.863348,-3.164478,below zero,9307,693,4,8,0,-36.423358,3.503650
+anet,AttackNetV2_2,12,descriptive,bpcer,augmentation difference of the gaps,-8.769639,-20.441059,-0.212141,below zero,9307,693,2,10,0,-31.074261,1.513514
+anet,AttackNetV2_2,12,descriptive,bpcer,dropout difference of the gaps,-0.387183,-2.463087,1.128823,contains zero,9307,693,6,6,0,-3.868613,3.162333
+anet,AttackNetV2_2,12,descriptive,bpcer,interaction difference of the gaps,2.250559,-0.623010,6.734930,contains zero,9307,693,6,6,0,-7.135135,14.852199

@@ -1,0 +1,21 @@
+inputs: 7 copies of published files, SHA-256 equal to the published SHA256SUMS
+20261202-BN2X2EVAL-e695eba: public/SHA256SUMS (17 files) and the SHA-256 of public/SHA256SUMS and run.log recorded in status.json verified; status PASS, official, attempt 1 with no previous attempt and no second reading, stopped null, no non-finite test score, test_read_started true, work tree clean
+times: started 2026-12-02T12:44:06+0100, finished 2026-12-02T14:01:54+0100 (4668 s between them), wall 4668.5 s, process CPU 40127.0 s, cap 3.0 hours (wall / cap 0.432)
+run.log: 120 'dev reproduced' lines (312 states, all 'yes') before the first of 120 'test scored' lines (312 states); console.log equal to run.log without its first line
+conditions.txt: launched 2026-12-02 12:43:52 +0100 (load averages 10.50 9.60 8.49), after 2026-12-02 14:01:55 +0100 (load averages 9.29 10.32 11.19); check-inputs PASS with the registration record present, evaluate exit 0, commit e695eba, 0 lines of git status, power adapter, nice 0
+registration_record.json: SHA-256 equal to status.json; PR #43 merged e4b25a6 (head 6695b29); PR #44 merged 78f2bc4 (head cca92eb)
+results.json: 18 fields equal to status.json; identifiers 16, draws seed 20261122 size 10000, guardian threshold 0.5 on 120 network-patience units and 4 cells
+rows as expected: units_arch 192, effects_arch 468, gaps_arch 546, montecarlo_test_arch 234, figure_data_arch 48, one_class_arch 16, reproduction_arch 96, units_anet 288, effects_anet 702, gaps_anet 1638, montecarlo_test_anet 351, figure_data_anet 72, one_class_anet 24, reproduction_anet 216, controls 8
+controls.csv: 8 controls, all pass 1; details equal to status.json and results.json (E00 statistics bit-identical in 120 of 120 units; units.csv of the two earlier evaluations reproduced exactly)
+units: 480 rows; APCER, BPCER, ACER recomputed from the counts (1440 values, 1440 bit-identical); test frames per fold [3242, 3114, 3439, 2819] (total 12614), attack [1819, 1744, 2052, 1894], bona fide [1423, 1370, 1387, 925], equal in every row of the fold and to results.json; E01 and E11 of ResNet-18 equal to E00 and E10
+E00: 120 unit rows equal, as exact fractions, to APCER, BPCER and ACER of the re-estimated state at 0.5 in the published units.csv of 20261124-ANETEVAL-7c22b1a, whose SHA-256 is the one recorded in controls.csv
+effects and gaps: every unit value and every mean over the 12 units recomputed from the counts (cumulative: 4794 values, 4794 bit-identical); every mean row with valid + invalid draws = 10000 and low <= high; invalid draws per metric, the same in every row: acer 924, apcer 654, bpcer 693; 12 quantities identically 0 by construction, interval [0, 0]
+mean rows: 258; estimate outside its own percentile interval: 0
+results.json: the 15 ACER effects at patience 4 equal, field by field, the mean rows of effects_*.csv
+report.md: the 15 cells of its two tables equal the means and intervals of effects_*.csv rounded to 2 decimals
+montecarlo_test: every row recomputed (test effect from effects_*.csv; s_MC and |H-bar|/2 from the unit rows of the development montecarlo.csv at patience 4; ratio and label with the rule of the registered §6.4); 45 network-metric-effect blocks; cumulative 6321 values, 6321 bit-identical, 813 fields NA in both
+figure_data: 120 rows; restored epoch and EMA coefficient equal to the development cells.csv and the coefficient equal to 0.99^(88 e); A, D and E11 - E00 in ACER recomputed from the counts
+one_class: recomputed from the counts; units deciding every test frame bona fide or every frame attack at 0.5: 0
+reproduction: 312 new states reproduced on the dev, identifiers equal, maximum absolute difference 0.0 (tolerance 1e-05), 0 discordant decisions at 0.5, largest softmax gap 2.99e-06; equal to status.json and results.json
+recomputed numeric values: 6681, all within 1e-09 pp absolute, bit-identical: 6681; fields NA as recorded and as recomputed: 813
+written: effects_summary_arch.csv 36 rows; effects_summary_anet.csv 54 rows; gaps_summary_arch.csv 42 rows; gaps_summary_anet.csv 126 rows; cell_means_arch.csv 16 rows; cell_means_anet.csv 24 rows; montecarlo_test_summary_arch.csv 18 rows; montecarlo_test_summary_anet.csv 27 rows; controls_summary.csv 8 rows

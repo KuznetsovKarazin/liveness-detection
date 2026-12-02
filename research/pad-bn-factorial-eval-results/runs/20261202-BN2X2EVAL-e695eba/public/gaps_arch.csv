@@ -1,0 +1,547 @@
+network,reference,registration,patience,subset,level,metric,quantity,value_pp,units,missing_units,not_evaluable_units,low_pp,high_pp,valid_draws,invalid_draws
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,G(E00),-14.692322046084183,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,G(E00),-21.965919974100203,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,G(E00),-27.75960937044247,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,G(E00),1.54536094555682,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,G(E00),-2.773555213286011,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,G(E00),17.608066028259557,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,G(E00),-7.086637827445324,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,G(E00),-7.4474618814921625,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,G(E00),-0.22363748030654884,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,G(E00),-10.230057935443371,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,G(E00),-3.9988298752818285,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,G(E00),4.137332686435114,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,G(E00),-6.073939328635885,12,0,0,-12.609971419442168,5.329473851529451,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,G(E10),-9.84542022850083,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,G(E10),-20.18015118776312,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,G(E10),-20.525069762176944,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,G(E10),1.081539208464477,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,G(E10),-2.4215244759927703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,G(E10),19.369852005625123,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,G(E10),-2.1335683195812942,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,G(E10),-6.082939464338163,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,G(E10),0.6525541402974705,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,G(E10),-18.294015240160963,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,G(E10),-20.00625017837267,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,G(E10),-0.24592596820685597,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,G(E10),-6.552576622558878,12,0,0,-14.364312466206368,7.68185659405076,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,G(E01),-20.943526923776783,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,G(E01),-22.48532608674656,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,G(E01),-31.57299173207615,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,G(E01),3.7475724904573764,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,G(E01),-1.2464005892988628,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,G(E01),17.535157034755237,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,G(E01),-6.7795535261288675,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,G(E01),-6.570268899036019,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,G(E01),-1.378541483083659,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,G(E01),-8.7856388595565,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,G(E01),-2.7341819115842325,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,G(E01),4.4541225491595,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,G(E01),-6.39663149474296,12,0,0,-12.975148062434954,5.15818360477133,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,G(E11),-15.139348572130595,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,G(E11),-20.656770862107134,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,G(E11),-22.759719475498148,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,G(E11),2.8771847585883634,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,G(E11),-1.095141632625729,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,G(E11),19.52885388066698,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,G(E11),-1.81680418702769,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,G(E11),-5.157013538412239,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,G(E11),-0.8688483003551489,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,G(E11),-17.823824880847052,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,G(E11),-18.85096606638317,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,G(E11),1.6787008761665612,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,G(E11),-6.673641499997083,12,0,0,-14.390986841122539,7.7045904496413025,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,augmentation difference of the gaps,4.846901817583352,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,augmentation difference of the gaps,1.7857687863370775,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,augmentation difference of the gaps,7.234539608265525,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,augmentation difference of the gaps,-0.4638217370923431,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,augmentation difference of the gaps,0.35203073729324075,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,augmentation difference of the gaps,1.7617859773655695,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,augmentation difference of the gaps,4.95306950786403,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,augmentation difference of the gaps,1.364522417153999,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,augmentation difference of the gaps,0.8761916206040193,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,augmentation difference of the gaps,-8.063957304717595,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,augmentation difference of the gaps,-16.007420303090846,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,augmentation difference of the gaps,-4.383258654641975,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,augmentation difference of the gaps,-0.47863729392299575,12,0,0,-4.587724982088538,4.9500676309238605,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,dropout difference of the gaps,-6.251204877692601,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,dropout difference of the gaps,-0.5194061126463589,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,dropout difference of the gaps,-3.813382361633683,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,dropout difference of the gaps,2.2022115449005564,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,dropout difference of the gaps,1.527154623987148,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,dropout difference of the gaps,-0.0729089935043184,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,dropout difference of the gaps,0.30708430131645703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,dropout difference of the gaps,0.8771929824561431,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,dropout difference of the gaps,-1.1549040027771103,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,dropout difference of the gaps,1.4444190758868714,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,dropout difference of the gaps,1.264647963697596,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,dropout difference of the gaps,0.31678986272438703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,dropout difference of the gaps,-0.322692166107076,12,0,0,-0.8482424980087846,0.24639535966880974,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,acer,interaction difference of the gaps,0.9572765340628342,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,acer,interaction difference of the gaps,0.04278643830234463,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,acer,interaction difference of the gaps,1.5787326483124753,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,acer,interaction difference of the gaps,-0.40656599477666977,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,acer,interaction difference of the gaps,-0.20077178062010703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,acer,interaction difference of the gaps,0.23191086854617293,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,acer,interaction difference of the gaps,0.009679831237147107,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,acer,interaction difference of the gaps,0.04873294346978141,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,acer,interaction difference of the gaps,-0.3664984378755093,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,acer,interaction difference of the gaps,-0.9742287165729613,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,acer,interaction difference of the gaps,-0.10936385170809415,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,acer,interaction difference of the gaps,1.6078369816490357,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,acer,interaction difference of the gaps,0.2016272886688708,12,0,0,0.010840647339750207,0.479263628087624,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,G(E00),2.308960967564596,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,G(E00),26.553051126992855,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,G(E00),-8.5761407366685,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,G(E00),4.988532110091742,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,G(E00),48.39449541284404,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,G(E00),38.646788990825684,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,G(E00),17.982456140350877,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,G(E00),16.179337231968812,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,G(E00),23.489278752436647,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,G(E00),-1.1087645195353768,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,G(E00),-6.9165786694825755,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,G(E00),24.815205913410775,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,G(E00),15.563051893399965,12,0,0,5.016628673138934,33.20487746766198,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,G(E10),12.424409015942825,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,G(E10),27.102803738317753,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,G(E10),2.3089609675645963,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,G(E10),3.038990825688076,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,G(E10),47.419724770642205,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,G(E10),43.11926605504588,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,G(E10),27.095516569200782,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,G(E10),18.908382066276804,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,G(E10),35.62378167641325,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,G(E10),11.087645195353751,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,G(E10),2.798310454065472,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,G(E10),36.58922914466737,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,G(E10),22.293085039931565,12,0,0,11.364811727584273,40.337786836211535,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,G(E01),-6.0472787245739426,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,G(E01),26.498075865860365,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,G(E01),-15.008246289169874,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,G(E01),10.779816513761464,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,G(E01),52.981651376146786,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,G(E01),37.8440366972477,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,G(E01),18.957115009746587,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,G(E01),17.933723196881093,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,G(E01),21.539961013645225,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,G(E01),2.428722280887008,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,G(E01),-4.17106652587117,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,G(E01),25.44878563885956,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,G(E01),15.765441337785065,12,0,0,5.264809629392689,33.29381058078906,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,G(E11),7.036833424958767,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,G(E11),26.992853216052776,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,G(E11),0.4398020890599236,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,G(E11),7.798165137614682,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,G(E11),52.40825688073394,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,G(E11),43.29128440366973,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,G(E11),27.72904483430799,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,G(E11),20.760233918128655,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,G(E11),32.79727095516569,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,G(E11),14.730728616684269,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,G(E11),5.649419218585006,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,G(E11),40.65469904963041,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,G(E11),23.357382645382653,12,0,0,12.488811357100186,41.13505778465226,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,augmentation difference of the gaps,10.115448048378228,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,augmentation difference of the gaps,0.5497526113248996,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,augmentation difference of the gaps,10.885101704233096,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,augmentation difference of the gaps,-1.9495412844036664,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,augmentation difference of the gaps,-0.9747706422018415,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,augmentation difference of the gaps,4.47247706422019,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,augmentation difference of the gaps,9.113060428849904,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,augmentation difference of the gaps,2.729044834307992,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,augmentation difference of the gaps,12.134502923976605,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,augmentation difference of the gaps,12.196409714889128,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,augmentation difference of the gaps,9.714889123548048,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,augmentation difference of the gaps,11.774023231256592,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,augmentation difference of the gaps,6.730033146531599,12,0,0,4.592877268160088,9.401402831460368,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,dropout difference of the gaps,-8.356239692138539,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,dropout difference of the gaps,-0.054975261132490405,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,dropout difference of the gaps,-6.432105552501375,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,dropout difference of the gaps,5.791284403669722,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,dropout difference of the gaps,4.587155963302752,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,dropout difference of the gaps,-0.802752293577981,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,dropout difference of the gaps,0.9746588693957114,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,dropout difference of the gaps,1.7543859649122806,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,dropout difference of the gaps,-1.949317738791423,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,dropout difference of the gaps,3.5374868004223847,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,dropout difference of the gaps,2.745512143611406,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,dropout difference of the gaps,0.6335797254487852,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,dropout difference of the gaps,0.20238944438510284,12,0,0,-0.5604496556870585,1.0282453311335782,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,apcer,interaction difference of the gaps,2.9686641011544808,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,apcer,interaction difference of the gaps,-0.05497526113249036,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,apcer,interaction difference of the gaps,4.562946673996702,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,apcer,interaction difference of the gaps,-1.0321100917431159,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,apcer,interaction difference of the gaps,0.4013761467889898,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,apcer,interaction difference of the gaps,0.9747706422018345,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,apcer,interaction difference of the gaps,-0.3411306042884976,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,apcer,interaction difference of the gaps,0.09746588693957114,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,apcer,interaction difference of the gaps,-0.8771929824561403,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,apcer,interaction difference of the gaps,0.10559662090813271,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,apcer,interaction difference of the gaps,0.10559662090812716,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,apcer,interaction difference of the gaps,3.431890179514252,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,apcer,interaction difference of the gaps,0.861908161065987,12,0,0,0.38546781048468093,1.3324167099513256,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,G(E00),-31.693605059732953,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,G(E00),-70.48489107519326,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,G(E00),-46.943078004216446,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,G(E00),-1.897810218978102,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,G(E00),-53.94160583941606,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,G(E00),-3.43065693430657,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,G(E00),-32.15573179524153,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,G(E00),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,G(E00),-23.936553713049747,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,G(E00),-19.351351351351354,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,G(E00),-1.0810810810810811,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,G(E00),-16.540540540540544,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,G(E00),-27.710930550671733,12,0,0,-43.527096644468074,-8.645643954140388,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,G(E10),-32.11524947294448,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,G(E10),-67.46310611384399,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,G(E10),-43.35910049191848,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,G(E10),-0.875912408759124,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,G(E10),-52.26277372262774,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,G(E10),-4.37956204379562,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,G(E10),-31.362653208363373,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,G(E10),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,G(E10),-34.31867339581831,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,G(E10),-47.67567567567568,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,G(E10),-42.81081081081082,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,G(E10),-37.08108108108108,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,G(E10),-35.398238285049324,12,0,0,-55.536402162871006,-11.309728760694608,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,G(E01),-35.83977512297962,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,G(E01),-71.46872803935348,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,G(E01),-48.13773717498243,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,G(E01),-3.2846715328467155,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,G(E01),-55.47445255474452,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,G(E01),-2.773722627737226,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,G(E01),-32.516222062004324,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,G(E01),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,G(E01),-24.297043979812543,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,G(E01),-19.999999999999996,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,G(E01),-1.2972972972972951,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,G(E01),-16.540540540540544,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,G(E01),-28.558704327270984,12,0,0,-44.53464618119833,-9.063855866327161,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,G(E11),-37.31553056921996,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,G(E11),-68.30639494026704,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,G(E11),-45.95924104005622,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,G(E11),-2.0437956204379564,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,G(E11),-54.598540145985396,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,G(E11),-4.233576642335766,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,G(E11),-31.362653208363373,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,G(E11),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,G(E11),-34.53496755587599,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,G(E11),-50.37837837837837,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,G(E11),-43.351351351351354,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,G(E11),-37.29729729729729,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,G(E11),-36.70466564537682,12,0,0,-56.858048811329496,-12.03856869262938,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,augmentation difference of the gaps,-0.4216444132115249,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,augmentation difference of the gaps,3.021784961349261,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,augmentation difference of the gaps,3.5839775122979534,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,augmentation difference of the gaps,1.0218978102189782,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,augmentation difference of the gaps,1.6788321167883202,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,augmentation difference of the gaps,-0.948905109489051,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,augmentation difference of the gaps,0.7930785868781542,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,augmentation difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,augmentation difference of the gaps,-10.382119682768565,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,augmentation difference of the gaps,-28.324324324324323,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,augmentation difference of the gaps,-41.72972972972973,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,augmentation difference of the gaps,-20.54054054054054,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,augmentation difference of the gaps,-7.68730773437759,12,0,0,-15.28566097620739,3.220256478003983,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,dropout difference of the gaps,-4.146170063246663,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,dropout difference of the gaps,-0.9838369641602229,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,dropout difference of the gaps,-1.1946591707659882,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,dropout difference of the gaps,-1.3868613138686134,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,dropout difference of the gaps,-1.532846715328462,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,dropout difference of the gaps,0.6569343065693435,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,dropout difference of the gaps,-0.3604902667627974,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,dropout difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,dropout difference of the gaps,-0.3604902667627974,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,dropout difference of the gaps,-0.648648648648642,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,dropout difference of the gaps,-0.216216216216214,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,dropout difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,dropout difference of the gaps,-0.8477737765992547,12,0,0,-1.5783499040699933,-0.2432124626379757,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed42,bpcer,interaction difference of the gaps,-1.054111033028815,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed43,bpcer,interaction difference of the gaps,0.14054813773717312,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold1_seed44,bpcer,interaction difference of the gaps,-1.4054813773717534,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed42,bpcer,interaction difference of the gaps,0.21897810218978117,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed43,bpcer,interaction difference of the gaps,-0.8029197080291928,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold2_seed44,bpcer,interaction difference of the gaps,-0.5109489051094894,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed42,bpcer,interaction difference of the gaps,0.3604902667627974,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed43,bpcer,interaction difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold3_seed44,bpcer,interaction difference of the gaps,0.14419610670511895,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed42,bpcer,interaction difference of the gaps,-2.0540540540540553,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed43,bpcer,interaction difference of the gaps,-0.324324324324321,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,fold4_seed44,bpcer,interaction difference of the gaps,-0.216216216216214,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",4,primary,mean,bpcer,interaction difference of the gaps,-0.4586535837282475,12,0,0,-0.7562798482944761,-0.015757609792651926,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,G(E00),-10.055411818019909,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,G(E00),-28.19688097488948,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,G(E00),-18.111045391485288,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,G(E00),1.54536094555682,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,G(E00),-7.001021228152416,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,G(E00),17.206689881470567,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,G(E00),-7.086637827445324,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,G(E00),-7.4474618814921625,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,G(E00),-4.865283452161606,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,G(E00),-10.230057935443371,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,G(E00),15.288878107251913,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,G(E00),15.72028311310254,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,G(E00),-3.6027157051423093,12,0,0,-10.130946976343711,6.925979559569457,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,G(E10),-7.981225735839816,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,G(E10),-31.70965721785,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,G(E10),-13.580376883810578,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,G(E10),1.081539208464477,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,G(E10),-6.312780419205788,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,G(E10),18.5384299872765,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,G(E10),-2.1335683195812942,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,G(E10),-6.082939464338163,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,G(E10),-3.4239899596784946,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,G(E10),-18.294015240160963,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,G(E10),11.863295185364887,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,G(E10),7.38217414880562,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,G(E10),-4.221092892546134,12,0,0,-11.79121040384241,8.212799510114447,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,G(E01),-13.071904010026131,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,G(E01),-28.71628708753584,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,G(E01),-19.347988766966324,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,G(E01),3.7475724904573764,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,G(E01),-5.473866604165267,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,G(E01),17.133780887966246,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,G(E01),-6.7795535261288675,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,G(E01),-6.570268899036019,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,G(E01),-5.218096611391493,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,G(E01),-8.7856388595565,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,G(E01),16.977168298182022,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,G(E01),18.62419018807614,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,G(E01),-3.1234077083437213,12,0,0,-9.643413259564433,7.290429129833781,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,G(E11),-10.802194528976369,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,G(E11),-32.186276892194016,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,G(E11),-15.014775325804724,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,G(E11),2.8771847585883634,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,G(E11),-4.986397575838747,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,G(E11),18.69743186231836,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,G(E11),-1.81680418702769,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,G(E11),-5.157013538412239,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,G(E11),-4.163662581110309,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,G(E11),-17.823824880847052,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,G(E11),13.01983504095437,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,G(E11),8.961100488027629,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,G(E11),-4.032949780026868,12,0,0,-11.585726779797207,8.310510902043678,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,augmentation difference of the gaps,2.0741860821800935,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,augmentation difference of the gaps,-3.512776242960519,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,augmentation difference of the gaps,4.530668507674712,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,augmentation difference of the gaps,-0.4638217370923431,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,augmentation difference of the gaps,0.6882408089466274,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,augmentation difference of the gaps,1.3317401058059384,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,augmentation difference of the gaps,4.95306950786403,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,augmentation difference of the gaps,1.364522417153999,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,augmentation difference of the gaps,1.4412934924831116,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,augmentation difference of the gaps,-8.063957304717595,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,augmentation difference of the gaps,-3.425582921887027,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,augmentation difference of the gaps,-8.33810896429692,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,augmentation difference of the gaps,-0.6183771874038243,12,0,0,-3.533391985365262,2.998697100692013,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,dropout difference of the gaps,-3.01649219200622,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,dropout difference of the gaps,-0.5194061126463589,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,dropout difference of the gaps,-1.236943375481034,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,dropout difference of the gaps,2.2022115449005564,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,dropout difference of the gaps,1.527154623987148,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,dropout difference of the gaps,-0.0729089935043184,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,dropout difference of the gaps,0.30708430131645703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,dropout difference of the gaps,0.8771929824561431,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,dropout difference of the gaps,-0.35281315922988665,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,dropout difference of the gaps,1.4444190758868714,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,dropout difference of the gaps,1.6882901909301085,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,dropout difference of the gaps,2.9039070749735996,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,dropout difference of the gaps,0.47930799679858876,12,0,0,-0.039765490492237966,0.9935649652773532,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,acer,interaction difference of the gaps,0.19552339886966807,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,acer,interaction difference of the gaps,0.04278643830234463,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,acer,interaction difference of the gaps,-0.19745506651311362,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,acer,interaction difference of the gaps,-0.40656599477666977,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,acer,interaction difference of the gaps,-0.20077178062010703,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,acer,interaction difference of the gaps,0.23191086854617293,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,acer,interaction difference of the gaps,0.009679831237147107,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,acer,interaction difference of the gaps,0.04873294346978141,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,acer,interaction difference of the gaps,-0.38685946220192724,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,acer,interaction difference of the gaps,-0.9742287165729613,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,acer,interaction difference of the gaps,-0.531750335340625,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,acer,interaction difference of the gaps,-1.3249807357515908,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,acer,interaction difference of the gaps,-0.2911648842793234,12,0,0,-0.43680381148970465,-0.040938196653509694,9076,924
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,G(E00),0.5497526113249038,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,G(E00),0.8796041781198461,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,G(E00),-6.706981858163825,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,G(E00),4.988532110091742,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,G(E00),39.793577981651374,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,G(E00),37.8440366972477,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,G(E00),17.982456140350877,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,G(E00),16.179337231968812,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,G(E00),12.47563352826511,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,G(E00),-1.1087645195353768,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,G(E00),30.253431890179517,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,G(E00),48.52164730728617,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,G(E00),16.804355274898906,12,0,0,7.468637182514913,33.80534616035347,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,G(E10),10.39032435404068,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,G(E10),3.9032435404068173,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,G(E10),3.4084661902144036,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,G(E10),3.038990825688076,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,G(E10),39.56422018348624,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,G(E10),41.456422018348626,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,G(E10),27.095516569200782,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,G(E10),18.908382066276804,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,G(E10),24.6588693957115,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,G(E10),11.087645195353751,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,G(E10),25.131995776135163,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,G(E10),51.95353748680043,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,G(E10),21.716467800138606,12,0,0,11.57893007802478,39.05810125812334,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,G(E01),-3.023639362286971,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,G(E01),0.8246289169873556,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,G(E01),-9.180868609125893,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,G(E01),10.779816513761464,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,G(E01),44.38073394495412,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,G(E01),37.04128440366972,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,G(E01),18.957115009746587,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,G(E01),17.933723196881093,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,G(E01),11.842105263157896,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,G(E01),2.428722280887008,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,G(E01),33.73812038014783,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,G(E01),54.329461457233364,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,G(E01),18.337600283001134,12,0,0,9.220391657237466,34.76002947466657,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,G(E11),6.926882902693787,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,G(E11),3.7932930181418363,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,G(E11),2.8587135788895,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,G(E11),7.798165137614682,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,G(E11),44.55275229357798,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,G(E11),41.62844036697248,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,G(E11),27.72904483430799,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,G(E11),20.760233918128655,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,G(E11),23.684210526315788,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,G(E11),14.730728616684269,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,G(E11),27.87750791974657,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,G(E11),55.54382259767687,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,G(E11),23.15698297589587,12,0,0,13.313861957210671,39.88714070182539,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,augmentation difference of the gaps,9.840571742715776,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,augmentation difference of the gaps,3.0236393622869713,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,augmentation difference of the gaps,10.11544804837823,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,augmentation difference of the gaps,-1.9495412844036664,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,augmentation difference of the gaps,-0.22935779816513346,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,augmentation difference of the gaps,3.612385321100922,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,augmentation difference of the gaps,9.113060428849904,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,augmentation difference of the gaps,2.729044834307992,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,augmentation difference of the gaps,12.18323586744639,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,augmentation difference of the gaps,12.196409714889128,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,augmentation difference of the gaps,-5.12143611404435,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,augmentation difference of the gaps,3.431890179514252,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,augmentation difference of the gaps,4.912112525239702,12,0,0,2.0031426707768647,8.330340908801965,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,dropout difference of the gaps,-3.5733919736118747,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,dropout difference of the gaps,-0.054975261132490405,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,dropout difference of the gaps,-2.473886750962068,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,dropout difference of the gaps,5.791284403669722,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,dropout difference of the gaps,4.587155963302752,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,dropout difference of the gaps,-0.802752293577981,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,dropout difference of the gaps,0.9746588693957114,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,dropout difference of the gaps,1.7543859649122806,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,dropout difference of the gaps,-0.6335282651072138,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,dropout difference of the gaps,3.5374868004223847,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,dropout difference of the gaps,3.4846884899683213,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,dropout difference of the gaps,5.807814149947199,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,dropout difference of the gaps,1.5332450081022284,12,0,0,0.5585521663218157,2.3684898076162897,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,apcer,interaction difference of the gaps,0.1099505222649809,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,apcer,interaction difference of the gaps,-0.05497526113249036,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,apcer,interaction difference of the gaps,1.9241341396371638,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,apcer,interaction difference of the gaps,-1.0321100917431159,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,apcer,interaction difference of the gaps,0.4013761467889898,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,apcer,interaction difference of the gaps,0.9747706422018345,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,apcer,interaction difference of the gaps,-0.3411306042884976,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,apcer,interaction difference of the gaps,0.09746588693957114,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,apcer,interaction difference of the gaps,-0.3411306042884976,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,apcer,interaction difference of the gaps,0.10559662090813271,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,apcer,interaction difference of the gaps,-0.7391763463569179,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,apcer,interaction difference of the gaps,-2.2175290390707483,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,apcer,interaction difference of the gaps,-0.09272983234496623,12,0,0,-0.42137544601720245,0.3098390698074296,9346,654
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,G(E00),-20.66057624736472,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,G(E00),-57.273366127898804,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,G(E00),-29.51510892480675,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,G(E00),-1.897810218978102,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,G(E00),-53.7956204379562,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,G(E00),-3.43065693430657,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,G(E00),-32.15573179524153,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,G(E00),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,G(E00),-22.206200432588318,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,G(E00),-19.351351351351354,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,G(E00),0.324324324324321,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,G(E00),-17.081081081081077,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,G(E00),-24.009786685183524,12,0,0,-39.58734759513951,-8.610230110550011,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,G(E10),-26.352775825720308,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,G(E10),-67.32255797610682,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,G(E10),-30.569219957835557,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,G(E10),-0.875912408759124,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,G(E10),-52.189781021897815,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,G(E10),-4.37956204379562,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,G(E10),-31.362653208363373,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,G(E10),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,G(E10),-31.506849315068493,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,G(E10),-47.67567567567568,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,G(E10),-1.4054054054054022,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,G(E10),-37.189189189189186,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,G(E10),-30.158653585230876,12,0,0,-49.00967434349927,-10.260500361638409,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,G(E01),-23.120168657765284,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,G(E01),-58.25720309205903,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,G(E01),-29.51510892480675,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,G(E01),-3.2846715328467155,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,G(E01),-55.32846715328466,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,G(E01),-2.773722627737226,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,G(E01),-32.516222062004324,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,G(E01),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,G(E01),-22.27829848594088,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,G(E01),-19.999999999999996,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,G(E01),0.216216216216214,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,G(E01),-17.081081081081077,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,G(E01),-24.584415699688577,12,0,0,-40.18731552186967,-9.035033745188565,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,G(E11),-28.53127196064652,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,G(E11),-68.16584680252987,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,G(E11),-32.88826423049895,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,G(E11),-2.0437956204379564,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,G(E11),-54.52554744525548,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,G(E11),-4.233576642335766,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,G(E11),-31.362653208363373,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,G(E11),-31.074260994953136,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,G(E11),-32.011535688536405,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,G(E11),-50.37837837837837,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,G(E11),-1.8378378378378302,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,G(E11),-37.621621621621614,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,G(E11),-31.222882535949605,12,0,0,-50.19783499594381,-10.784120148274935,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,augmentation difference of the gaps,-5.692199578355589,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,augmentation difference of the gaps,-10.049191848208016,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,augmentation difference of the gaps,-1.0541110330288095,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,augmentation difference of the gaps,1.0218978102189782,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,augmentation difference of the gaps,1.6058394160583966,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,augmentation difference of the gaps,-0.948905109489051,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,augmentation difference of the gaps,0.7930785868781542,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,augmentation difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,augmentation difference of the gaps,-9.300648882480173,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,augmentation difference of the gaps,-28.324324324324323,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,augmentation difference of the gaps,-1.7297297297297232,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,augmentation difference of the gaps,-20.108108108108112,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,augmentation difference of the gaps,-6.148866900047356,12,0,0,-10.767354515468003,0.3586696845913692,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,dropout difference of the gaps,-2.459592410400563,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,dropout difference of the gaps,-0.9838369641602229,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,dropout difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,dropout difference of the gaps,-1.3868613138686134,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,dropout difference of the gaps,-1.532846715328462,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,dropout difference of the gaps,0.6569343065693435,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,dropout difference of the gaps,-0.3604902667627974,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,dropout difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,dropout difference of the gaps,-0.07209805335255948,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,dropout difference of the gaps,-0.648648648648642,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,dropout difference of the gaps,-0.108108108108107,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,dropout difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,dropout difference of the gaps,-0.574629014505052,12,0,0,-0.7719223433981942,-0.23432860763082017,9307,693
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed42,bpcer,interaction difference of the gaps,0.2810962754743518,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed43,bpcer,interaction difference of the gaps,0.14054813773717312,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold1_seed44,bpcer,interaction difference of the gaps,-2.3190442726633895,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed42,bpcer,interaction difference of the gaps,0.21897810218978117,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed43,bpcer,interaction difference of the gaps,-0.8029197080291928,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold2_seed44,bpcer,interaction difference of the gaps,-0.5109489051094894,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed42,bpcer,interaction difference of the gaps,0.3604902667627974,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed43,bpcer,interaction difference of the gaps,0.0,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold3_seed44,bpcer,interaction difference of the gaps,-0.43258832011535686,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed42,bpcer,interaction difference of the gaps,-2.0540540540540553,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed43,bpcer,interaction difference of the gaps,-0.324324324324321,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,fold4_seed44,bpcer,interaction difference of the gaps,-0.432432432432428,1,0,0,NA,NA,NA,NA
+ResNet-18,LivenessNet,"PR #43, NOTE.md §6.2",12,descriptive,mean,bpcer,interaction difference of the gaps,-0.48959993621367753,12,0,0,-0.69767142383452,-0.12362589423342621,9307,693

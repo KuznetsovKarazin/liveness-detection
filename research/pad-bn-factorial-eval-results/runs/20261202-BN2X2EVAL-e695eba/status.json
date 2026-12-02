@@ -1,0 +1,360 @@
+{
+ "schema": "pad-bn-factorial-eval/1",
+ "run_id": "20261202-BN2X2EVAL-e695eba",
+ "commit": "e695eba",
+ "dirty": false,
+ "config_sha256": "5121e9c49c57122dd727e44d6c8f6cf4e3af2ce621565b93bb5e2eed4c6cf826",
+ "command": "evaluate",
+ "command_line": "python -I -B scripts/pad_bn_factorial_eval.py evaluate --config delivery/bn2x2eval/pad_bn_factorial_eval.json --out-root results/bn2x2eval --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": [],
+  "second_reading": false,
+  "earlier_readings": []
+ },
+ "second_reading": false,
+ "hooks": {
+  "official_configuration": true,
+  "set": [],
+  "changed": []
+ },
+ "registration": {
+  "43": {
+   "merged_commit": "e4b25a6734a1ff24fdaed068cf0b6be215f1edf2",
+   "head_commit": "6695b29919d4400acd004193915d5cfaf62a0036"
+  },
+  "44": {
+   "merged_commit": "78f2bc4c5559f711943e20bd84118585094ce22c",
+   "head_commit": "cca92eb7fd4d7b5b3049eacb35c544e9c4e2f8df"
+  }
+ },
+ "registration_record_sha256": "5d38eb0fe43e427434b2b6102cb09bd41f273a970442d441f0f76a37a8b3f3a5",
+ "status": "PASS",
+ "passed": true,
+ "started": "2026-12-02T12:44:06+0100",
+ "finished": "2026-12-02T14:01:54+0100",
+ "wall_seconds": 4668.5,
+ "process_cpu_seconds": 40127.0,
+ "machine_rule": {
+  "archbn2x2": {
+   "trial_run": "20261119-ARCHTRIAL-b8f7cca",
+   "machine": {
+    "processor": {
+     "trial": "Apple M5 Pro",
+     "now": "Apple M5 Pro",
+     "equal": true
+    },
+    "core_levels": {
+     "trial": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "now": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "equal": true
+    },
+    "ram_gb": {
+     "trial": 24.0,
+     "now": 24.0,
+     "equal": true
+    },
+    "os": {
+     "trial": "macOS 27.2.1",
+     "now": "macOS 27.2.1",
+     "equal": true
+    },
+    "logical_cpus": {
+     "trial": 15,
+     "now": 15,
+     "equal": true
+    },
+    "architecture": {
+     "trial": "arm64",
+     "now": "arm64",
+     "equal": true
+    }
+   },
+   "versions": {
+    "python": {
+     "trial": "3.11.16",
+     "now": "3.11.16",
+     "equal": true
+    },
+    "numpy": {
+     "trial": "1.26.4",
+     "now": "1.26.4",
+     "equal": true
+    },
+    "tensorflow_installed": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "keras": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "platform": {
+     "trial": "darwin",
+     "now": "darwin",
+     "equal": true
+    }
+   },
+   "equal": true
+  },
+  "anetbn2x2": {
+   "trial_run": "20261122-ANETTRIAL-a951ed0",
+   "machine": {
+    "processor": {
+     "trial": "Apple M5 Pro",
+     "now": "Apple M5 Pro",
+     "equal": true
+    },
+    "core_levels": {
+     "trial": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "now": [
+      {
+       "name": "Super",
+       "physical_cores": 5
+      },
+      {
+       "name": "Performance",
+       "physical_cores": 10
+      }
+     ],
+     "equal": true
+    },
+    "ram_gb": {
+     "trial": 24.0,
+     "now": 24.0,
+     "equal": true
+    },
+    "os": {
+     "trial": "macOS 27.2.1",
+     "now": "macOS 27.2.1",
+     "equal": true
+    },
+    "logical_cpus": {
+     "trial": 15,
+     "now": 15,
+     "equal": true
+    },
+    "architecture": {
+     "trial": "arm64",
+     "now": "arm64",
+     "equal": true
+    }
+   },
+   "versions": {
+    "python": {
+     "trial": "3.11.16",
+     "now": "3.11.16",
+     "equal": true
+    },
+    "numpy": {
+     "trial": "1.26.4",
+     "now": "1.26.4",
+     "equal": true
+    },
+    "tensorflow_installed": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "keras": {
+     "trial": "2.15.0",
+     "now": "2.15.0",
+     "equal": true
+    },
+    "platform": {
+     "trial": "darwin",
+     "now": "darwin",
+     "equal": true
+    }
+   },
+   "equal": true
+  }
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "cap_hours": 3.0,
+ "cap_unit": "hours of wall time (elapsed real time, not CPU time)",
+ "test_read_started": true,
+ "read_guard": {
+  "forbidden_folders": 6,
+  "forbidden_name_patterns": [
+   "fold[0-9]*_test.csv",
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "allowlisted_zones": 2,
+  "outside_allowed": 14,
+  "exact_exemptions": 120,
+  "own_restricted_names": 0
+ },
+ "e00_bit_identity": {
+  "units": 120,
+  "statistics_identical": 120,
+  "stored_statistics_identical": 120,
+  "dev_scores_identical": 120
+ },
+ "dev_folds_checked": 4,
+ "threads_rule": {
+  "archbn2x2": {
+   "fields": {
+    "requested": {
+     "trial": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "now": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "equal": true
+    },
+    "effective": {
+     "trial": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "now": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "equal": true
+    },
+    "environment": {
+     "trial": {
+      "TF_NUM_INTRAOP_THREADS": null,
+      "TF_NUM_INTEROP_THREADS": null
+     },
+     "now": {
+      "TF_NUM_INTRAOP_THREADS": null,
+      "TF_NUM_INTEROP_THREADS": null
+     },
+     "equal": true
+    },
+    "set_by_this_runner": {
+     "trial": true,
+     "now": true,
+     "equal": true
+    }
+   },
+   "equal": true,
+   "trial_run": "20261119-ARCHTRIAL-b8f7cca"
+  },
+  "anetbn2x2": {
+   "fields": {
+    "requested": {
+     "trial": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "now": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "equal": true
+    },
+    "effective": {
+     "trial": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "now": {
+      "intra_op": 10,
+      "inter_op": 10
+     },
+     "equal": true
+    },
+    "environment": {
+     "trial": {
+      "TF_NUM_INTRAOP_THREADS": null,
+      "TF_NUM_INTEROP_THREADS": null
+     },
+     "now": {
+      "TF_NUM_INTRAOP_THREADS": null,
+      "TF_NUM_INTEROP_THREADS": null
+     },
+     "equal": true
+    },
+    "set_by_this_runner": {
+     "trial": true,
+     "now": true,
+     "equal": true
+    }
+   },
+   "equal": true,
+   "trial_run": "20261122-ANETTRIAL-a951ed0"
+  }
+ },
+ "checks_before_test": {
+  "configuration_unchanged": true,
+  "code_unchanged": 20,
+  "trial_runs_unchanged": 4,
+  "evaluations_unchanged": 2
+ },
+ "read_guard_after_test_read_started": {
+  "forbidden_folders": 6,
+  "forbidden_name_patterns": [
+   "*_test_scores.csv",
+   "*scores_test*",
+   "*test*_scores*"
+  ],
+  "allowlisted_zones": 2,
+  "outside_allowed": 14,
+  "exact_exemptions": 120,
+  "own_restricted_names": 122
+ },
+ "dev_reproduction": {
+  "checked": 312,
+  "passed": 312,
+  "failed": []
+ },
+ "non_finite_test": [],
+ "stopped": null,
+ "public_sha256sums_sha256": "d1fe76897e9ad8e1ec26ae3af178666df8100506f69cf7b79adf19af40b6283f",
+ "restricted_sha256sums_sha256": "64ba6c6704e5aad955ef14f8fcaa2769ff9caf3e2184e81d5dafd761e817330b",
+ "run_log_sha256": "ea74312814df3dbce110604e9ae87711b0e6a5321376fb1ce7967e0e9a5d5668"
+}

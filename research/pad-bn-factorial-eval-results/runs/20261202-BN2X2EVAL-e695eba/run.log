@@ -1,0 +1,245 @@
+===== 2026-12-02T12:44:06+0100 run =====
+== evaluation 20261202-BN2X2EVAL-e695eba (attempt 1): configuration 5121e9c49c57, cap 3.00 hours of wall time (elapsed real time, not CPU time), pid 87719
+   TensorFlow threads set by this runner: requested intra-op 10 and inter-op 10, effective (read back from tf.config.threading) intra-op 10 and inter-op 10; environment variables: TF_NUM_INTRAOP_THREADS absent, TF_NUM_INTEROP_THREADS absent; logical CPUs 15.
+   dev reproduced p4_LivenessNet_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold1_seed42: E10 yes
+   dev reproduced p4_LivenessNet_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold1_seed43: E10 yes
+   dev reproduced p4_LivenessNet_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold1_seed44: E10 yes
+   dev reproduced p12_LivenessNet_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold1_seed42: E10 yes
+   dev reproduced p12_LivenessNet_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold1_seed43: E10 yes
+   dev reproduced p12_LivenessNet_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold1_seed44: E10 yes
+   dev reproduced v1-p4_AttackNetV1_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold1_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold1_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold1_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_LivenessNet_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold2_seed42: E10 yes
+   dev reproduced p4_LivenessNet_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold2_seed43: E10 yes
+   dev reproduced p4_LivenessNet_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold2_seed44: E10 yes
+   dev reproduced p12_LivenessNet_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold2_seed42: E10 yes
+   dev reproduced p12_LivenessNet_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold2_seed43: E10 yes
+   dev reproduced p12_LivenessNet_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold2_seed44: E10 yes
+   dev reproduced v1-p4_AttackNetV1_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold2_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold2_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold2_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_LivenessNet_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold3_seed42: E10 yes
+   dev reproduced p4_LivenessNet_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold3_seed43: E10 yes
+   dev reproduced p4_LivenessNet_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold3_seed44: E10 yes
+   dev reproduced p12_LivenessNet_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold3_seed42: E10 yes
+   dev reproduced p12_LivenessNet_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold3_seed43: E10 yes
+   dev reproduced p12_LivenessNet_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold3_seed44: E10 yes
+   dev reproduced v1-p4_AttackNetV1_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold3_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold3_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold3_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_LivenessNet_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold4_seed42: E10 yes
+   dev reproduced p4_LivenessNet_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold4_seed43: E10 yes
+   dev reproduced p4_LivenessNet_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p4_ResNet-18_fold4_seed44: E10 yes
+   dev reproduced p12_LivenessNet_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold4_seed42: E10 yes
+   dev reproduced p12_LivenessNet_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold4_seed43: E10 yes
+   dev reproduced p12_LivenessNet_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced p12_ResNet-18_fold4_seed44: E10 yes
+   dev reproduced v1-p4_AttackNetV1_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p4_AttackNetV1_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p4_AttackNetV2_1_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p4_AttackNetV2_2_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold4_seed42: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold4_seed43: E10 yes, E01 yes, E11 yes
+   dev reproduced v1-p12_AttackNetV1_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_1-p12_AttackNetV2_1_fold4_seed44: E10 yes, E01 yes, E11 yes
+   dev reproduced v2_2-p12_AttackNetV2_2_fold4_seed44: E10 yes, E01 yes, E11 yes
+   test scored p4_LivenessNet_fold1_seed42 (3 new states)
+   test scored p4_ResNet-18_fold1_seed42 (1 new states)
+   test scored p4_LivenessNet_fold1_seed43 (3 new states)
+   test scored p4_ResNet-18_fold1_seed43 (1 new states)
+   test scored p4_LivenessNet_fold1_seed44 (3 new states)
+   test scored p4_ResNet-18_fold1_seed44 (1 new states)
+   test scored p12_LivenessNet_fold1_seed42 (3 new states)
+   test scored p12_ResNet-18_fold1_seed42 (1 new states)
+   test scored p12_LivenessNet_fold1_seed43 (3 new states)
+   test scored p12_ResNet-18_fold1_seed43 (1 new states)
+   test scored p12_LivenessNet_fold1_seed44 (3 new states)
+   test scored p12_ResNet-18_fold1_seed44 (1 new states)
+   test scored v1-p4_AttackNetV1_fold1_seed42 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold1_seed42 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold1_seed42 (3 new states)
+   test scored v1-p4_AttackNetV1_fold1_seed43 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold1_seed43 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold1_seed43 (3 new states)
+   test scored v1-p4_AttackNetV1_fold1_seed44 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold1_seed44 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold1_seed44 (3 new states)
+   test scored v1-p12_AttackNetV1_fold1_seed42 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold1_seed42 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold1_seed42 (3 new states)
+   test scored v1-p12_AttackNetV1_fold1_seed43 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold1_seed43 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold1_seed43 (3 new states)
+   test scored v1-p12_AttackNetV1_fold1_seed44 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold1_seed44 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold1_seed44 (3 new states)
+   test scored p4_LivenessNet_fold2_seed42 (3 new states)
+   test scored p4_ResNet-18_fold2_seed42 (1 new states)
+   test scored p4_LivenessNet_fold2_seed43 (3 new states)
+   test scored p4_ResNet-18_fold2_seed43 (1 new states)
+   test scored p4_LivenessNet_fold2_seed44 (3 new states)
+   test scored p4_ResNet-18_fold2_seed44 (1 new states)
+   test scored p12_LivenessNet_fold2_seed42 (3 new states)
+   test scored p12_ResNet-18_fold2_seed42 (1 new states)
+   test scored p12_LivenessNet_fold2_seed43 (3 new states)
+   test scored p12_ResNet-18_fold2_seed43 (1 new states)
+   test scored p12_LivenessNet_fold2_seed44 (3 new states)
+   test scored p12_ResNet-18_fold2_seed44 (1 new states)
+   test scored v1-p4_AttackNetV1_fold2_seed42 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold2_seed42 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold2_seed42 (3 new states)
+   test scored v1-p4_AttackNetV1_fold2_seed43 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold2_seed43 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold2_seed43 (3 new states)
+   test scored v1-p4_AttackNetV1_fold2_seed44 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold2_seed44 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold2_seed44 (3 new states)
+   test scored v1-p12_AttackNetV1_fold2_seed42 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold2_seed42 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold2_seed42 (3 new states)
+   test scored v1-p12_AttackNetV1_fold2_seed43 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold2_seed43 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold2_seed43 (3 new states)
+   test scored v1-p12_AttackNetV1_fold2_seed44 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold2_seed44 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold2_seed44 (3 new states)
+   test scored p4_LivenessNet_fold3_seed42 (3 new states)
+   test scored p4_ResNet-18_fold3_seed42 (1 new states)
+   test scored p4_LivenessNet_fold3_seed43 (3 new states)
+   test scored p4_ResNet-18_fold3_seed43 (1 new states)
+   test scored p4_LivenessNet_fold3_seed44 (3 new states)
+   test scored p4_ResNet-18_fold3_seed44 (1 new states)
+   test scored p12_LivenessNet_fold3_seed42 (3 new states)
+   test scored p12_ResNet-18_fold3_seed42 (1 new states)
+   test scored p12_LivenessNet_fold3_seed43 (3 new states)
+   test scored p12_ResNet-18_fold3_seed43 (1 new states)
+   test scored p12_LivenessNet_fold3_seed44 (3 new states)
+   test scored p12_ResNet-18_fold3_seed44 (1 new states)
+   test scored v1-p4_AttackNetV1_fold3_seed42 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold3_seed42 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold3_seed42 (3 new states)
+   test scored v1-p4_AttackNetV1_fold3_seed43 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold3_seed43 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold3_seed43 (3 new states)
+   test scored v1-p4_AttackNetV1_fold3_seed44 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold3_seed44 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold3_seed44 (3 new states)
+   test scored v1-p12_AttackNetV1_fold3_seed42 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold3_seed42 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold3_seed42 (3 new states)
+   test scored v1-p12_AttackNetV1_fold3_seed43 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold3_seed43 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold3_seed43 (3 new states)
+   test scored v1-p12_AttackNetV1_fold3_seed44 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold3_seed44 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold3_seed44 (3 new states)
+   test scored p4_LivenessNet_fold4_seed42 (3 new states)
+   test scored p4_ResNet-18_fold4_seed42 (1 new states)
+   test scored p4_LivenessNet_fold4_seed43 (3 new states)
+   test scored p4_ResNet-18_fold4_seed43 (1 new states)
+   test scored p4_LivenessNet_fold4_seed44 (3 new states)
+   test scored p4_ResNet-18_fold4_seed44 (1 new states)
+   test scored p12_LivenessNet_fold4_seed42 (3 new states)
+   test scored p12_ResNet-18_fold4_seed42 (1 new states)
+   test scored p12_LivenessNet_fold4_seed43 (3 new states)
+   test scored p12_ResNet-18_fold4_seed43 (1 new states)
+   test scored p12_LivenessNet_fold4_seed44 (3 new states)
+   test scored p12_ResNet-18_fold4_seed44 (1 new states)
+   test scored v1-p4_AttackNetV1_fold4_seed42 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold4_seed42 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold4_seed42 (3 new states)
+   test scored v1-p4_AttackNetV1_fold4_seed43 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold4_seed43 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold4_seed43 (3 new states)
+   test scored v1-p4_AttackNetV1_fold4_seed44 (3 new states)
+   test scored v2_1-p4_AttackNetV2_1_fold4_seed44 (3 new states)
+   test scored v2_2-p4_AttackNetV2_2_fold4_seed44 (3 new states)
+   test scored v1-p12_AttackNetV1_fold4_seed42 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold4_seed42 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold4_seed42 (3 new states)
+   test scored v1-p12_AttackNetV1_fold4_seed43 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold4_seed43 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold4_seed43 (3 new states)
+   test scored v1-p12_AttackNetV1_fold4_seed44 (3 new states)
+   test scored v2_1-p12_AttackNetV2_1_fold4_seed44 (3 new states)
+   test scored v2_2-p12_AttackNetV2_2_fold4_seed44 (3 new states)
+evaluation folder: 20261202-BN2X2EVAL-e695eba, wall 4668 s, process CPU 40127 s
+RESULT: PASS (evaluate)
