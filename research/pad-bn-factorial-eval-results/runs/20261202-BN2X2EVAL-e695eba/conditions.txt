@@ -1,0 +1,39 @@
+Conditions of evaluate, attempt 1, written by delivery/bn2x2eval/launch.zsh (not by the evaluation).
+== conditions before
+2026-12-02 12:43:52 +0100
+load averages: 10.50 9.60 8.49
+CPU usage: 13.71% user, 11.64% sys, 74.64% idle 
+Now drawing from 'AC Power'
+powermode 0
+System-wide memory free percentage: 46%
+== system
+ProductName:  macOS
+ProductVersion:  27.2.1
+BuildVersion:  26B131
+== power (pmset -g: powermode, lowpowermode; pmset -g batt: power source)
+ powermode 0
+Now drawing from 'AC Power'
+== nice of the launching shell
+0
+== environment: number of TF_NUM_ variables set
+0
+== temporary folder (default of macOS: yes/no; free GB)
+yes
+278
+== git (commit, lines of git status --porcelain)
+e695eba
+0
+== check-inputs
+CHECK-INPUTS: configuration 5121e9c49c57; code pinned (19 files); hooks none set; machine and versions equal to the two trials; four 2x2 runs PASS with anchored SHA256SUMS; 312 new states and the ResNet-18 copies read; 120 parent checkpoints listed; 120 E00 files anchored and the two units.csv reproduced exactly; E00 statistics bit-identical in 120 of 120 units; dev identifiers equal to the manifests (4 folds); registration record present and equal to the pinned values; no frame assembled; TensorFlow not imported; nothing written
+RESULT: PASS (check-inputs)
+check-inputs exit 0
+== command
+caffeinate -dims .venv/bin/python -I -B scripts/pad_bn_factorial_eval.py evaluate --attempt 1 --i-am-authorized
+evaluate exit 0
+== conditions after
+2026-12-02 14:01:55 +0100
+load averages: 9.29 10.32 11.19
+CPU usage: 8.6% user, 8.35% sys, 83.57% idle 
+Now drawing from 'AC Power'
+powermode 0
+System-wide memory free percentage: 59%

@@ -1,0 +1,9 @@
+control,pass,detail
+registration_record,1,"{""43"": {""merged_commit"": ""e4b25a6734a1ff24fdaed068cf0b6be215f1edf2"", ""head_commit"": ""6695b29919d4400acd004193915d5cfaf62a0036""}, ""44"": {""merged_commit"": ""78f2bc4c5559f711943e20bd84118585094ce22c"", ""head_commit"": ""cca92eb7fd4d7b5b3049eacb35c544e9c4e2f8df""}}"
+e00_units_reproduced,1,"{""archeval"": {""units_csv_sha256"": ""677f9ec889d417b52664f22f030e3920e034e3d3206d62a2a81b0ee0395adb86"", ""exact"": true}, ""aneteval"": {""units_csv_sha256"": ""33a648f46d91d717f0f2a848f97c1981307085bb0f920e98b596235b6ffbce62"", ""exact"": true}}"
+e00_checkpoints_equal_to_the_2x2,1,"{""units"": 120}"
+e00_statistics_bit_identical_to_the_parents,1,"{""units"": 120, ""statistics_identical"": 120, ""stored_statistics_identical"": 120, ""dev_scores_identical"": 120}"
+resnet18_copies_identical,1,"{""units"": 24}"
+monte_carlo_scale_rows,1,"{""quantities"": 45}"
+guardian,1,"{""threshold"": 0.5, ""units"": 120, ""cells"": 4, ""networks"": 5}"
+checks_before_results,1,"{""configuration_unchanged"": true, ""code_unchanged"": 20, ""trial_runs_unchanged"": 4, ""evaluations_unchanged"": 2}"

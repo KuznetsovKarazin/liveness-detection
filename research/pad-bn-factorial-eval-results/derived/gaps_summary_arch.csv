@@ -1,0 +1,43 @@
+registration,network,patience,subset,metric,quantity,mean_pp,low_pp,high_pp,interval_vs_zero,valid_draws,invalid_draws,units_positive,units_negative,units_zero,min_unit_pp,max_unit_pp
+arch,ResNet-18,4,primary,acer,G(E00),-6.073939,-12.609971,5.329474,contains zero,9076,924,3,9,0,-27.759609,17.608066
+arch,ResNet-18,4,primary,acer,G(E10),-6.552577,-14.364312,7.681857,contains zero,9076,924,3,9,0,-20.525070,19.369852
+arch,ResNet-18,4,primary,acer,G(E01),-6.396631,-12.975148,5.158184,contains zero,9076,924,3,9,0,-31.572992,17.535157
+arch,ResNet-18,4,primary,acer,G(E11),-6.673641,-14.390987,7.704590,contains zero,9076,924,3,9,0,-22.759719,19.528854
+arch,ResNet-18,4,primary,acer,augmentation difference of the gaps,-0.478637,-4.587725,4.950068,contains zero,9076,924,8,4,0,-16.007420,7.234540
+arch,ResNet-18,4,primary,acer,dropout difference of the gaps,-0.322692,-0.848242,0.246395,contains zero,9076,924,7,5,0,-6.251205,2.202212
+arch,ResNet-18,4,primary,acer,interaction difference of the gaps,0.201627,0.010841,0.479264,above zero,9076,924,7,5,0,-0.974229,1.607837
+arch,ResNet-18,4,primary,apcer,G(E00),15.563052,5.016629,33.204877,above zero,9346,654,9,3,0,-8.576141,48.394495
+arch,ResNet-18,4,primary,apcer,G(E10),22.293085,11.364812,40.337787,above zero,9346,654,12,0,0,2.308961,47.419725
+arch,ResNet-18,4,primary,apcer,G(E01),15.765441,5.264810,33.293811,above zero,9346,654,9,3,0,-15.008246,52.981651
+arch,ResNet-18,4,primary,apcer,G(E11),23.357383,12.488811,41.135058,above zero,9346,654,12,0,0,0.439802,52.408257
+arch,ResNet-18,4,primary,apcer,augmentation difference of the gaps,6.730033,4.592877,9.401403,above zero,9346,654,10,2,0,-1.949541,12.196410
+arch,ResNet-18,4,primary,apcer,dropout difference of the gaps,0.202389,-0.560450,1.028245,contains zero,9346,654,7,5,0,-8.356240,5.791284
+arch,ResNet-18,4,primary,apcer,interaction difference of the gaps,0.861908,0.385468,1.332417,above zero,9346,654,8,4,0,-1.032110,4.562947
+arch,ResNet-18,4,primary,bpcer,G(E00),-27.710931,-43.527097,-8.645644,below zero,9307,693,0,12,0,-70.484891,-1.081081
+arch,ResNet-18,4,primary,bpcer,G(E10),-35.398238,-55.536402,-11.309729,below zero,9307,693,0,12,0,-67.463106,-0.875912
+arch,ResNet-18,4,primary,bpcer,G(E01),-28.558704,-44.534646,-9.063856,below zero,9307,693,0,12,0,-71.468728,-1.297297
+arch,ResNet-18,4,primary,bpcer,G(E11),-36.704666,-56.858049,-12.038569,below zero,9307,693,0,12,0,-68.306395,-2.043796
+arch,ResNet-18,4,primary,bpcer,augmentation difference of the gaps,-7.687308,-15.285661,3.220256,contains zero,9307,693,5,6,1,-41.729730,3.583978
+arch,ResNet-18,4,primary,bpcer,dropout difference of the gaps,-0.847774,-1.578350,-0.243212,below zero,9307,693,1,9,2,-4.146170,0.656934
+arch,ResNet-18,4,primary,bpcer,interaction difference of the gaps,-0.458654,-0.756280,-0.015758,below zero,9307,693,4,7,1,-2.054054,0.360490
+arch,ResNet-18,12,descriptive,acer,G(E00),-3.602716,-10.130947,6.925980,contains zero,9076,924,4,8,0,-28.196881,17.206690
+arch,ResNet-18,12,descriptive,acer,G(E10),-4.221093,-11.791210,8.212800,contains zero,9076,924,4,8,0,-31.709657,18.538430
+arch,ResNet-18,12,descriptive,acer,G(E01),-3.123408,-9.643413,7.290429,contains zero,9076,924,4,8,0,-28.716287,18.624190
+arch,ResNet-18,12,descriptive,acer,G(E11),-4.032950,-11.585727,8.310511,contains zero,9076,924,4,8,0,-32.186277,18.697432
+arch,ResNet-18,12,descriptive,acer,augmentation difference of the gaps,-0.618377,-3.533392,2.998697,contains zero,9076,924,7,5,0,-8.338109,4.953070
+arch,ResNet-18,12,descriptive,acer,dropout difference of the gaps,0.479308,-0.039765,0.993565,contains zero,9076,924,7,5,0,-3.016492,2.903907
+arch,ResNet-18,12,descriptive,acer,interaction difference of the gaps,-0.291165,-0.436804,-0.040938,below zero,9076,924,5,7,0,-1.324981,0.231911
+arch,ResNet-18,12,descriptive,apcer,G(E00),16.804355,7.468637,33.805346,above zero,9346,654,10,2,0,-6.706982,48.521647
+arch,ResNet-18,12,descriptive,apcer,G(E10),21.716468,11.578930,39.058101,above zero,9346,654,12,0,0,3.038991,51.953537
+arch,ResNet-18,12,descriptive,apcer,G(E01),18.337600,9.220392,34.760029,above zero,9346,654,10,2,0,-9.180869,54.329461
+arch,ResNet-18,12,descriptive,apcer,G(E11),23.156983,13.313862,39.887141,above zero,9346,654,12,0,0,2.858714,55.543823
+arch,ResNet-18,12,descriptive,apcer,augmentation difference of the gaps,4.912113,2.003143,8.330341,above zero,9346,654,9,3,0,-5.121436,12.196410
+arch,ResNet-18,12,descriptive,apcer,dropout difference of the gaps,1.533245,0.558552,2.368490,above zero,9346,654,7,5,0,-3.573392,5.807814
+arch,ResNet-18,12,descriptive,apcer,interaction difference of the gaps,-0.092730,-0.421375,0.309839,contains zero,9346,654,6,6,0,-2.217529,1.924134
+arch,ResNet-18,12,descriptive,bpcer,G(E00),-24.009787,-39.587348,-8.610230,below zero,9307,693,1,11,0,-57.273366,0.324324
+arch,ResNet-18,12,descriptive,bpcer,G(E10),-30.158654,-49.009674,-10.260500,below zero,9307,693,0,12,0,-67.322558,-0.875912
+arch,ResNet-18,12,descriptive,bpcer,G(E01),-24.584416,-40.187316,-9.035034,below zero,9307,693,1,11,0,-58.257203,0.216216
+arch,ResNet-18,12,descriptive,bpcer,G(E11),-31.222883,-50.197835,-10.784120,below zero,9307,693,0,12,0,-68.165847,-1.837838
+arch,ResNet-18,12,descriptive,bpcer,augmentation difference of the gaps,-6.148867,-10.767355,0.358670,contains zero,9307,693,3,8,1,-28.324324,1.605839
+arch,ResNet-18,12,descriptive,bpcer,dropout difference of the gaps,-0.574629,-0.771922,-0.234329,below zero,9307,693,1,8,3,-2.459592,0.656934
+arch,ResNet-18,12,descriptive,bpcer,interaction difference of the gaps,-0.489600,-0.697671,-0.123626,below zero,9307,693,4,7,1,-2.319044,0.360490
