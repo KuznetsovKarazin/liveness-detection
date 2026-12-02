@@ -1,0 +1,30 @@
+Conditions of check-inputs, written by delivery/archbn2x2/launch.zsh (not by the trial).
+== conditions before
+2026-11-25 09:39:16 +0100
+load averages: 3.44 4.08 4.06
+CPU usage: 13.74% user, 14.93% sys, 71.32% idle 
+Now drawing from 'AC Power'
+powermode 0
+System-wide memory free percentage: 47%
+== system
+ProductName:  macOS
+ProductVersion:  27.2.1
+BuildVersion:  26B131
+== power (pmset -g: powermode, lowpowermode; pmset -g batt: power source)
+ powermode 0
+Now drawing from 'AC Power'
+== nice of the launching shell
+0
+== environment: number of TF_NUM_ variables set
+0
+== temporary folder (default of macOS: yes/no; views folders left; free GB)
+yes
+0
+405
+== git (commit, lines of git status --porcelain)
+6f89fef
+0
+== check-inputs
+CHECK-INPUTS: configuration f7a501e15d05; ARCHRUN configuration 0df7a2ddb16d and its pins; code pinned; recipe RandomFlip, RandomRotation, RandomZoom, RandomTranslation, RandomBrightness, RandomContrast, GaussianNoise equal to the training source; machine and versions equal to the trial; thread variables TF_NUM_INTRAOP_THREADS absent, TF_NUM_INTEROP_THREADS absent; parent runs 20261120-ARCHRUN-p4-7faa49f, 20261120-ARCHRUN-p12-ea7fdca PASS with anchored SHA256SUMS; 24 units (p4-24) with their five files and keys; read guard on (1 forbidden folders, 2 allowlisted zones); no frame assembled; TensorFlow not imported; nothing written
+RESULT: PASS (check-inputs)
+check-inputs exit 0

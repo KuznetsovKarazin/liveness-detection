@@ -1,0 +1,20 @@
+# command, from the root of this folder: python -I -B derive.py runs derived (Python 3.11.16)
+20261127-ARCHBN2X2-p4-24-c9f9d70: public/SHA256SUMS (8 files) and the two SHA-256 of status.json verified; status PASS, attempt 1, 24 of 24 units complete
+20261128-ARCHBN2X2-p12-24-19bcaef: public/SHA256SUMS (8 files) and the two SHA-256 of status.json verified; status PASS, attempt 1, 24 of 24 units complete
+20261127-ARCHBN2X2-p4-24-c9f9d70: rows as expected (cells 240, effects 216, montecarlo 234, layers 3000, controls 185); every unit has its cells; development frames in every row: 400 (200 attack, 200 bona fide)
+20261127-ARCHBN2X2-p4-24-c9f9d70: 185 control rows, all pass = 1
+20261127-ARCHBN2X2-p4-24-c9f9d70: effects.csv recomputed from cells.csv for views all, 101-104, 105-108 (648 values)
+20261127-ARCHBN2X2-p4-24-c9f9d70: montecarlo.csv recomputed from effects.csv per NOTE.md section 6.4 (234 rows: H_u, s_MC, H-bar, |H-bar|/2, ratio, label and the NA rules)
+20261127-ARCHBN2X2-p4-24-c9f9d70: ResNet-18 E01 equal to E00 and E11 equal to E10 in every metric column of cells.csv (72 pairs, string equality); dropout and interaction effects 0.0 in every ResNet-18 row
+20261127-ARCHBN2X2-p4-24-c9f9d70: layers.csv rows with vs_e00_var_ratio_median nan: 122; rows where the cell and E00 both have var_ratio_min 0.0: 122, of which nan: 122; rows where only E00 has var_ratio_min 0.0, finite: 28 of 28
+20261128-ARCHBN2X2-p12-24-19bcaef: rows as expected (cells 96, effects 72, montecarlo 0, layers 1200, controls 137); every unit has its cells; development frames in every row: 400 (200 attack, 200 bona fide)
+20261128-ARCHBN2X2-p12-24-19bcaef: 137 control rows, all pass = 1
+20261128-ARCHBN2X2-p12-24-19bcaef: effects.csv recomputed from cells.csv for views all (216 values)
+20261128-ARCHBN2X2-p12-24-19bcaef: montecarlo.csv has the header only, as registered for a scope without halves
+20261128-ARCHBN2X2-p12-24-19bcaef: ResNet-18 E01 equal to E00 and E11 equal to E10 in every metric column of cells.csv (24 pairs, string equality); dropout and interaction effects 0.0 in every ResNet-18 row
+20261128-ARCHBN2X2-p12-24-19bcaef: layers.csv rows with vs_e00_var_ratio_median nan: 49; rows where the cell and E00 both have var_ratio_min 0.0: 49, of which nan: 49; rows where only E00 has var_ratio_min 0.0, finite: 11 of 11
+units across p4-24 and p12-24, LivenessNet: 12 units; equal restored epoch 7; cell rows identical 7 (among those with equal epoch 7); layer rows identical 7; equal recorded SHA-256 of the trainable weights 7; equal recorded SHA-256 of the checkpoint file 0
+units across p4-24 and p12-24, ResNet-18: 12 units; equal restored epoch 8; cell rows identical 8 (among those with equal epoch 8); layer rows identical 8; equal recorded SHA-256 of the trainable weights 8; equal recorded SHA-256 of the checkpoint file 0
+recomputed numeric values: 1675, all within 1e-12 absolute, bit-identical: 1675; fields NA as recorded and as recomputed: 359
+written: runs_summary.csv 2 rows; controls_summary.csv 120 rows; dev_cells_mean.csv 16 rows; dev_effects.csv 36 rows; montecarlo_summary.csv 18 rows; layers_summary.csv 200 rows; units_across_runs.csv 24 rows
+exit 0
