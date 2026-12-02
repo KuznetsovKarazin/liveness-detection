@@ -1,0 +1,22 @@
+# command, from the root of this folder: python -I -B derive.py runs derived (Python 3.11.16)
+20261128-ANETBN2X2-p4-36-1ad187d: public/SHA256SUMS (8 files) and the two SHA-256 of status.json verified; status PASS, attempt 1, 36 of 36 units complete
+20261129-ANETBN2X2-p12-36-25abf8f: public/SHA256SUMS (8 files) and the two SHA-256 of status.json verified; status PASS, attempt 1, 36 of 36 units complete
+20261128-ANETBN2X2-p4-36-1ad187d: rows as expected (cells 360, effects 324, montecarlo 351, layers 1800, controls 405); every unit has its cells; development frames in every row: 400 (200 attack, 200 bona fide)
+20261128-ANETBN2X2-p4-36-1ad187d: 405 control rows, all pass = 1
+20261128-ANETBN2X2-p4-36-1ad187d: effects.csv recomputed from cells.csv for views all, 101-104, 105-108 (972 values); recorded effects different from 0 but within 1e-12 of it: 9 (largest 2.78e-17)
+20261128-ANETBN2X2-p4-36-1ad187d: montecarlo.csv recomputed from effects.csv per NOTE.md section 6.4 (351 rows: H_u, s_MC, H-bar, |H-bar|/2, ratio, label and the NA rules)
+20261128-ANETBN2X2-p4-36-1ad187d: recorded ratios: NA 130, 0 64, non-zero 157; above 1e-9: 154, from 0.215 to 423; below 1e-9: 3 (AttackNetV1 acer_05 interaction v1-p4_AttackNetV1_fold3_seed44: ratio 1.4536231567507435e-14, effect 1.3877787807814457e-17) (AttackNetV1 apcer_05 interaction v1-p4_AttackNetV1_fold3_seed44: ratio 1.5700924586837757e-14, effect 2.7755575615628914e-17) (AttackNetV2_1 acer_05 interaction v2_1-p4_AttackNetV2_1_fold2_seed43: ratio 2.385141664305367e-15, effect 2.7755575615628914e-17); smallest non-zero s_MC 0.0007217
+20261128-ANETBN2X2-p4-36-1ad187d: layers_reused 2 in every E01 and E11 row and 0 in every E00 and E10 row of cells.csv; reused exactly on bn1_1 and bn1_final of E01 and E11 in layers.csv (432 rows), each equal to the row of its reference cell in the 10 copied columns
+20261128-ANETBN2X2-p4-36-1ad187d: layers.csv rows with vs_e00_var_ratio_median nan: 261; rows where the cell and E00 both have var_ratio_min 0.0: 263, of which nan: 261; rows where only E00 has var_ratio_min 0.0, finite: 87 of 87
+20261129-ANETBN2X2-p12-36-25abf8f: rows as expected (cells 144, effects 108, montecarlo 0, layers 720, controls 261); every unit has its cells; development frames in every row: 400 (200 attack, 200 bona fide)
+20261129-ANETBN2X2-p12-36-25abf8f: 261 control rows, all pass = 1
+20261129-ANETBN2X2-p12-36-25abf8f: effects.csv recomputed from cells.csv for views all (324 values); recorded effects different from 0 but within 1e-12 of it: 2 (largest 2.78e-17)
+20261129-ANETBN2X2-p12-36-25abf8f: montecarlo.csv has the header only, as registered for a scope without halves
+20261129-ANETBN2X2-p12-36-25abf8f: layers_reused 2 in every E01 and E11 row and 0 in every E00 and E10 row of cells.csv; reused exactly on bn1_1 and bn1_final of E01 and E11 in layers.csv (144 rows), each equal to the row of its reference cell in the 10 copied columns
+20261129-ANETBN2X2-p12-36-25abf8f: layers.csv rows with vs_e00_var_ratio_median nan: 107; rows where the cell and E00 both have var_ratio_min 0.0: 108, of which nan: 107; rows where only E00 has var_ratio_min 0.0, finite: 36 of 36
+units across p4-36 and p12-36, AttackNetV1: 12 units; equal restored epoch 10; cell rows identical 10 (among those with equal epoch 10); layer rows identical 10; equal recorded SHA-256 of the trainable weights 10; equal recorded SHA-256 of the checkpoint file 0
+units across p4-36 and p12-36, AttackNetV2_1: 12 units; equal restored epoch 11; cell rows identical 11 (among those with equal epoch 11); layer rows identical 11; equal recorded SHA-256 of the trainable weights 11; equal recorded SHA-256 of the checkpoint file 0
+units across p4-36 and p12-36, AttackNetV2_2: 12 units; equal restored epoch 6; cell rows identical 6 (among those with equal epoch 6); layer rows identical 6; equal recorded SHA-256 of the trainable weights 6; equal recorded SHA-256 of the checkpoint file 0
+recomputed numeric values: 2597, all within 1e-12 absolute, bit-identical: 2597; fields NA as recorded and as recomputed: 454
+written: runs_summary.csv 2 rows; controls_summary.csv 96 rows; dev_cells_mean.csv 24 rows; dev_effects.csv 54 rows; montecarlo_summary.csv 27 rows; layers_summary.csv 120 rows; units_across_runs.csv 36 rows
+exit 0

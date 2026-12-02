@@ -1,0 +1,3 @@
+scope,run,status,attempt,previous_attempts,started,finished,complete_units,commit,config_sha256,wall_seconds,process_cpu_seconds,peak_rss_gb,cap_minutes,wall_over_cap,registered_estimate_wall_seconds,wall_over_estimate
+p4-36,20261128-ANETBN2X2-p4-36-1ad187d,PASS,1,0,2026-11-28T19:08:23+0100,2026-11-29T16:42:34+0100,36,1ad187d,8f221e6c7647c4439e99b96bc9ea58640306be411bad8838fbe11ed5660bbc2b,77651.8,405485.3,7.356,2180,0.594,77886.8,0.997
+p12-36,20261129-ANETBN2X2-p12-36-25abf8f,PASS,1,0,2026-11-29T16:44:24+0100,2026-11-30T04:21:50+0100,36,25abf8f,8ba08266bdd0b5acf19ad5f82ecc98fcc1533bce119dcb30a63886b2e6979e24,41845.1,209729.8,6.993,1140,0.612,42311.6,0.989

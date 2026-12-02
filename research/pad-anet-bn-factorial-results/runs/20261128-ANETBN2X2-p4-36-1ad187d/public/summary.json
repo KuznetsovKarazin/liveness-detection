@@ -1,0 +1,4301 @@
+{
+ "schema": "pad-anet-bn-factorial/1",
+ "run_id": "20261128-ANETBN2X2-p4-36-1ad187d",
+ "commit": "1ad187d",
+ "dirty": false,
+ "config_sha256": "8f221e6c7647c4439e99b96bc9ea58640306be411bad8838fbe11ed5660bbc2b",
+ "command": "trial",
+ "command_line": "python -I -B scripts/pad_anet_bn_factorial.py trial --config delivery/anetbn2x2/pad_anet_bn_factorial.json --out-root results/anetbn2x2 --attempt 1 --i-am-authorized",
+ "official": true,
+ "attempt": {
+  "attempt": 1,
+  "previous": []
+ },
+ "status": "PASS",
+ "started": "2026-11-28T19:08:23+0100",
+ "finished": "2026-11-29T16:42:34+0100",
+ "wall_seconds": 77651.8,
+ "process_cpu_seconds": 405485.3,
+ "cap_minutes": 2180,
+ "stopped": null,
+ "scope": {
+  "name": "p4-36",
+  "units": [
+   "v1-p4_AttackNetV1_fold1_seed42",
+   "v2_1-p4_AttackNetV2_1_fold1_seed42",
+   "v2_2-p4_AttackNetV2_2_fold1_seed42",
+   "v1-p4_AttackNetV1_fold1_seed43",
+   "v2_1-p4_AttackNetV2_1_fold1_seed43",
+   "v2_2-p4_AttackNetV2_2_fold1_seed43",
+   "v1-p4_AttackNetV1_fold1_seed44",
+   "v2_1-p4_AttackNetV2_1_fold1_seed44",
+   "v2_2-p4_AttackNetV2_2_fold1_seed44",
+   "v1-p4_AttackNetV1_fold2_seed42",
+   "v2_1-p4_AttackNetV2_1_fold2_seed42",
+   "v2_2-p4_AttackNetV2_2_fold2_seed42",
+   "v1-p4_AttackNetV1_fold2_seed43",
+   "v2_1-p4_AttackNetV2_1_fold2_seed43",
+   "v2_2-p4_AttackNetV2_2_fold2_seed43",
+   "v1-p4_AttackNetV1_fold2_seed44",
+   "v2_1-p4_AttackNetV2_1_fold2_seed44",
+   "v2_2-p4_AttackNetV2_2_fold2_seed44",
+   "v1-p4_AttackNetV1_fold3_seed42",
+   "v2_1-p4_AttackNetV2_1_fold3_seed42",
+   "v2_2-p4_AttackNetV2_2_fold3_seed42",
+   "v1-p4_AttackNetV1_fold3_seed43",
+   "v2_1-p4_AttackNetV2_1_fold3_seed43",
+   "v2_2-p4_AttackNetV2_2_fold3_seed43",
+   "v1-p4_AttackNetV1_fold3_seed44",
+   "v2_1-p4_AttackNetV2_1_fold3_seed44",
+   "v2_2-p4_AttackNetV2_2_fold3_seed44",
+   "v1-p4_AttackNetV1_fold4_seed42",
+   "v2_1-p4_AttackNetV2_1_fold4_seed42",
+   "v2_2-p4_AttackNetV2_2_fold4_seed42",
+   "v1-p4_AttackNetV1_fold4_seed43",
+   "v2_1-p4_AttackNetV2_1_fold4_seed43",
+   "v2_2-p4_AttackNetV2_2_fold4_seed43",
+   "v1-p4_AttackNetV1_fold4_seed44",
+   "v2_1-p4_AttackNetV2_1_fold4_seed44",
+   "v2_2-p4_AttackNetV2_2_fold4_seed44"
+  ],
+  "rule": "the 36 checkpoints at patience 4 (the primary mechanistic subset of PROTOCOL.md \u00a74 for the three AttackNets), one process, with the Monte Carlo halves",
+  "report_cell_metrics": true
+ },
+ "complete_units": 36,
+ "peak_rss_gb": 7.356,
+ "controls": [
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5808038711547852, \"threshold_eer_reference\": 0.5808038711547852, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7235851287841797, \"threshold_eer_reference\": 0.7235851287841797, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7235851287841797, \"threshold_eer_reference\": 0.7235851287841797, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"ca17bc0a235d6ba136e45341814916570bec0ef8aff50213be8bdf65d1408fd1\", \"unchanged\": true, \"checkpoint_sha256\": \"78b11f06a4398dfac1b4a70edadf1d58b5a62b038c8d501f167d87300d6ba3d6\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1659865826368332, \"threshold_eer_reference\": 0.1659865826368332, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6986560821533203, \"threshold_eer_reference\": 0.6986560821533203, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6986560821533203, \"threshold_eer_reference\": 0.6986560821533203, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"0fabdb157bfc549f66e0db9408fde1867f6d4afced8a7d83f8757b3662971033\", \"unchanged\": true, \"checkpoint_sha256\": \"3c4414067811320c01f5469437ff69c3284252c3c4e14b1442f4fc13ead7150c\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.20843079686164856, \"threshold_eer_reference\": 0.20843079686164856, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5668714642524719, \"threshold_eer_reference\": 0.5668714642524719, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.5668714642524719, \"threshold_eer_reference\": 0.5668714642524719, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "duplicates_E01",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "duplicates_E11",
+   "1",
+   "{\"layers\": [\"bn1_1\", \"bn1_final\"], \"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "determinism",
+   "1",
+   "{\"cell\": \"E11\", \"statistics_identical\": true, \"dev_identical\": true, \"max_abs_diff\": 0.0, \"views_regenerated_identical\": true, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"e6137f6192fbf2fdcbc041e7127d065bbf01c8cbe5a8ca87cb369d2486058b81\", \"unchanged\": true, \"checkpoint_sha256\": \"2de64581c1edbdafbf130c826e51cdabdee2a084e0c8fdf37ad1731f8207be61\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.02070147544145584, \"threshold_eer_reference\": 0.02070147544145584, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9601843953132629, \"threshold_eer_reference\": 0.9601843953132629, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9601843953132629, \"threshold_eer_reference\": 0.9601843953132629, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"fcc1f14314aed9eda390c7fe4dbcd81436d9927868e78ebe2fd3446f69fa69e6\", \"unchanged\": true, \"checkpoint_sha256\": \"c90ca8c80c62bed599f4dbb4a84a1b8f1b53c32cf7b6cf5b93786aa9f1f71181\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9995710253715515, \"threshold_eer_reference\": 0.9995710253715515, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9917170405387878, \"threshold_eer_reference\": 0.9917170405387878, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9917170405387878, \"threshold_eer_reference\": 0.9917170405387878, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"81e845d85020747053a480ba17edf0d6cb651f411cc4f42c391b469476904b87\", \"unchanged\": true, \"checkpoint_sha256\": \"6bdf37c692cf464e5bdd20d5556bcf5ec50720a4cdecadfd8ffb53767d772837\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1002897247672081, \"threshold_eer_reference\": 0.1002897247672081, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8049206137657166, \"threshold_eer_reference\": 0.8049206137657166, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8049206137657166, \"threshold_eer_reference\": 0.8049206137657166, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"b89a5bd742f42d32900228c24e625e2b76c811fa5ebd168b79633aa013beed67\", \"unchanged\": true, \"checkpoint_sha256\": \"20e0439cfb911da5eac554c85ac54746902df5a6c6cdacc1de43a72b0554fdbb\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6661752462387085, \"threshold_eer_reference\": 0.6661752462387085, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8964208960533142, \"threshold_eer_reference\": 0.8964208960533142, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8964208960533142, \"threshold_eer_reference\": 0.8964208960533142, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"8511390241a0955090bcb13e9d8abaa39e9d697bcb9ae3e69679d8f772ebf326\", \"unchanged\": true, \"checkpoint_sha256\": \"280c014de915837a6a67054e28b18bd7ce467d78f45b4e730930a99be4a52400\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467975556, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999474729810442, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734013414, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000347886766705, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733991723, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999609095709666, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005063, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500023589815412, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "1",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733983833, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499934036391122, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008351, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500045987537929, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7448738813400269, \"threshold_eer_reference\": 0.7448738813400269, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9444735050201416, \"threshold_eer_reference\": 0.9444735050201416, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9444735050201416, \"threshold_eer_reference\": 0.9444735050201416, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"6b6d66e0d2c756b62612e19f880253f513ac8d6b736b5998122c83605b09b2fe\", \"unchanged\": true, \"checkpoint_sha256\": \"e304102034a69f571e7672c935be50e23b2e009730c6ea7079b384cda31ea4df\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935959441, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999091301645554, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468039437, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000112523351397, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467987758, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49999365057264056, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734015552, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000084141322545, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "1",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467971683, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49998817546027047, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734023885, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000140905380249, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.2576395869255066, \"threshold_eer_reference\": 0.2576395869255066, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.4528336822986603, \"threshold_eer_reference\": 0.4528336822986603, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.4528336822986603, \"threshold_eer_reference\": 0.4528336822986603, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"274a0ece0bfdc418059f24077864657e5ee8a54dff56256c7568faf7c4d2f07c\", \"unchanged\": true, \"checkpoint_sha256\": \"7aab16bf396177fd8860e35f1758422e607627752ffaf0c7838b2c75015c58a5\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733979826, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999203886304583, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367008287, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000455515725273, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367001419, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499998767035348, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183509561, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.25001193591526577, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "1",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366978407, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998420102255686, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183498726, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999717439923969, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8281769156455994, \"threshold_eer_reference\": 0.8281769156455994, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.044380586594343185, \"threshold_eer_reference\": 0.044380586594343185, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.044380586594343185, \"threshold_eer_reference\": 0.044380586594343185, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"a268be64e5566d5610c77fcde1fe9d887267714fbb0df5a14ccaa4598fec0eb5\", \"unchanged\": true, \"checkpoint_sha256\": \"4d9cb3430daab910f9065ba9200dc72fce1753a6db62c211c7a741ba73701d54\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.614445686340332, \"threshold_eer_reference\": 0.614445686340332, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.12440671026706696, \"threshold_eer_reference\": 0.12440671026706696, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.12440671026706696, \"threshold_eer_reference\": 0.12440671026706696, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"6ae1aa24de3ba107fed6b09a817f242f66652c4824b0c2b2a0407f86b1bf1b61\", \"unchanged\": true, \"checkpoint_sha256\": \"5a982d7c768237511d767c6d7f171fd8f778561044ce6b347ff8a4e857061855\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7693188190460205, \"threshold_eer_reference\": 0.7693188190460205, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1125183179974556, \"threshold_eer_reference\": 0.1125183179974556, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1125183179974556, \"threshold_eer_reference\": 0.1125183179974556, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"eff8c12349e092b8a246e72f66005bb23883884be4761fdb7e0ea2d08352cc2e\", \"unchanged\": true, \"checkpoint_sha256\": \"ea0584ac0ee1ed04112cec5f4b3c9215d6dc7581330a04c5f27cab716d376088\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7690829634666443, \"threshold_eer_reference\": 0.7690829634666443, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.055476926267147064, \"threshold_eer_reference\": 0.055476926267147064, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.055476926267147064, \"threshold_eer_reference\": 0.055476926267147064, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"de4a7a77e8be0715a34bcd5f58a80f6feb93d1987873af4d3837db4b0b208672\", \"unchanged\": true, \"checkpoint_sha256\": \"0352333f859fb121e3ca46011ae1bf68a07fc484c29738964fe5348022da12d8\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.3734944462776184, \"threshold_eer_reference\": 0.3734944462776184, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.013326790183782578, \"threshold_eer_reference\": 0.013326790183782578, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.013326790183782578, \"threshold_eer_reference\": 0.013326790183782578, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"a00889b23e90818a240206c8622d7e1ec611bfc162945a44aeec7d410afc6e0f\", \"unchanged\": true, \"checkpoint_sha256\": \"8e5697bbe02ff253632b064e50e10e95fcd9b46af53196097cb88745bc70b3a7\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9580749273300171, \"threshold_eer_reference\": 0.9580749273300171, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.06181364879012108, \"threshold_eer_reference\": 0.06181364879012108, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.06181364879012108, \"threshold_eer_reference\": 0.06181364879012108, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"6866254c176c04bedec4fe41d3d93b541769c96fdb95cb0c5a2eef9b9f07ea2a\", \"unchanged\": true, \"checkpoint_sha256\": \"5dc24ec5d70dfed5b7108882bfe827c584fb5f7004fff8360caf6c30a10c6787\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.11604959517717361, \"threshold_eer_reference\": 0.11604959517717361, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.09111159294843674, \"threshold_eer_reference\": 0.09111159294843674, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.09111159294843674, \"threshold_eer_reference\": 0.09111159294843674, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"ad1f1145ae5adebedace8d1f29410aa85f4b8db37f21a3658ad333aca1b2828f\", \"unchanged\": true, \"checkpoint_sha256\": \"caa1b936b4706395d9fe90aba7d8f7f01e061772e3bfad8b6f98f48d7468e324\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468016150, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.25000166041510447, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733988727, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499950705255781, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734035387, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2500109628268651, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366993973, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499948045185634, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "2",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733980763, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999235800334385, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366994754, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24999533653259276, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9177647233009338, \"threshold_eer_reference\": 0.9177647233009338, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.030054844915866852, \"threshold_eer_reference\": 0.030054844915866852, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.030054844915866852, \"threshold_eer_reference\": 0.030054844915866852, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"163ae0f3c8d45dd061e47d467613743372208b33c0d58407d3fe812900935816\", \"unchanged\": true, \"checkpoint_sha256\": \"38814ad76a50ad7212c24cec2b3cbb1c8247117d6ea6bd9cc769063f5fda8cb5\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935988023, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49999578050204685, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468024622, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.500006206376212, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468044960, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000131334577288, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734013017, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000066873005459, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "2",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943063, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784275463649, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734011605, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000057254518782, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.999605119228363, \"threshold_eer_reference\": 0.999605119228363, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.021316256374120712, \"threshold_eer_reference\": 0.021316256374120712, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.021316256374120712, \"threshold_eer_reference\": 0.021316256374120712, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"53855e32f6291a8ee08c7e58c2291bb91b84a2b0303ccd972793c2a0a8d4241b\", \"unchanged\": true, \"checkpoint_sha256\": \"22dbea7c9500af6c338b64e646cc7734212d239bc06353a407f3f879bee50958\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733998456, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999838420322965, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366996688, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499966539655413, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367018992, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25001184735979354, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183499958, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999885286603654, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "2",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366979464, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998492104666573, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183496730, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999445506504603, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.37617453932762146, \"threshold_eer_reference\": 0.37617453932762146, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.022494779899716377, \"threshold_eer_reference\": 0.022494779899716377, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.022494779899716377, \"threshold_eer_reference\": 0.022494779899716377, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"1658044bebc58a9b6378d61a7772cf73ce785fae7981a9cbc25be68d7a9e373f\", \"unchanged\": true, \"checkpoint_sha256\": \"dba59b4c0db36284837ab6e6d9aeafac6ca74d6c1fe9422420585dc476ccedf4\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7022184133529663, \"threshold_eer_reference\": 0.7022184133529663, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.09119618684053421, \"threshold_eer_reference\": 0.09119618684053421, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.09119618684053421, \"threshold_eer_reference\": 0.09119618684053421, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"82285ac4a63f3ea31bfa1fe6b44bb023067349b9ab52e88d4e58f3761b053cd1\", \"unchanged\": true, \"checkpoint_sha256\": \"940424e2bf5cc765463340aac790bcdfbefc60facdcb63171a655be9face3d4e\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9708200097084045, \"threshold_eer_reference\": 0.9708200097084045, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.03471001982688904, \"threshold_eer_reference\": 0.03471001982688904, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.03471001982688904, \"threshold_eer_reference\": 0.03471001982688904, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"f8d1cc1e229ad486e163e81127fb6255375dd67b53046faef3f938f8024aaa49\", \"unchanged\": true, \"checkpoint_sha256\": \"4e2dea922afb00bf9d7de6e39b17adb0f9759cc300aaaeb9706ca848af60b860\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.03717219829559326, \"threshold_eer_reference\": 0.03717219829559326, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.008308758959174156, \"threshold_eer_reference\": 0.008308758959174156, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.008308758959174156, \"threshold_eer_reference\": 0.008308758959174156, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"c8fdd2ef10a9e4f253f78cc951aee4bee7b1de839504223ca31e87c253ff88a3\", \"unchanged\": true, \"checkpoint_sha256\": \"b39d2def1616cf57cf17f81426062c9cde4c79c2fd46ef0d84bdd83bc22ae831\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.045765869319438934, \"threshold_eer_reference\": 0.045765869319438934, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.002945917658507824, \"threshold_eer_reference\": 0.002945917658507824, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.002945917658507824, \"threshold_eer_reference\": 0.002945917658507824, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"e902594f9e1f17f9265aac9fb626600e8a9fedd12f63c96f82cc2642919ce536\", \"unchanged\": true, \"checkpoint_sha256\": \"9424af262aa51de842610c49ca70b3810bb0b50706fc84b0eee9ead067fcd7bf\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9395787715911865, \"threshold_eer_reference\": 0.9395787715911865, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.0033576409332454205, \"threshold_eer_reference\": 0.0033576409332454205, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.0033576409332454205, \"threshold_eer_reference\": 0.0033576409332454205, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"77fed9af9e22e0e6e4e492d3b4a5abd00c6b86252b3a5f1ece44baf8bba8a3c5\", \"unchanged\": true, \"checkpoint_sha256\": \"838fcf5166ffe151c23ab81ed65d58192a31b7ba4949013d819ef8cbb962162a\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.921646773815155, \"threshold_eer_reference\": 0.921646773815155, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.007953586056828499, \"threshold_eer_reference\": 0.007953586056828499, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.007953586056828499, \"threshold_eer_reference\": 0.007953586056828499, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"b811c6851b2886ec8115a2ea98747d7c91fedc16036179097c3100b19b9e5269\", \"unchanged\": true, \"checkpoint_sha256\": \"b55b5956a855859303a9aa0233be8cf8291dfb23709f740850eb9ee515d8d2ac\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467958154, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.2499917837551662, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 733959811, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998522179467336, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733986161, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499941965511867, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366973537, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998088359832762, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "3",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733971993, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499893709591457, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366986274, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499895599910191, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.239744171500206, \"threshold_eer_reference\": 0.239744171500206, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.004178760107606649, \"threshold_eer_reference\": 0.004178760107606649, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.004178760107606649, \"threshold_eer_reference\": 0.004178760107606649, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"bab12416d5ebe75a2f30fa077d7ca743fc547942c7187d96464b89c89e31b2d1\", \"unchanged\": true, \"checkpoint_sha256\": \"15e31fa410ea4d4d49dd2809474233ffa382097214f80c6dd270bc8ed2e44a79\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935943266, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.499988158430372, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1467994273, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999958695684161, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467998984, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999974741254534, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733996804, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999956430707659, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "3",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467944282, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.49997884273529053, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733997469, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999960960660662, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.797209620475769, \"threshold_eer_reference\": 0.797209620475769, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.004939757287502289, \"threshold_eer_reference\": 0.004939757287502289, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.004939757287502289, \"threshold_eer_reference\": 0.004939757287502289, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"ed71283d2239aceddafbfa07748d3cae2a855afe20d894eb245296d9015d9d1e\", \"unchanged\": true, \"checkpoint_sha256\": \"fd5cc5acfb6d6f73910658bee6ebc3da7465c052fb49a7502298fd7dbfc65ff7\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733982893, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999308347702026, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366975480, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998220716203962, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 367002339, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.25000050340379987, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183481764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24997406550816129, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "3",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366980554, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998566355024066, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183493716, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.24999034881591797, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.06347101926803589, \"threshold_eer_reference\": 0.06347101926803589, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.13295069336891174, \"threshold_eer_reference\": 0.13295069336891174, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.13295069336891174, \"threshold_eer_reference\": 0.13295069336891174, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"2195ab5dc52e467764d71aab569bde4984954558e96f07812920831e55f878ac\", \"unchanged\": true, \"checkpoint_sha256\": \"8d93c43bb60421d922a28f9b1dc7340abf75521b060b75d73bf7706945969230\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8609651327133179, \"threshold_eer_reference\": 0.8609651327133179, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9974440336227417, \"threshold_eer_reference\": 0.9974440336227417, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9974440336227417, \"threshold_eer_reference\": 0.9974440336227417, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"8f450666640e5afeb31b60cf78310774a22911cb8c33d2f6809924a4ef9cf3a0\", \"unchanged\": true, \"checkpoint_sha256\": \"93b1aec0849d0c53b59483c0668c7071c7e944f97451db70eeda1e70e328e054\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.0015014167875051498, \"threshold_eer_reference\": 0.0015014167875051498, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.28658372163772583, \"threshold_eer_reference\": 0.28658372163772583, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.28658372163772583, \"threshold_eer_reference\": 0.28658372163772583, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"2f230dd93d88f7917218cd79102d8dc923e057cdf0c87a0fb2852c2701a569fe\", \"unchanged\": true, \"checkpoint_sha256\": \"318efbd289dd75dc1b5db776b4c673b0bb148f9206ce33662318b47e802958dc\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "42",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.36285144090652466, \"threshold_eer_reference\": 0.36285144090652466, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.024058980867266655, \"threshold_eer_reference\": 0.024058980867266655, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.024058980867266655, \"threshold_eer_reference\": 0.024058980867266655, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"4ea7af18d59bed3b13bd4c8e2da5c0529354efc9b882b75c0218877f162885f7\", \"unchanged\": true, \"checkpoint_sha256\": \"4a97b25745a097e728e980d33bb6e41f26c2943d4785cf1fffa2c7f7f35da0e5\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.39881908893585205, \"threshold_eer_reference\": 0.39881908893585205, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1444832980632782, \"threshold_eer_reference\": 0.1444832980632782, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.1444832980632782, \"threshold_eer_reference\": 0.1444832980632782, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"d284ebfbe0d4da07cb9a93ce009d4efe72f4e4c236fc8dbb7a4cdf89ed7f1530\", \"unchanged\": true, \"checkpoint_sha256\": \"3f2cb3acf4dac6ece1f2553edbf6dccfd3d75222baef2da57ba616ab8de6824f\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.7408168315887451, \"threshold_eer_reference\": 0.7408168315887451, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.99482262134552, \"threshold_eer_reference\": 0.99482262134552, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.99482262134552, \"threshold_eer_reference\": 0.99482262134552, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"8961df80672169add760d82d38f104e926d7cdca56ca1cded35cd2d5a3a86da3\", \"unchanged\": true, \"checkpoint_sha256\": \"9f92a8603b04c70a57f3970066357b7d751de7f491b3956eb1a0f51cd812fad0\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "43",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.2839294373989105, \"threshold_eer_reference\": 0.2839294373989105, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.534116268157959, \"threshold_eer_reference\": 0.534116268157959, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.534116268157959, \"threshold_eer_reference\": 0.534116268157959, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"9cfc9e6ab18dfa55c31ce3dcac9a16271a595838dd81e746659581a676bd9833\", \"unchanged\": true, \"checkpoint_sha256\": \"0519e8a21519f1b22868e99e70aae972c35a93a4ce733a4323f19b3a97cf005d\"}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467972166, \"values\": 5872025600, \"rate\": 0.25, \"frequency\": 0.24999416998454502, \"band\": 165906.96187924122, \"pass\": true}, \"dropout2\": {\"zeros\": 734008407, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.25000177349363056, \"band\": 117313.9377908695, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733970195, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24998875856399536, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 366997996, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2499975449698312, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v1_p4",
+   "AttackNetV1",
+   "4",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 734001971, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.24999958140509468, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367010411, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.2500060020174299, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.5, \"dropout2\": 0.5}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.8768097162246704, \"threshold_eer_reference\": 0.8768097162246704, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9900366067886353, \"threshold_eer_reference\": 0.9900366067886353, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.9900366067886353, \"threshold_eer_reference\": 0.9900366067886353, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"a89629cfc41aa61257e95212200d1ce4716402cf6ff0048866d3cdd037648d70\", \"unchanged\": true, \"checkpoint_sha256\": \"498e42cf1851ce9c23db9107596429b92d42ce99b5816dbb720156d9bde51e0b\"}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 2935953446, \"values\": 5872025600, \"rate\": 0.5, \"frequency\": 0.49998989207404, \"band\": 191572.85820282582, \"pass\": true}, \"dropout2\": {\"zeros\": 1468023234, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000057336262295, \"band\": 135462.46712650702, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1467943147, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.4999784561565944, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 733993961, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.4999937064307077, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_1_p4",
+   "AttackNetV2_1",
+   "4",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 1468010299, \"values\": 2936012800, \"rate\": 0.5, \"frequency\": 0.5000013279914856, \"band\": 135462.46712650702, \"pass\": true}, \"dropout2\": {\"zeros\": 734029273, \"values\": 1468006400, \"rate\": 0.5, \"frequency\": 0.5000177608217512, \"band\": 95786.42910141291, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "structure",
+   "1",
+   "{\"pass\": true, \"active_dropout\": {\"dropout1\": 0.25, \"dropout2\": 0.25}, \"chain\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "baseline",
+   "1",
+   "{\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.10893182456493378, \"threshold_eer_reference\": 0.10893182456493378, \"threshold_abs_diff\": 0.0, \"reason\": null}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "E00",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"stored_statistics_identical\": true, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6879172921180725, \"threshold_eer_reference\": 0.6879172921180725, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "E00_chain",
+   "1",
+   "{\"statistics\": {\"identical\": true, \"max_abs_diff\": 0.0, \"outside\": 0}, \"dev\": {\"pass\": true, \"max_abs_diff\": 0.0, \"identical\": true, \"discordant_05\": 0, \"discordant_eer\": 0, \"threshold_eer\": 0.6879172921180725, \"threshold_eer_reference\": 0.6879172921180725, \"threshold_abs_diff\": 0.0, \"reason\": null}, \"pass\": true}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "weights",
+   "1",
+   "{\"trainable_sha256\": \"ae5b653c480c5ea0d91c52112e7a7eca4448f2d8b6ba0e0cd87013734f2ff48c\", \"unchanged\": true, \"checkpoint_sha256\": \"2dd45f000b80041fa5c5182f98f11d05d0acfcbdc61932f420ae480d2fddd593\"}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E01_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E11_all",
+   "1",
+   "{\"dropout1\": {\"zeros\": 733972900, \"values\": 2936012800, \"rate\": 0.25, \"frequency\": 0.2499896798815046, \"band\": 117313.9377908695, \"pass\": true}, \"dropout2\": {\"zeros\": 367005653, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.250002760887146, \"band\": 82953.48093962061, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E01_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E01_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E11_101-104",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366985753, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.24998920508793424, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183500764, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2499999509538923, \"band\": 58656.96889543475, \"pass\": true}}"
+  ],
+  [
+   "anet_v2_2_p4",
+   "AttackNetV2_2",
+   "4",
+   "44",
+   "masks_E11_105-108",
+   "1",
+   "{\"dropout1\": {\"zeros\": 366987147, \"values\": 1468006400, \"rate\": 0.25, \"frequency\": 0.249990154675075, \"band\": 82953.48093962061, \"pass\": true}, \"dropout2\": {\"zeros\": 183504889, \"values\": 734003200, \"rate\": 0.25, \"frequency\": 0.2500055708203997, \"band\": 58656.96889543475, \"pass\": true}}"
+  ]
+ ],
+ "timing_units": [
+  {
+   "unit": "v1-p4_AttackNetV1_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T19:08:59+0100",
+   "finished": "2026-11-28T19:55:36+0100",
+   "wall_seconds": 2796.581,
+   "process_cpu_seconds": 14056.67
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T19:55:36+0100",
+   "finished": "2026-11-28T20:41:49+0100",
+   "wall_seconds": 2773.597,
+   "process_cpu_seconds": 13941.5
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold1_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T20:41:49+0100",
+   "finished": "2026-11-28T21:19:07+0100",
+   "wall_seconds": 2237.194,
+   "process_cpu_seconds": 12035.99
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold1_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T21:19:07+0100",
+   "finished": "2026-11-28T21:56:05+0100",
+   "wall_seconds": 2218.208,
+   "process_cpu_seconds": 11569.94
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold1_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T21:56:05+0100",
+   "finished": "2026-11-28T22:33:07+0100",
+   "wall_seconds": 2222.316,
+   "process_cpu_seconds": 11549.62
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold1_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T22:33:07+0100",
+   "finished": "2026-11-28T23:03:27+0100",
+   "wall_seconds": 1819.471,
+   "process_cpu_seconds": 10080.42
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold1_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T23:03:27+0100",
+   "finished": "2026-11-28T23:40:42+0100",
+   "wall_seconds": 2235.189,
+   "process_cpu_seconds": 11599.2
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold1_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-28T23:40:42+0100",
+   "finished": "2026-11-29T00:17:54+0100",
+   "wall_seconds": 2232.528,
+   "process_cpu_seconds": 11583.99
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold1_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T00:17:54+0100",
+   "finished": "2026-11-29T00:48:12+0100",
+   "wall_seconds": 1817.157,
+   "process_cpu_seconds": 10037.3
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold2_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T00:48:40+0100",
+   "finished": "2026-11-29T01:25:57+0100",
+   "wall_seconds": 2236.754,
+   "process_cpu_seconds": 11509.36
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold2_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T01:25:57+0100",
+   "finished": "2026-11-29T02:03:13+0100",
+   "wall_seconds": 2235.612,
+   "process_cpu_seconds": 11508.23
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold2_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T02:03:13+0100",
+   "finished": "2026-11-29T02:33:26+0100",
+   "wall_seconds": 1813.046,
+   "process_cpu_seconds": 9991.23
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold2_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T02:33:26+0100",
+   "finished": "2026-11-29T03:11:39+0100",
+   "wall_seconds": 2293.312,
+   "process_cpu_seconds": 11611.27
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold2_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T03:11:39+0100",
+   "finished": "2026-11-29T03:50:09+0100",
+   "wall_seconds": 2310.114,
+   "process_cpu_seconds": 11664.16
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold2_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T03:50:09+0100",
+   "finished": "2026-11-29T04:20:35+0100",
+   "wall_seconds": 1825.743,
+   "process_cpu_seconds": 9980.42
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold2_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T04:20:35+0100",
+   "finished": "2026-11-29T04:57:47+0100",
+   "wall_seconds": 2231.719,
+   "process_cpu_seconds": 11496.67
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold2_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T04:57:47+0100",
+   "finished": "2026-11-29T05:35:20+0100",
+   "wall_seconds": 2253.46,
+   "process_cpu_seconds": 11477.32
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold2_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T05:35:21+0100",
+   "finished": "2026-11-29T06:05:36+0100",
+   "wall_seconds": 1815.626,
+   "process_cpu_seconds": 9959.24
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold3_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T06:06:04+0100",
+   "finished": "2026-11-29T06:43:04+0100",
+   "wall_seconds": 2220.415,
+   "process_cpu_seconds": 11494.97
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold3_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T06:43:04+0100",
+   "finished": "2026-11-29T07:20:36+0100",
+   "wall_seconds": 2251.354,
+   "process_cpu_seconds": 11505.17
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold3_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T07:20:36+0100",
+   "finished": "2026-11-29T07:50:37+0100",
+   "wall_seconds": 1801.247,
+   "process_cpu_seconds": 9985.33
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold3_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T07:50:37+0100",
+   "finished": "2026-11-29T08:28:22+0100",
+   "wall_seconds": 2264.806,
+   "process_cpu_seconds": 11495.8
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold3_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T08:28:22+0100",
+   "finished": "2026-11-29T09:07:01+0100",
+   "wall_seconds": 2319.232,
+   "process_cpu_seconds": 11735.18
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold3_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T09:07:01+0100",
+   "finished": "2026-11-29T09:37:47+0100",
+   "wall_seconds": 1846.167,
+   "process_cpu_seconds": 10099.29
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold3_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T09:37:47+0100",
+   "finished": "2026-11-29T10:15:43+0100",
+   "wall_seconds": 2275.501,
+   "process_cpu_seconds": 11657.78
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold3_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T10:15:43+0100",
+   "finished": "2026-11-29T10:53:45+0100",
+   "wall_seconds": 2282.68,
+   "process_cpu_seconds": 11659.89
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold3_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T10:53:46+0100",
+   "finished": "2026-11-29T11:24:28+0100",
+   "wall_seconds": 1842.194,
+   "process_cpu_seconds": 10092.54
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold4_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T11:24:56+0100",
+   "finished": "2026-11-29T12:02:41+0100",
+   "wall_seconds": 2265.183,
+   "process_cpu_seconds": 11573.28
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold4_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T12:02:41+0100",
+   "finished": "2026-11-29T12:39:45+0100",
+   "wall_seconds": 2223.918,
+   "process_cpu_seconds": 11513.38
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold4_seed42",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T12:39:45+0100",
+   "finished": "2026-11-29T13:10:14+0100",
+   "wall_seconds": 1828.719,
+   "process_cpu_seconds": 10032.16
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold4_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T13:10:14+0100",
+   "finished": "2026-11-29T13:47:57+0100",
+   "wall_seconds": 2263.259,
+   "process_cpu_seconds": 11620.88
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold4_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T13:47:57+0100",
+   "finished": "2026-11-29T14:25:44+0100",
+   "wall_seconds": 2266.842,
+   "process_cpu_seconds": 11644.26
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold4_seed43",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T14:25:44+0100",
+   "finished": "2026-11-29T14:56:34+0100",
+   "wall_seconds": 1850.017,
+   "process_cpu_seconds": 10110.17
+  },
+  {
+   "unit": "v1-p4_AttackNetV1_fold4_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T14:56:34+0100",
+   "finished": "2026-11-29T15:34:18+0100",
+   "wall_seconds": 2263.795,
+   "process_cpu_seconds": 11642.98
+  },
+  {
+   "unit": "v2_1-p4_AttackNetV2_1_fold4_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T15:34:18+0100",
+   "finished": "2026-11-29T16:11:54+0100",
+   "wall_seconds": 2256.141,
+   "process_cpu_seconds": 11635.06
+  },
+  {
+   "unit": "v2_2-p4_AttackNetV2_2_fold4_seed44",
+   "cell": "(unit)",
+   "layer": "(unit)",
+   "started": "2026-11-29T16:11:54+0100",
+   "finished": "2026-11-29T16:42:34+0100",
+   "wall_seconds": 1840.125,
+   "process_cpu_seconds": 10071.37
+  }
+ ],
+ "machine": {
+  "processor": "Apple M5 Pro",
+  "core_levels": [
+   {
+    "name": "Super",
+    "physical_cores": 5
+   },
+   {
+    "name": "Performance",
+    "physical_cores": 10
+   }
+  ],
+  "ram_gb": 24.0,
+  "os": "macOS 27.2.1",
+  "logical_cpus": 15,
+  "architecture": "arm64"
+ },
+ "environment": {
+  "python": "3.11.16",
+  "numpy": "1.26.4",
+  "platform": "darwin",
+  "tensorflow": "2.15.0",
+  "tensorflow-metal": "1.1.0",
+  "keras": "2.15.0",
+  "opencv": "4.11.0",
+  "tensorflow_installed": "2.15.0"
+ },
+ "machine_rule": {
+  "trial_run": "20261122-ANETTRIAL-a951ed0",
+  "machine": {
+   "processor": {
+    "trial": "Apple M5 Pro",
+    "now": "Apple M5 Pro",
+    "equal": true
+   },
+   "core_levels": {
+    "trial": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "now": [
+     {
+      "name": "Super",
+      "physical_cores": 5
+     },
+     {
+      "name": "Performance",
+      "physical_cores": 10
+     }
+    ],
+    "equal": true
+   },
+   "ram_gb": {
+    "trial": 24.0,
+    "now": 24.0,
+    "equal": true
+   },
+   "os": {
+    "trial": "macOS 27.2.1",
+    "now": "macOS 27.2.1",
+    "equal": true
+   },
+   "logical_cpus": {
+    "trial": 15,
+    "now": 15,
+    "equal": true
+   },
+   "architecture": {
+    "trial": "arm64",
+    "now": "arm64",
+    "equal": true
+   }
+  },
+  "versions": {
+   "python": {
+    "trial": "3.11.16",
+    "now": "3.11.16",
+    "equal": true
+   },
+   "numpy": {
+    "trial": "1.26.4",
+    "now": "1.26.4",
+    "equal": true
+   },
+   "tensorflow_installed": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "keras": {
+    "trial": "2.15.0",
+    "now": "2.15.0",
+    "equal": true
+   },
+   "platform": {
+    "trial": "darwin",
+    "now": "darwin",
+    "equal": true
+   }
+  },
+  "equal": true
+ },
+ "threads": {
+  "requested": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "effective": {
+   "intra_op": 10,
+   "inter_op": 10
+  },
+  "set_by_this_runner": true,
+  "environment": {
+   "TF_NUM_INTRAOP_THREADS": null,
+   "TF_NUM_INTEROP_THREADS": null
+  },
+  "logical_cpus": 15
+ },
+ "threads_rule": {
+  "fields": {
+   "requested": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "effective": {
+    "trial": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "now": {
+     "intra_op": 10,
+     "inter_op": 10
+    },
+    "equal": true
+   },
+   "environment": {
+    "trial": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "now": {
+     "TF_NUM_INTRAOP_THREADS": null,
+     "TF_NUM_INTEROP_THREADS": null
+    },
+    "equal": true
+   },
+   "set_by_this_runner": {
+    "trial": true,
+    "now": true,
+    "equal": true
+   }
+  },
+  "equal": true,
+  "trial_run": "20261122-ANETTRIAL-a951ed0"
+ },
+ "code_sha256": {
+  "scripts/pad_anet_run.py": "b8229c231ddd9d54aa01ba9b7287f696009930243081787e9d7c2c2d9d38a3cc",
+  "scripts/pad_arch_bn_factorial.py": "17412b40f95120a8d6d6f5ace6398cd68f22eca59c1e84222a5f4bb055d27c31",
+  "keras.src.layers.preprocessing.image_preprocessing": "f388f243a3ff77377bb06ba248ddba6a0728a18654761823f002096df376b306",
+  "scripts/pad_anet_bn_factorial.py": "b9bf151c64ab45f0cdf079a51e16e316c6b8b84c74a8bdf1a62a9065ddc993eb"
+ },
+ "recipe": {
+  "operations": [
+   "RandomFlip",
+   "RandomRotation",
+   "RandomZoom",
+   "RandomTranslation",
+   "RandomBrightness",
+   "RandomContrast",
+   "GaussianNoise"
+  ],
+  "divisions_by_255": 1,
+  "applied_with_training_true": true
+ },
+ "views": {
+  "fold1": {
+   "min": -0.11406612396240234,
+   "max": 1.1861931085586548,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold2": {
+   "min": -0.10697241872549057,
+   "max": 1.1943621635437012,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold3": {
+   "min": -0.10697241872549057,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  },
+  "fold4": {
+   "min": -0.11406612396240234,
+   "max": 1.2009142637252808,
+   "values": 2202009600,
+   "bytes": 8808038400,
+   "storage": "memmap"
+  }
+ },
+ "parent_runs": {
+  "anet_v1_p4": {
+   "run_id": "20261122-ANETRUN-v1-p4-b8e0b3c",
+   "status_sha256": "ff043d44dc8e9c9ae88fababcfdc83f06c6e86b67af8b2bf741cc63823109cd2",
+   "restricted_sha256sums_sha256": "ed3ddbc0e46581a23bb21bfe161c6a6647d643e6ad11eb1405ffe5ad04850ce5"
+  },
+  "anet_v2_1_p4": {
+   "run_id": "20261122-ANETRUN-v2_1-p4-9dfca6b",
+   "status_sha256": "9772afac352235d318384f81cf5890cef389c3c528c553d09403796858710921",
+   "restricted_sha256sums_sha256": "274be4e3461aabfc545da405f7df471d65ab09f0cefac66f78d9cce4a3abb05d"
+  },
+  "anet_v2_2_p4": {
+   "run_id": "20261122-ANETRUN-v2_2-p4-bd28e4b",
+   "status_sha256": "e999c1c57a7c1ef14d9a16b22739e49c4135bed396845e5804c17a10be0fd30b",
+   "restricted_sha256sums_sha256": "cff7598f1c7010f5fe18e14332008ae909f7e7ccd8652c41faac808b87238b02"
+  },
+  "anet_v1_p12": {
+   "run_id": "20261123-ANETRUN-v1-p12-1ef418b",
+   "status_sha256": "755c7ddb2c4a1e03b8f74d9cd3b94a82fba8770fae87c78b850dd8205b2d75ef",
+   "restricted_sha256sums_sha256": "18fb2213cbe58d12ca5f6e80c80323b38073131892be138ab4170faaa3c7043b"
+  },
+  "anet_v2_1_p12": {
+   "run_id": "20261123-ANETRUN-v2_1-p12-903e3c9",
+   "status_sha256": "77b3c6f8d6d61494094fe1ce71a494ff3c1518f3ae7e5976866cc00149139a2c",
+   "restricted_sha256sums_sha256": "f4360f854b97aec2bc4128af21792e3112b9fd430f31c164ad4c820eb75901af"
+  },
+  "anet_v2_2_p12": {
+   "run_id": "20261123-ANETRUN-v2_2-p12-b5c214a",
+   "status_sha256": "a58448f12dc4a0e25352d24bb8ccb6edc08052faec07240986a1c01b48cac0ec",
+   "restricted_sha256sums_sha256": "e634b8eee216145e50f1c16637793076406dd6dfe1de2e96dc001429adacfa31"
+  }
+ },
+ "inputs_sha256": {
+  "comparison": "6f5297d08d4913ff8e84127c6c0e0852bc1fbecc3a821065a3d3290f242fea66",
+  "package_sums": "4e5fde80df4abe95cef56a9904608781b3fcded3f81ea2750a9057236581240b",
+  "trial_status": "5f696a58dcbe260148f02295dd39897b60ff3519e4ca5cd81e7dc7d27152ce2c",
+  "trial_json": "8f6724517ae846778d74fa284a919321ddf5c2d007266e4599f0bb2a7a222e1a",
+  "run_matrix": "95bcadb1a757f8178b8f1de4384f21eaf7f894cc0148c5e7338876c45c9b8874",
+  "run_order": "6df598392d9fa1eb60f402cae29473bdaf9cfa44a0edbcc94b42713c90ee6450",
+  "run_caps": "a9d9ba28d8131a44ab6f5849f71d5c2a3753bae1220ad88b4fe466a23603de98",
+  "bn_recalibration_config": "d97e2e7497fb038708f09613bab6b8602ddac53976a31d84f8771c87c3d52865",
+  "configuration": "8f221e6c7647c4439e99b96bc9ea58640306be411bad8838fbe11ed5660bbc2b",
+  "anetrun_configuration": "44b4deee427fa0ffa100feaa12eebb54614b5694c8132e64d4b887a1d86bca8d"
+ },
+ "test_read": "no test frame is assembled or evaluated and no test score or metric is read. check-inputs and trial read: this configuration; the registered engine scripts/pad_arch_bn_factorial.py (SHA-256, run with the declared substitutions); the configuration of the six ANETRUN runs (delivery/anetrun/pad_anet_run.json, pinned) and the files it pins that this command checks: the PR A configuration with what pad_anet_comparison.load_config reads (the C2 pre-registration and the configurations it pins, the PR #27 configuration), the code files, the status.json and trial.json of the official C5 trial with the PR A package SHA256SUMS, run_matrix.csv, run_order.csv and run_caps.csv by SHA-256 (not regenerated: their regeneration reads the public results of the C2 evaluation, which hold test metrics); the source of pad_anet_comparison.py (the augmentation recipe of anet_trainer, read with the AST) and of the Keras 2.15 preprocessing module (SHA-256); what pad_arch_comparison.load_inputs reads (the M2 manifests, the cache hashed whole, the extracted frames file loaded whole: both frame files also hold frames of the held-out subjects; the cells run, the folds run status, restricted SHA256SUMS and extracted_frames.csv, the LivenessNet architecture file, the status and restricted SHA256SUMS of the two accepted runs and one accepted card); of each ANETRUN run its status.json and restricted SHA256SUMS and, per unit of the scope, only <unit>.keras, <unit>_card.json, <unit>_bn_statistics.json, <unit>_dev_ordinary.csv and <unit>_dev_re-estimated.csv (development rows only). trial, in addition: the image arrays of the cache, loaded whole into the frame store, of which only the fitting and development frames of arm B are assembled (an explicit check refuses any other role). No command loads the fold schema (fold<k>_test.csv), opens a test score file or anything under results/archeval or results/aneteval or the other folders of read_guard.forbidden_paths (the delivery/ folders that hold test metrics): an audit hook on every Python open compares the opened file by identity and refuses the forbidden folders and names, any undeclared file under results/ and data/, and any file outside the repository other than the Python installation, the system folders, the temporary folder and the Keras configuration folder"
+}

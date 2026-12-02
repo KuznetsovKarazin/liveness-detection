@@ -1,0 +1,49 @@
+# command, from the root of this folder: python -I -B check_derive.py (Python 3.11.16)
+test_controls_summary (__main__.DeriveTest.test_controls_summary) ... ok
+test_known_aggregates (__main__.DeriveTest.test_known_aggregates) ... ok
+test_label_boundary_is_within (__main__.DeriveTest.test_label_boundary_is_within) ... ok
+test_registered_estimates (__main__.DeriveTest.test_registered_estimates) ... ok
+test_stop_01_recomputed_effect_not_matching (__main__.DeriveTest.test_stop_01_recomputed_effect_not_matching) ... ok
+test_stop_01_recomputed_montecarlo_not_matching (__main__.DeriveTest.test_stop_01_recomputed_montecarlo_not_matching) ... ok
+test_stop_02_scope_not_registered (__main__.DeriveTest.test_stop_02_scope_not_registered) ... ok
+test_stop_03_file_not_matching_sha256sums (__main__.DeriveTest.test_stop_03_file_not_matching_sha256sums) ... ok
+test_stop_04_sha256sums_not_matching_status (__main__.DeriveTest.test_stop_04_sha256sums_not_matching_status) ... ok
+test_stop_05_run_log_not_matching_status (__main__.DeriveTest.test_stop_05_run_log_not_matching_status) ... ok
+test_stop_06_status_not_pass_at_attempt_1 (__main__.DeriveTest.test_stop_06_status_not_pass_at_attempt_1) ... ok
+test_stop_07_missing_complete_unit (__main__.DeriveTest.test_stop_07_missing_complete_unit) ... ok
+test_stop_08_unit_label (__main__.DeriveTest.test_stop_08_unit_label) ... ok
+test_stop_09_row_count_cells (__main__.DeriveTest.test_stop_09_row_count_cells) ... ok
+test_stop_09_row_count_controls (__main__.DeriveTest.test_stop_09_row_count_controls) ... ok
+test_stop_09_row_count_effects (__main__.DeriveTest.test_stop_09_row_count_effects) ... ok
+test_stop_09_row_count_layers (__main__.DeriveTest.test_stop_09_row_count_layers) ... ok
+test_stop_09_row_count_montecarlo (__main__.DeriveTest.test_stop_09_row_count_montecarlo) ... ok
+test_stop_10_run_column (__main__.DeriveTest.test_stop_10_run_column) ... ok
+test_stop_10_units_of_status_and_tables (__main__.DeriveTest.test_stop_10_units_of_status_and_tables) ... ok
+test_stop_11_missing_cell_row (__main__.DeriveTest.test_stop_11_missing_cell_row) ... ok
+test_stop_12_development_frames (__main__.DeriveTest.test_stop_12_development_frames) ... ok
+test_stop_13_failed_control (__main__.DeriveTest.test_stop_13_failed_control) ... ok
+test_stop_14_duplicate_effects_row (__main__.DeriveTest.test_stop_14_duplicate_effects_row) ... ok
+test_stop_15_missing_effects_row (__main__.DeriveTest.test_stop_15_missing_effects_row) ... ok
+test_stop_16_duplicate_montecarlo_row (__main__.DeriveTest.test_stop_16_duplicate_montecarlo_row) ... ok
+test_stop_17_missing_montecarlo_row (__main__.DeriveTest.test_stop_17_missing_montecarlo_row) ... ok
+test_stop_18_montecarlo_units_field (__main__.DeriveTest.test_stop_18_montecarlo_units_field) ... ok
+test_stop_19_montecarlo_label (__main__.DeriveTest.test_stop_19_montecarlo_label) ... ok
+test_stop_20_layers_reused_in_cells (__main__.DeriveTest.test_stop_20_layers_reused_in_cells) ... ok
+test_stop_21_reused_flag_in_layers (__main__.DeriveTest.test_stop_21_reused_flag_in_layers) ... ok
+test_stop_22_reused_row_not_equal_to_reference (__main__.DeriveTest.test_stop_22_reused_row_not_equal_to_reference) ... ok
+test_stop_22_reused_row_vs_e00_mean_shift (__main__.DeriveTest.test_stop_22_reused_row_vs_e00_mean_shift) ... ok
+test_stop_22_reused_row_vs_e00_var_ratio (__main__.DeriveTest.test_stop_22_reused_row_vs_e00_var_ratio) ... ok
+test_stop_23_non_finite_layer_value (__main__.DeriveTest.test_stop_23_non_finite_layer_value) ... ok
+test_stop_24_different_units_in_the_two_runs (__main__.DeriveTest.test_stop_24_different_units_in_the_two_runs) ... ok
+test_stop_25_same_trainable_hash_with_different_rows (__main__.DeriveTest.test_stop_25_same_trainable_hash_with_different_rows) ... ok
+test_stop_26_not_one_run_per_scope (__main__.DeriveTest.test_stop_26_not_one_run_per_scope) ... ok
+test_stop_27_usage (__main__.DeriveTest.test_stop_27_usage) ... ok
+test_units_across_runs (__main__.DeriveTest.test_units_across_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.337s
+
+OK
+tests run: 40, failures: 0, errors: 0, skipped: 0
+RESULT: PASS
+exit 0
