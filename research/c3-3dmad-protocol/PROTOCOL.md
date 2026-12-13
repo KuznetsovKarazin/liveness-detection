@@ -1,8 +1,8 @@
-# 3DMAD: RGB, measured depth and their fusion on the same recordings (protocol, draft v0.1)
+# 3DMAD: RGB, measured depth and their fusion on the same recordings (protocol, draft v0.2)
 
-Card C3, 8 December 2026. From the public documentation only (web pages and the two papers of the dataset's
-authors): no dataset file opened, no image downloaded, nothing trained. Sources and open checks: `SOURCES.md`.
-Manifest check on invented data: `README.md`.
+Card C3, 13 December 2026. From the public documentation only (web pages, including source code shown online, and
+the two papers of the dataset's authors): no dataset file opened, no image downloaded, nothing trained. Sources and
+open checks: `SOURCES.md`. Manifest check and fold table on invented data: `README.md`.
 
 **Question.** On the same 3DMAD recordings, in groups with no bona fide subject or mask in common, how do APCER and
 BPCER, at a threshold fixed on development data, differ between a detector on RGB, one on measured depth and their
@@ -19,13 +19,19 @@ RGB.
 subject, session, label and frame count in the two. Frames are paired by index; both detectors see the same frames
 and the same face region, located from the eye positions as in D5 (if depth is not registered to RGB, the protocol
 is amended before any training). Failing recordings are listed and removed for all three systems. On the remaining
-manifest `check_manifest.py` must report no problem, the counts are compared with the documented ones, and the
-SHA-256 of manifest and fold table are recorded before training.
+manifest `check_manifest.py` must report no problem (also: fold set complete, train/dev balanced per subject, equal
+group sizes per fold, cyclic rule), its summary counts are compared with the documented ones (17 subjects; 255
+recordings, 170 bona fide and 85 attack), and the SHA-256 of manifest and fold table are recorded before training.
 
 **Groups.** The leave-one-out protocol of D6: 17 folds, one per subject. In fold *k* subject *k* is the test group
-(10 bona fide and 5 attack recordings); of the other 16, the first 8 are the training group and the last 8 the
-development group (80 and 40 each); D6 does not define the order: identifier order here, to be checked. An attack
-recording goes with the subject whose mask is worn.
+(10 bona fide and 5 attack recordings); the other 16 form training and development groups of 8 (80 bona fide and 40
+attack recordings each). D6 does not say how "the first 8" are counted; the authors' scripts (D9) take the 16 in
+identifier order, the first 8 for training and the last 8 for development, so subjects 1–8 are never in development
+and 10–17 never in training (subject 9: 8 and 8). This draft proposes the cyclic rule the supervisor asked for,
+which gives every subject every role: subjects in numeric identifier order (1, 2, …, 17) on a circle; in fold *k*
+the 8 that follow subject *k* (after the last, the first) are training, the other 8 development. Each subject is 8
+times in training, 8 in development, once in test (`make_folds.py`); only the folds of subjects 1 and 17 coincide
+under the two rules. An attack recording goes with the subject whose mask is worn.
 
 **Systems.** RGB and depth: the same architecture (only the input channels differ), training recipe, budget, seeds
 and folds; no pretrained weights, which would favour RGB; depth scaled by a rule fixed after the file check and
@@ -45,13 +51,16 @@ apart).
 
 **Limits known in advance.** The attacks are performed by a single operator wearing the masks (D5), so the attacker
 is in every group: the split separates bona fide subjects and masks, not the attacker. 17 subjects, one sensor, one
-PAI species, controlled conditions. Per-fold results (15 test recordings) are read only pooled. With regular
-block-based LBP and LDA on this split, the authors report HTERs of 0.12 ± 0.47% (colour) and 3.91 ± 6.04% (depth),
-mean ± standard deviation over the folds, test or development not stated (D6, submitted version; 0.95% and 1.27%
-over the random splits of D5): if RGB is as accurate here, very few errors are left for depth or fusion to remove.
+PAI species, controlled conditions. The cyclic training and development groups are runs of consecutive identifiers:
+two neighbours share the training group in 7 folds and the development group in 7 more; two subjects 8 apart never
+share a group. Per-fold results (15 test recordings) are read only pooled. With regular block-based LBP and LDA on
+this split, the authors report HTERs of 0.12 ± 0.47% (colour) and 3.91 ± 6.04% (depth), mean ± standard deviation
+over the folds (D6, submitted version, does not say whether on test or development; the authors' countermeasure
+script computes the test HTER at the development EER threshold, D9; 0.95% and 1.27% over the random splits of D5):
+if RGB is as accurate here, very few errors are left for depth or fusion to remove.
 
-**Open points for the supervisor.** (1) Model and budget: proposal, LivenessNet of C2, trained from scratch, three
-seeds: 17 × 2 × 3 = 102 trainings, cost measured on one fold first. (2) Split: the leave-one-out above (D6), or the
-protocol defined in D5: one random split of 7, 5 and 5 subjects (presumably the `world`, `dev` and `test` sets of
-D3; lists not read), repeated in D5 over 1000 random assignments. (3) Fusion: the fixed mean, or a weight chosen on
-development data from a grid fixed in advance (D5 and D6 report no colour–depth fusion on 3DMAD).
+**Confirmed and open.** Confirmed by the supervisor on 12 December 2026: LivenessNet of C2 trained from scratch;
+the leave-one-out above; the simple mean of the two scores. Open: the fold rule, where this draft proposes the
+cyclic one over the authors' (D9) for its balanced roles, though the folds are then not the authors' (their rule
+would also change the check); the budget, three seeds, 17 × 2 × 3 = 102 trainings, to be confirmed after the cost
+of one fold is measured, when the data are accessible. Alternatives set aside: `SOURCES.md`.

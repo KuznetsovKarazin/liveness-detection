@@ -1,9 +1,14 @@
-"""Check a paired RGB/depth recording manifest and its subject folds.
+"""Check a paired RGB/depth recording manifest and its leave-one-subject-out folds.
 
 Usage:
-    python check_manifest.py RECORDINGS_CSV FOLDS_CSV
+    python check_manifest.py RECORDINGS_CSV FOLDS_CSV [--rule cyclic|any]
 
-Exit codes: 0 no problem, 1 problems found, 2 unreadable input or missing columns.
+The fold table is checked fold by fold and then as a whole set: every fold tests exactly one subject, every
+subject is tested in exactly one fold, every subject is in train as often as in dev, every fold has as many
+subjects in train as in dev and, unless --rule any is given, every fold follows the cyclic rule (cyclic_groups).
+
+Exit codes: 0 no problem, 1 problems found, 2 input unusable (unreadable, empty, no data rows, a required column
+missing or repeated) or a command line not accepted.
 Standard library only; no data is read besides the two CSV files.
 """
 
@@ -30,7 +35,17 @@ CODES = (
     "UNKNOWN_SUBJECT",
     "EMPTY_GROUP",
     "MISSING_CLASS",
+    "SEVERAL_TEST_SUBJECTS",
+    "SUBJECT_NEVER_TESTED",
+    "SUBJECT_TESTED_MORE_THAN_ONCE",
+    "UNBALANCED_ROLES",
+    "UNEQUAL_GROUPS",
+    "NOT_CYCLIC",
 )
+RULES = ("cyclic", "any")
+# Fold-by-fold problems that leave the folds without a well-defined structure: when any of them is reported, the
+# balance checks (UNBALANCED_ROLES, UNEQUAL_GROUPS) are not run, because their counts are not defined.
+STRUCTURE_CODES = ("SUBJECT_IN_TWO_GROUPS", "SUBJECT_UNASSIGNED", "UNKNOWN_SUBJECT", "EMPTY_GROUP")
 POSITIVE_INT = re.compile(r"[1-9][0-9]*")
 
 
@@ -39,9 +54,28 @@ class InputError(Exception):
 
 
 def natural_key(text):
-    """Sort key that orders 'f2' before 'f10' without depending on the locale."""
-    return tuple((0, int(part), "") if part.isdigit() else (1, 0, part)
-                 for part in re.split(r"([0-9]+)", text) if part != "")
+    """Sort key that orders 'f2' before 'f10' without depending on the locale; ties broken by the text.
+
+    Only ASCII digits count as numbers ('X1²' is ordered as text); 'S1' and 'S01' have the same numeric parts and
+    are ordered by their text, so the order never depends on the input order or on the hash seed.
+    """
+    parts = tuple((0, int(part), "") if part.isascii() and part.isdigit() else (1, 0, part)
+                  for part in re.split(r"([0-9]+)", text) if part != "")
+    return parts, text
+
+
+def cyclic_groups(subjects, test_subject):
+    """The cyclic rule of the protocol, defined here only: return {subject: group} for the fold of test_subject.
+
+    The distinct subjects, in natural order, sit on a circle; the (N-1)/2 that follow test_subject (after the last
+    comes the first) are train, the other (N-1)/2 dev. make_folds.py builds its tables with this function.
+    """
+    ordered = sorted(set(subjects), key=natural_key)
+    count = len(ordered)
+    start = ordered.index(test_subject)
+    train = {ordered[(start + step) % count] for step in range(1, (count - 1) // 2 + 1)}
+    return {subject: "test" if subject == test_subject else "train" if subject in train else "dev"
+            for subject in ordered}
 
 
 def read_table(path, columns):
@@ -104,7 +138,7 @@ def validate_rows(rows, columns, allowed, file_name, issues):
     return valid
 
 
-def check(recording_rows, fold_rows, recordings_name="recordings.csv", folds_name="folds.csv"):
+def check(recording_rows, fold_rows, recordings_name="recordings.csv", folds_name="folds.csv", rule="cyclic"):
     """Return (issues, summary) for already-read tables; issues are (code, details) in a fixed order."""
     issues = []
     recordings = validate_rows(recording_rows, RECORDING_COLUMNS,
@@ -196,6 +230,8 @@ def check(recording_rows, fold_rows, recordings_name="recordings.csv", folds_nam
                 if label not in classes:
                     issues.append(("MISSING_CLASS", f"fold={fold} group={group} missing={label}"))
 
+    fold_set = check_fold_set(by_fold, known_subjects, issues, rule)
+
     class_counts = {label: sum(1 for labels in recording_labels.values() if labels == {label}) for label in LABELS}
     class_counts["conflicting"] = sum(1 for labels in recording_labels.values() if len(labels) > 1)
     summary = {
@@ -205,8 +241,77 @@ def check(recording_rows, fold_rows, recordings_name="recordings.csv", folds_nam
         "subjects": len(subjects_with_rows),
         "folds": len(by_fold),
         "classes": class_counts,
+        "fold_set": fold_set,
     }
     return issues, summary
+
+
+def check_fold_set(by_fold, known_subjects, issues, rule="cyclic"):
+    """Check the folds as one leave-one-subject-out set; append issues and return what was checked.
+
+    The test subject of a fold is a subject whose only group in that fold is test. The checks run in order:
+    SEVERAL_TEST_SUBJECTS on every fold (unknown subjects included), then SUBJECT_NEVER_TESTED and
+    SUBJECT_TESTED_MORE_THAN_ONCE on every known subject (a fold with several test subjects counts for each of
+    them); these always run. "One test subject per fold" fails if a fold has several test subjects, none, or only
+    an unknown one. UNBALANCED_ROLES
+    and UNEQUAL_GROUPS run only if no STRUCTURE_CODES issue was reported and the two previous checks found nothing.
+    NOT_CYCLIC runs last, only if the balance checks found nothing too, and only with rule "cyclic": each fold is
+    compared with cyclic_groups for its test subject, whatever its label. The result maps each check to True
+    (passed), False (problems reported), None (not run) or, for the rule with rule "any", "not required".
+    """
+    result = {"test_size": True, "coverage": True, "balance": None,
+              "cyclic": "not required" if rule == "any" else None}
+    known = set(known_subjects)
+    folds = sorted(by_fold, key=natural_key)
+    tested_in = {}
+    for fold in folds:
+        tested = sorted((subject for subject, groups in by_fold[fold].items() if groups == {"test"}),
+                        key=natural_key)
+        if len(tested) > 1:
+            issues.append(("SEVERAL_TEST_SUBJECTS", f"fold={fold} subjects={','.join(tested)}"))
+        if len(tested) != 1 or tested[0] not in known:
+            # several test subjects, none (EMPTY_GROUP or SUBJECT_IN_TWO_GROUPS) or only an unknown one
+            # (UNKNOWN_SUBJECT): in every case at least one problem is reported for this fold
+            result["test_size"] = False
+        for subject in tested:
+            tested_in.setdefault(subject, []).append(fold)
+    for subject in known_subjects:
+        found = tested_in.get(subject, [])
+        if not found:
+            issues.append(("SUBJECT_NEVER_TESTED", f"subject={subject}"))
+            result["coverage"] = False
+        elif len(found) > 1:
+            same = all(by_fold[fold] == by_fold[found[0]] for fold in found[1:])
+            issues.append(("SUBJECT_TESTED_MORE_THAN_ONCE",
+                           f"subject={subject} folds={','.join(found)} same_assignment={'yes' if same else 'no'}"))
+            result["coverage"] = False
+    if any(code in STRUCTURE_CODES for code, _ in issues) or not (result["test_size"] and result["coverage"]):
+        return result
+    # Here every fold assigns every known subject to exactly one group and tests exactly one subject.
+    result["balance"] = True
+    for subject in known_subjects:
+        train = sum(1 for fold in folds if by_fold[fold][subject] == {"train"})
+        dev = sum(1 for fold in folds if by_fold[fold][subject] == {"dev"})
+        if train != dev:
+            issues.append(("UNBALANCED_ROLES", f"subject={subject} train={train} dev={dev}"))
+            result["balance"] = False
+    for fold in folds:
+        train = sum(1 for groups in by_fold[fold].values() if groups == {"train"})
+        dev = sum(1 for groups in by_fold[fold].values() if groups == {"dev"})
+        if train != dev:
+            issues.append(("UNEQUAL_GROUPS", f"fold={fold} train={train} dev={dev}"))
+            result["balance"] = False
+    if rule == "any" or not result["balance"]:
+        return result
+    result["cyclic"] = True
+    for fold in folds:
+        test_subject = [subject for subject, groups in by_fold[fold].items() if groups == {"test"}][0]
+        expected = cyclic_groups(known_subjects, test_subject)
+        misplaced = [subject for subject in known_subjects if by_fold[fold][subject] != {expected[subject]}]
+        if misplaced:
+            issues.append(("NOT_CYCLIC", f"fold={fold} misplaced={','.join(misplaced)}"))
+            result["cyclic"] = False
+    return result
 
 
 def format_report(issues, summary):
@@ -219,6 +324,11 @@ def format_report(issues, summary):
     lines.append(f"complete recordings (both modalities, no duplicate, no mismatch): {summary['complete']}")
     lines.append(f"subjects: {summary['subjects']}")
     lines.append(f"folds: {summary['folds']}")
+    state = {True: "yes", False: "no", None: "not checked", "not required": "not required"}
+    fold_set = summary["fold_set"]
+    lines.append(f"fold set: one test subject per fold {state[fold_set['test_size']]}, "
+                 f"every subject tested once {state[fold_set['coverage']]}, "
+                 f"train/dev balanced {state[fold_set['balance']]}, cyclic rule {state[fold_set['cyclic']]}")
     counts = {code: 0 for code in CODES}
     for code, _ in issues:
         counts[code] += 1
@@ -229,9 +339,13 @@ def format_report(issues, summary):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Check a paired RGB/depth manifest and its subject folds.")
+    parser = argparse.ArgumentParser(description="Check a paired RGB/depth manifest and its "
+                                                 "leave-one-subject-out folds.", allow_abbrev=False)
     parser.add_argument("recordings", help="CSV: recording_id, subject_id, session, label, modality, n_frames")
     parser.add_argument("folds", help="CSV: fold, subject_id, group")
+    parser.add_argument("--rule", choices=RULES, default="cyclic",
+                        help="cyclic (default): the folds must follow the cyclic rule; any: any balanced "
+                             "leave-one-subject-out set, for a fold table built with another rule")
     args = parser.parse_args(argv)
     try:
         recording_rows = read_table(args.recordings, RECORDING_COLUMNS)
@@ -240,7 +354,7 @@ def main(argv=None):
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
     issues, summary = check(recording_rows, fold_rows,
-                            os.path.basename(args.recordings), os.path.basename(args.folds))
+                            os.path.basename(args.recordings), os.path.basename(args.folds), args.rule)
     for line in format_report(issues, summary):
         print(line)
     return 1 if issues else 0
