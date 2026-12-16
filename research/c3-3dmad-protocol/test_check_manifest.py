@@ -37,6 +37,31 @@ def symbolic_links_can_be_created():
 
 
 SYMBOLIC_LINKS = symbolic_links_can_be_created()
+DIGITS = "1" * 5000  # more digits than Python 3.11 and later convert to a number by default
+# Argument values with a line break followed by the start of a report line.
+FORGED = ("x\nRESULT: OK", "x\nSUMMARY of the check")
+
+
+def assert_no_forged_line(testcase, script, argv, cwd, report):
+    """Run script with argv in cwd and assert that no line of its output starting with RESULT: or SUMMARY is forged.
+
+    report: True for a script that prints a report (check_manifest.py, check_structure.py). A report is printed only
+    with exit code 0 or 1, and then has one SUMMARY line and one RESULT: line, its last; otherwise no line of
+    standard output or standard error may start with RESULT: or SUMMARY. No traceback in any case.
+    """
+    result = subprocess.run([sys.executable, "-I", "-B", os.path.join(HERE, script)] + argv, cwd=cwd,
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out, err = result.stdout.splitlines(), result.stderr.splitlines()
+    testcase.assertNotIn("Traceback", result.stderr)
+    testcase.assertIn(result.returncode, (0, 1, 2) if report else (0, 2), result.stderr)
+    started = [line for line in out + err if line.startswith(("RESULT:", "SUMMARY"))]
+    if report and result.returncode in (0, 1):
+        testcase.assertEqual(err, [])
+        testcase.assertTrue(out[-1].startswith("RESULT:"), out)
+        testcase.assertEqual(started, ["SUMMARY", out[-1]])
+    else:
+        testcase.assertEqual(started, [])
+    return result
 
 
 class CheckManifestTest(unittest.TestCase):
@@ -297,6 +322,77 @@ class CheckManifestTest(unittest.TestCase):
                 _, lines, _ = self.run_check(recordings=recordings)
                 self.assertIn("reason=not_positive_integer", lines[0])
                 self.assertTrue(lines[0].startswith("INVALID_VALUE file=recordings.csv line="))
+
+    def test_control_character_in_an_identifier(self):
+        self.set_value(self.recordings, "X01_s1_v1", "rgb", "recording_id", "X01\x1b_s1_v1")
+        self.folds[1][1] = "X\u202801"
+        code, lines, _ = self.run_check()
+        self.assertEqual(code, 1)
+        invalid = [line for line in lines if line.startswith("INVALID_VALUE")]
+        self.assertEqual(invalid, [
+            "INVALID_VALUE file=recordings.csv line=2 column=recording_id value='X01\\x1b_s1_v1' "
+            "reason=control_character",
+            "INVALID_VALUE file=folds.csv line=2 column=subject_id value='X\\u202801' reason=control_character",
+        ])
+        self.assertIn("MISSING_PAIR recording=X01_s1_v1 subject=X01 present=depth missing=rgb", lines)
+
+    def test_line_break_in_an_identifier_cannot_add_a_report_line(self):
+        self.set_value(self.recordings, "X02_s1_v1", "rgb", "recording_id", "X02_s1_v1\nRESULT: OK")
+        code, lines, _ = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertEqual(len([line for line in lines if line.startswith("RESULT:")]), 1)
+        self.assertEqual(lines[-1], "RESULT: 2 problem(s)")
+
+    def test_invisible_format_characters_are_rejected(self):
+        self.set_value(self.recordings, "X01_s1_v1", "rgb", "recording_id", "X01_s1\u200b_v1")
+        self.set_value(self.recordings, "X02_s1_v1", "depth", "label", "bona\u00ad_fide")
+        self.folds[1][1] = "X\u202e10"
+        self.folds[2][0] = "1\ufeff"
+        code, lines, _ = self.run_check()
+        self.assertEqual(code, 1)
+        invalid = [line for line in lines if line.startswith("INVALID_VALUE")]
+        self.assertEqual(invalid, [
+            "INVALID_VALUE file=recordings.csv line=2 column=recording_id value='X01_s1\\u200b_v1' "
+            "reason=control_character",
+            "INVALID_VALUE file=recordings.csv line=15 column=label value='bona\\xad_fide' reason=control_character",
+            "INVALID_VALUE file=folds.csv line=2 column=subject_id value='X\\u202e10' reason=control_character",
+            "INVALID_VALUE file=folds.csv line=3 column=fold value='1\\ufeff' reason=control_character",
+        ])
+
+    def test_line_break_in_the_file_name_cannot_add_a_report_line(self):
+        recordings = check_manifest.read_table(self.write("recordings.csv", self.recordings + [self.recordings[1]]),
+                                               check_manifest.RECORDING_COLUMNS)
+        self.folds[1][2] = "none"
+        folds = check_manifest.read_table(self.write("folds.csv", self.folds), check_manifest.FOLD_COLUMNS)
+        issues, summary = check_manifest.check(recordings, folds, "r\nRESULT: OK\nx.csv", "f\rRESULT: OK.csv")
+        lines = "\n".join(check_manifest.format_report(issues, summary)).splitlines()
+        self.assertEqual([line for line in lines if line.startswith("RESULT:")], [lines[-1]])
+        self.assertIn("INVALID_VALUE file='f\\rRESULT: OK.csv' line=2 column=group value='none' reason=not_allowed",
+                      lines)
+        self.assertIn("DUPLICATE_ROW file='r\\nRESULT: OK\\nx.csv' recording=X01_s1_v1 modality=rgb lines=2,86",
+                      lines)
+
+    def test_identifiers_and_frame_counts_of_5000_digits(self):
+        long_ids = {"X01_s1_v1": "X01_s1_v" + DIGITS, "X01_s1_v2": "X01_s1_v" + DIGITS + "2"}
+        for row in self.recordings[1:]:
+            row[0] = long_ids.get(row[0], row[0])
+        for row in self.recordings[1:] + self.folds[1:]:
+            row[1] = DIGITS if row[1] == "X07" else row[1]
+        for row in self.folds[1:]:
+            row[0] = DIGITS + row[0] if row[0] in ("6", "7") else row[0]
+        code, lines, err = self.run_check()
+        self.assertEqual((code, err, lines[-1]), (0, "", "RESULT: OK"))
+        self.assertIn("subjects: 7", lines)
+        for value, expected in (("999999999", []),
+                                ("1000000000", ["reason=more_than_9_digits"]),
+                                (DIGITS, ["reason=more_than_9_digits"])):
+            with self.subTest(value=value[:12]):
+                recordings, folds = make_dummy.build("valid")
+                for modality in ("rgb", "depth"):
+                    self.set_value(recordings, "X04_s1_v1", modality, "n_frames", value)
+                code, lines, err = self.run_check(recordings, folds)
+                self.assertEqual((code, err), (1 if expected else 0, ""))
+                self.assertEqual([line.split(" ")[-1] for line in self.problems(lines)], expected * 2)
 
     def test_short_and_long_rows(self):
         self.recordings[1] = self.recordings[1][:4]
@@ -1125,6 +1221,9 @@ class MakeDummyTest(unittest.TestCase):
             code = make_dummy.main(argv)
         return code, out.getvalue(), err.getvalue()
 
+    def test_empty_output_folder_name(self):
+        self.assertEqual(self.run_dummy([""]), (2, "", "ERROR: empty output folder name\n"))
+
     def test_second_write_failure_changes_neither_file(self):
         original = make_dummy.write_temporary
         calls = []
@@ -1313,6 +1412,33 @@ class MakeFoldsTest(unittest.TestCase):
         with open(output, encoding="utf-8", newline="") as handle:
             self.assertTrue(handle.read().startswith("fold,subject_id,group\n1,A1²,test\n"))
 
+    def test_identifiers_of_5000_digits(self):
+        output = os.path.join(self.tmp, "folds.csv")
+        code, out, err = self.run_main([output, "--subjects", DIGITS + "0", "A", DIGITS])
+        self.assertEqual((code, err), (0, ""))
+        with open(output, encoding="utf-8", newline="") as handle:
+            rows = list(csv.reader(handle))
+        self.assertEqual(rows[1:4], [["1", DIGITS, "test"], ["1", DIGITS + "0", "train"], ["1", "A", "dev"]])
+        source = os.path.join(self.tmp, "recordings.csv")
+        make_dummy.write_csv(source, [list(check_manifest.RECORDING_COLUMNS)] + [
+            [f"R{subject}", subject, "s1", "bona_fide", "rgb", DIGITS] for subject in ("B", DIGITS, "C" + DIGITS)])
+        code, out, err = self.run_main([output, "--recordings", source])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(out, "wrote folds.csv: 3 subjects, 3 folds, each with 1 train, 1 dev, 1 test\n")
+
+    def test_subject_identifier_with_a_control_character(self):
+        output = os.path.join(self.tmp, "folds.csv")
+        recordings, _ = make_dummy.build("valid")
+        recordings[1][1] = "X\x0701"
+        source = os.path.join(self.tmp, "recordings.csv")
+        make_dummy.write_csv(source, recordings)
+        for argv in (["--subjects", "A", "B", "C\tD"], ["--subjects", "A", "C\tD", "C\tD"], ["--recordings", source]):
+            with self.subTest(argv=argv[0]):
+                code, out, err = self.run_main([output] + argv)
+                self.assertEqual((code, out, err),
+                                 (2, "", "ERROR: subject identifier with a control or invisible format character\n"))
+                self.assertEqual(os.listdir(self.tmp), ["recordings.csv"])
+
     # where the output is written
     def recordings_file(self):
         recordings, _ = make_dummy.build("valid")
@@ -1484,6 +1610,44 @@ class MakeFoldsTest(unittest.TestCase):
         self.assertEqual(result.stdout, b"")
         self.assertEqual(result.stderr, b"ERROR: subject identifier not valid UTF-8\n")
         self.assertEqual(os.listdir(self.tmp), [])
+
+
+class ForgedLineTest(unittest.TestCase):
+    """Text from the command line is printed escaped by every script of this file: a line break in it cannot add a
+    line that starts with RESULT: or SUMMARY (the real output of each script is checked)."""
+
+    def test_line_break_in_any_argument_cannot_add_a_report_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            recordings, folds = make_dummy.build("valid")
+            make_dummy.write_csv(os.path.join(tmp, "recordings.csv"), recordings)
+            make_dummy.write_csv(os.path.join(tmp, "folds.csv"), folds)
+            tables = ["recordings.csv", "folds.csv"]
+            result = assert_no_forged_line(self, "check_manifest.py", tables, tmp, True)
+            self.assertEqual(result.returncode, 0)
+            subjects = ["A", "B", "C"]
+            for text in FORGED:
+                # A file name with a line break cannot be created everywhere (not on Windows): the inputs are never
+                # created (cannot read); an output is written where the system allows it, else cannot write.
+                runs = (("check_manifest.py", True, [text, "folds.csv"]),
+                        ("check_manifest.py", True, ["recordings.csv", text]),
+                        ("check_manifest.py", True, tables + ["--rule", text]),
+                        ("check_manifest.py", True, tables + ["--rule=" + text]),
+                        ("check_manifest.py", True, tables + [text]),
+                        ("check_manifest.py", True, tables + ["--" + text]),
+                        ("make_folds.py", False, [text, "--subjects"] + subjects),
+                        ("make_folds.py", False, ["out.csv", "--subjects", text, "B", "C"]),
+                        ("make_folds.py", False, ["out.csv", "--subjects", text, text, "C"]),
+                        ("make_folds.py", False, ["out.csv", "--recordings", text]),
+                        ("make_folds.py", False, ["out.csv", "--subjects"] + subjects + ["--" + text]),
+                        ("make_folds.py", False, ["out.csv", text, "--subjects"] + subjects),
+                        ("make_dummy.py", False, [text]),
+                        ("make_dummy.py", False, ["out", "--case", text]),
+                        ("make_dummy.py", False, ["out", "--" + text]),
+                        ("make_dummy.py", False, ["out", text]),
+                        ("make_dummy.py", False, [os.path.join("folds.csv", text)]))
+                for script, report, argv in runs:
+                    with self.subTest(script=script, argv=argv):
+                        assert_no_forged_line(self, script, argv, tmp, report)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,8 @@ subject is tested in exactly one fold, every subject is in train as often as in 
 subjects in train as in dev and, unless --rule any is given, every fold follows the cyclic rule (cyclic_groups).
 
 Exit codes: 0 no problem, 1 problems found, 2 input unusable (unreadable, empty, no data rows, a required column
-missing or repeated) or a command line not accepted.
+missing or repeated) or a command line not accepted. A value with a control or invisible format character and an
+n_frames of more than 9 digits are INVALID_VALUE.
 Standard library only; no data is read besides the two CSV files.
 """
 
@@ -17,6 +18,7 @@ import csv
 import os
 import re
 import sys
+import unicodedata
 
 RECORDING_COLUMNS = ("recording_id", "subject_id", "session", "label", "modality", "n_frames")
 FOLD_COLUMNS = ("fold", "subject_id", "group")
@@ -47,21 +49,52 @@ RULES = ("cyclic", "any")
 # balance checks (UNBALANCED_ROLES, UNEQUAL_GROUPS) are not run, because their counts are not defined.
 STRUCTURE_CODES = ("SUBJECT_IN_TWO_GROUPS", "SUBJECT_UNASSIGNED", "UNKNOWN_SUBJECT", "EMPTY_GROUP")
 POSITIVE_INT = re.compile(r"[1-9][0-9]*")
+# Integers read from the tables have at most this many digits (no conversion of unbounded text to a number).
+MAX_DIGITS = 9
+TOO_LONG = f"more_than_{MAX_DIGITS}_digits"
+# Characters that would break a report line or a summary, or hide text from the eye: control characters, line or
+# paragraph separators and invisible format characters (such as U+200B, U+202E, U+FEFF inside a value).
+CONTROL_CATEGORIES = ("Cc", "Zl", "Zp", "Cf")
 
 
 class InputError(Exception):
     """The input cannot be checked (exit code 2)."""
 
 
+def has_control(text):
+    return any(unicodedata.category(character) in CONTROL_CATEGORIES for character in text)
+
+
+def shown_name(text):
+    """Text from the user (a file name, an argument) as printed: escaped if it has a control or invisible format
+    character, so it cannot start a line of its own; other text unchanged."""
+    return repr(text) if has_control(text) else text
+
+
+class ArgumentParser(argparse.ArgumentParser):
+    """argparse.ArgumentParser whose error messages (which repeat the arguments not accepted) go through shown_name;
+    exit code 2 as before. Shared by the five scripts."""
+
+    def error(self, message):
+        super().error(shown_name(message))
+
+
 def natural_key(text):
     """Sort key that orders 'f2' before 'f10' without depending on the locale; ties broken by the text.
 
     Only ASCII digits count as numbers ('X1²' is ordered as text); 'S1' and 'S01' have the same numeric parts and
-    are ordered by their text, so the order never depends on the input order or on the hash seed.
+    are ordered by their text, so the order never depends on the input order or on the hash seed. A run of digits
+    is compared by its length without leading zeros and then by its digits, which is its numeric order without
+    converting it to a number (no limit on its length).
     """
-    parts = tuple((0, int(part), "") if part.isascii() and part.isdigit() else (1, 0, part)
-                  for part in re.split(r"([0-9]+)", text) if part != "")
-    return parts, text
+    parts = []
+    for part in re.split(r"([0-9]+)", text):
+        if part.isascii() and part.isdigit():
+            digits = part.lstrip("0")
+            parts.append((0, len(digits), digits, ""))
+        elif part != "":
+            parts.append((1, 0, "", part))
+    return tuple(parts), text
 
 
 def cyclic_groups(subjects, test_subject):
@@ -80,7 +113,7 @@ def cyclic_groups(subjects, test_subject):
 
 def read_table(path, columns):
     """Return a list of (line, row) with stripped values; raise InputError if unusable."""
-    name = os.path.basename(path)
+    name = shown_name(os.path.basename(path))
     try:
         with open(path, encoding="utf-8-sig", newline="") as handle:
             reader = csv.reader(handle)
@@ -125,10 +158,14 @@ def validate_rows(rows, columns, allowed, file_name, issues):
             reason = None
             if value == "":
                 reason = "empty"
+            elif has_control(value):
+                reason = "control_character"
             elif column in allowed and value not in allowed[column]:
                 reason = "not_allowed"
             elif column == "n_frames" and not POSITIVE_INT.fullmatch(value):
                 reason = "not_positive_integer"
+            elif column == "n_frames" and len(value) > MAX_DIGITS:
+                reason = TOO_LONG
             if reason:
                 issues.append(("INVALID_VALUE",
                                f"file={file_name} line={line} column={column} value={value!r} reason={reason}"))
@@ -141,6 +178,7 @@ def validate_rows(rows, columns, allowed, file_name, issues):
 def check(recording_rows, fold_rows, recordings_name="recordings.csv", folds_name="folds.csv", rule="cyclic"):
     """Return (issues, summary) for already-read tables; issues are (code, details) in a fixed order."""
     issues = []
+    recordings_name, folds_name = shown_name(recordings_name), shown_name(folds_name)
     recordings = validate_rows(recording_rows, RECORDING_COLUMNS,
                                {"label": LABELS, "modality": MODALITIES}, recordings_name, issues)
     folds = validate_rows(fold_rows, FOLD_COLUMNS, {"group": GROUPS}, folds_name, issues)
@@ -339,8 +377,8 @@ def format_report(issues, summary):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Check a paired RGB/depth manifest and its "
-                                                 "leave-one-subject-out folds.", allow_abbrev=False)
+    parser = ArgumentParser(description="Check a paired RGB/depth manifest and its "
+                                     "leave-one-subject-out folds.", allow_abbrev=False)
     parser.add_argument("recordings", help="CSV: recording_id, subject_id, session, label, modality, n_frames")
     parser.add_argument("folds", help="CSV: fold, subject_id, group")
     parser.add_argument("--rule", choices=RULES, default="cyclic",
@@ -361,4 +399,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # characters the output encoding lacks are written as escapes
+        sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())

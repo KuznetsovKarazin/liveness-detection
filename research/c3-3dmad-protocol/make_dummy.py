@@ -3,16 +3,15 @@
 Usage:
     python make_dummy.py OUTPUT_DIR [--case valid|missing-pair|two-groups|missing-fold|duplicate-fold|first-last]
 
-Exit codes: 0 files written, 2 an output that cannot be written (message on standard error). Both files are first
-written to temporary files in OUTPUT_DIR and replace the old ones only after both have been written; each file is
-written in full or not at all.
+Exit codes: 0 files written, 2 an output that cannot be written or an empty OUTPUT_DIR (message on standard error).
+Both files are first written to temporary files in OUTPUT_DIR and replace the old ones only after both have been
+written; each file is written in full or not at all.
 
 All identifiers and numbers are made up (subjects X01-X07); they do not describe any real dataset. The folds of the
 valid case come from make_folds.cyclic_folds, the rule of the protocol, on 7 subjects: 3 train, 3 dev, 1 test.
 The first-last case is the rule of the authors' scripts (D9 of SOURCES.md), also used in draft v0.1.
 """
 
-import argparse
 import os
 import sys
 
@@ -20,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from check_manifest import InputError  # noqa: E402
+from check_manifest import ArgumentParser, InputError  # noqa: E402
 from make_folds import (FOLD_HEADER, check_output, cyclic_folds, display_name, remove_quietly,  # noqa: E402
                         write_csv, write_temporary)
 
@@ -94,8 +93,7 @@ def write_pair(outputs):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Write invented example inputs for check_manifest.py.",
-                                     allow_abbrev=False)
+    parser = ArgumentParser(description="Write invented example inputs for check_manifest.py.", allow_abbrev=False)
     parser.add_argument("output_dir", help="directory for recordings.csv and folds.csv (created if missing)")
     parser.add_argument("--case", choices=CASES, default="valid")
     args = parser.parse_args(argv)
@@ -103,6 +101,8 @@ def main(argv=None):
     outputs = [(os.path.join(args.output_dir, "recordings.csv"), recordings),
                (os.path.join(args.output_dir, "folds.csv"), folds)]
     try:
+        if args.output_dir == "":
+            raise InputError("empty output folder name")
         if os.path.lexists(args.output_dir) and not os.path.isdir(args.output_dir):
             raise InputError(f"{display_name(args.output_dir)}: exists and is not a directory")
         if os.path.isdir(args.output_dir):

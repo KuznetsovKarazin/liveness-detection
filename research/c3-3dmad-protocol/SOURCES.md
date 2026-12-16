@@ -43,7 +43,7 @@ no protocol archive was opened.
 | In the countermeasure analysis the split is repeated over 1000 random assignments keeping the sizes, and the error rates are averaged; HTER at the EER threshold computed on the development set | D5 §5.3; D4 | documented |
 | Reported with block-based LBP and LDA over the 1000 random splits: HTER 0.95% (colour) and 1.27% (depth) | D5 §5.3 | documented; the text does not say whether on development or test |
 | Reported with regular block-based LBP and LDA in the leave-one-out protocol: 0.12 ± 0.47% (colour) and 3.91 ± 6.04% (depth) | D6 §VI-B.5 | documented in the submitted version of D6; mean ± standard deviation over the 17 folds; the text does not say whether on development or test |
-| Leave-one-out protocol: 17 folds, one per mask; the subject of the mask is the test set; of the remaining 16, "the first 8" are training and the rest development (verification experiments), "non-overlapping equal partitions" (countermeasure experiments); threshold where the two error rates are equal on development; HTER on development and test; mean and standard deviation over the folds | D6 §VI-A.3, §VI-B.3 | documented; D6 does not say how "the first 8" are counted; the authors' scripts (D9, row below) take the other subjects in identifier order; this draft proposes the cyclic rule of `PROTOCOL.md` (each subject 8 times in training, 8 in development, once in test), as the supervisor asked, for its balanced roles; the choice is to be confirmed |
+| Leave-one-out protocol: 17 folds, one per mask; the subject of the mask is the test set; of the remaining 16, "the first 8" are training and the rest development (verification experiments), "non-overlapping equal partitions" (countermeasure experiments); threshold where the two error rates are equal on development; HTER on development and test; mean and standard deviation over the folds | D6 §VI-A.3, §VI-B.3 | documented; D6 does not say how "the first 8" are counted; the authors' scripts (D9, row below) take the other subjects in identifier order; `PROTOCOL.md` uses instead the cyclic rule (each subject 8 times in training, 8 in development, once in test), for its balanced roles, as the supervisor asked on 12 December 2026 if no official lists were available (none was found: last row of this table); confirmed by the supervisor on 15 December 2026; the folds are therefore not the authors' |
 | Fusion of colour and depth scores: only on another database, with fixed weights (0.6 and 0.4) and no normalisation; weights tuned on the test set are criticised | D6 §VI-B.2 | documented; no fusion on 3DMAD in D5 or D6 |
 | Colour, depth and eye positions are read from one HDF5 file per recording; subject sets `world`, `dev`, `test` in the database interface | D3 (source code) | read in the code |
 | The database interface assigns subjects 1–7 to `world`, 8–12 to `dev` and 13–17 to `test`, by identifier, and reads client, session and shot from the first three `_`-separated fields of the `.hdf5` file names | D7 (source code) | read in the code of the `master` branch, not checked on the files; the sizes are the 7, 5 and 5 of D5 §5.1 |
@@ -63,6 +63,10 @@ no protocol archive was opened.
 5. Whether every file holds 300 frames in both streams.
 6. Whether the `world`, `dev` and `test` sets of D7 (subjects 1–7, 8–12 and 13–17) are the split of 7, 5 and 5
    subjects of D5 §5.1.
+7. What the program that writes the inventory for `check_structure.py` needs from the files: the layout of the
+   folders (to be given to its option `--layout`), whether the file names follow `<subject>_<session>_<shot>.hdf5`
+   with these three fields only (and with or without leading zeros), and the names of the datasets inside each HDF5
+   file for colour, depth and eye positions.
 
 ## Alternatives set aside
 
@@ -71,11 +75,11 @@ protocol of D5 §5.1 (one random split of 7, 5 and 5 subjects, repeated in D5 ov
 `world`, `dev` and `test` sets of D7 have these sizes), and the fixed mean of the two scores instead of a fusion
 weight chosen on development data.
 
-To be confirmed (`PROTOCOL.md`): the cyclic rule of this draft instead of the fold rule of the authors' scripts (D9).
-With the authors' rule the training and development roles are not balanced: subjects 1–8 are never in development
-and subjects 10–17 never in training. With the cyclic rule the folds are not the authors': only those of subjects 1
-and 17 coincide. The manifest check rejects the authors' rule by design (its balance checks); keeping it would
-change the check.
+Confirmed by the supervisor on 15 December 2026 (`PROTOCOL.md`): the cyclic rule instead of the fold rule of the
+authors' scripts (D9), with 8, 8 and 1 subjects per fold. With the authors' rule the training and development roles
+are not balanced: subjects 1–8 are never in development and subjects 10–17 never in training. With the cyclic rule
+the folds are not the authors': only those of subjects 1 and 17 coincide. The manifest check rejects the authors'
+rule by design (its balance checks); keeping it would change the check.
 
 ## Not read
 

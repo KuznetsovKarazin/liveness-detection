@@ -11,18 +11,18 @@ then (N-1)/2 times in train, (N-1)/2 times in dev and once in test. N must be od
 The output has the columns fold, subject_id, group, with folds numbered 1..N and rows in fold and subject order;
 the same subjects always give the same file, whatever their order in the input. With --recordings every row with
 a subject_id is used, valid or not (run check_manifest.py afterwards); with --subjects an identifier given twice
-(after removing surrounding spaces), an empty one or one that is not valid UTF-8 is an error.
+(after removing surrounding whitespace), an empty one or one that is not valid UTF-8 is an error; from either source, an
+identifier with a control or invisible format character is an error.
 
 Every check is made before any file is created. The output may not be the input file (same path, symbolic or hard
 link) and, if it exists, must be a regular file; it is written to a temporary file in the same folder and then
 renamed, so it is either written in full or left as it was.
 
-Exit codes: 0 file written, 2 unusable input, duplicate or empty identifier, N even or below 3, or an output that
-cannot be written (message on standard error, no file written).
+Exit codes: 0 file written, 2 unusable input, duplicate or empty identifier or one with a control or invisible format
+character, N even or below 3, or an output that cannot be written (message on standard error, no file written).
 Standard library only.
 """
 
-import argparse
 import csv
 import os
 import sys
@@ -32,7 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from check_manifest import InputError, cyclic_groups, natural_key, read_table  # noqa: E402
+from check_manifest import (ArgumentParser, InputError, cyclic_groups, has_control, natural_key,  # noqa: E402
+                            read_table, shown_name)
 
 FOLD_HEADER = ["fold", "subject_id", "group"]
 
@@ -58,14 +59,40 @@ def subjects_from_recordings(path):
     subjects = set()
     for line, row in read_table(path, ("subject_id",)):
         if row["subject_id"] == "":
-            raise InputError(f"{os.path.basename(path)}: line {line}: empty subject_id")
+            raise InputError(f"{shown_name(os.path.basename(path))}: line {line}: empty subject_id")
         subjects.add(row["subject_id"])
     return subjects
 
 
+CONTROL_MESSAGE = "subject identifier with a control or invisible format character"
+
+
+def given_subjects(values):
+    """Subject identifiers from the command line (--subjects); raise InputError if unusable.
+
+    The checks run in this order: empty, not valid UTF-8, control or invisible format character (before the
+    duplicate check, whose message repeats the identifiers), given twice.
+    """
+    given = [subject.strip() for subject in values]
+    if "" in given:
+        raise InputError("empty subject identifier")
+    for subject in given:
+        try:
+            subject.encode("utf-8")
+        except UnicodeError:
+            raise InputError("subject identifier not valid UTF-8") from None
+    if any(has_control(subject) for subject in given):
+        raise InputError(CONTROL_MESSAGE)
+    repeated = sorted({subject for subject in given if given.count(subject) > 1}, key=natural_key)
+    if repeated:
+        raise InputError(f"duplicate subject identifier: {shown_name(','.join(repeated))}")
+    return given
+
+
 def display_name(path):
-    """The last component of a path given by the user, for messages (no other part of the machine's paths)."""
-    return os.path.basename(os.path.normpath(path))
+    """The last component of a path given by the user, for messages (no other part of the machine's paths), escaped
+    by shown_name."""
+    return shown_name(os.path.basename(os.path.normpath(path)))
 
 
 def same_file(first, second):
@@ -135,8 +162,8 @@ def write_csv(path, rows):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Write a leave-one-subject-out fold table (cyclic rule).",
-                                     allow_abbrev=False)
+    parser = ArgumentParser(description="Write a leave-one-subject-out fold table (cyclic rule).",
+                            allow_abbrev=False)
     parser.add_argument("output", help="fold table to write (CSV: fold, subject_id, group)")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--recordings", help="recordings CSV; its distinct subject_id values are used")
@@ -146,18 +173,9 @@ def main(argv=None):
         if args.recordings is not None:
             subjects = subjects_from_recordings(args.recordings)
         else:
-            given = [subject.strip() for subject in args.subjects]
-            if "" in given:
-                raise InputError("empty subject identifier")
-            for subject in given:
-                try:
-                    subject.encode("utf-8")
-                except UnicodeError:
-                    raise InputError("subject identifier not valid UTF-8") from None
-            repeated = sorted({subject for subject in given if given.count(subject) > 1}, key=natural_key)
-            if repeated:
-                raise InputError(f"duplicate subject identifier: {','.join(repeated)}")
-            subjects = set(given)
+            subjects = set(given_subjects(args.subjects))
+        if any(has_control(subject) for subject in subjects):
+            raise InputError(CONTROL_MESSAGE)
         rows = cyclic_folds(subjects)
         check_output(args.output, [args.recordings] if args.recordings is not None else [])
     except (InputError, ValueError) as error:
@@ -175,4 +193,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # characters the output encoding lacks are written as escapes
+        sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())

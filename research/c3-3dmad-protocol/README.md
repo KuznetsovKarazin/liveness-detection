@@ -1,13 +1,16 @@
 Protocol: `PROTOCOL.md`. Sources: `SOURCES.md`. Card C3.
 
-# Manifest check and cyclic folds: paired RGB / measured depth, leave one subject out (example on invented data)
+# Structure check, manifest check and cyclic folds: paired RGB / measured depth, leave one subject out (example on invented data)
 
 A small runnable example of the manifest check required by the protocol, which compares RGB, measured depth and their
 fusion on the same recordings of a dataset where RGB and depth are captured together, and of the generator of the
 fold table. The check reads two tables and reports every recording without both modalities, every subject placed in
 more than one of train, dev and test within a fold, a fold set that is not a complete leave-one-subject-out set,
 train and dev groups that are not balanced (per subject over the folds, and in size within each fold) and folds that
-do not follow the cyclic rule of the protocol, plus the related consistency problems listed below.
+do not follow the cyclic rule of the protocol, plus the related consistency problems listed below. A third script,
+run first with the list of subjects (before the manifest is built) and again with the manifest, checks an inventory
+of the files against the expected structure of subjects, sessions, recordings and folders (section "Structure
+check").
 
 **The example uses invented data only.** It does not read any real dataset, image or score and computes no metric.
 The identifiers (subjects `X01`–`X07`, recordings such as `X01_s1_v1`) are invented. The structure imitates the
@@ -21,24 +24,27 @@ documented one (3 sessions, the third with attacks, 300 frames per recording) on
 | `check_manifest.py` | The check: `python -B check_manifest.py RECORDINGS_CSV FOLDS_CSV [--rule cyclic\|any]` |
 | `make_folds.py` | Writes the fold table with the cyclic rule: `python -B make_folds.py OUTPUT_CSV (--recordings RECORDINGS_CSV \| --subjects ID [ID ...])` |
 | `make_dummy.py` | Writes the invented `recordings.csv` and `folds.csv`: `python -B make_dummy.py OUTPUT_DIR [--case valid\|missing-pair\|two-groups\|missing-fold\|duplicate-fold\|first-last]` |
+| `check_structure.py` | The structure check of the inventory of the files: `python -B check_structure.py FILES_CSV (--recordings RECORDINGS_CSV \| --subjects ID [ID ...]) [--layout PATTERN] [--sessions 3] [--shots 5] [--frames 300]` |
+| `make_dummy_structure.py` | Writes the invented `files.csv`: `python -B make_dummy_structure.py OUTPUT_DIR [--case valid\|missing-file\|duplicate-file\|copied-file\|wrong-session\|wrong-folder\|missing-stream\|missing-session]` |
 | `PROTOCOL.md` | The protocol (draft for review) |
 | `SOURCES.md` | The public sources the protocol rests on, and the checks still open |
-| `test_check_manifest.py` | Unit tests (temporary files only) |
+| `test_check_manifest.py` | Unit tests of the manifest check and of the fold table (temporary files only) |
+| `test_check_structure.py` | Unit tests of the structure check, and of the examples of its section below (temporary files only) |
 | `SHA256SUMS` | SHA-256 of every other file of this folder |
 
 ## Input format
 
 `recordings.csv`, one row per recording and modality:
 `recording_id, subject_id, session, label, modality, n_frames`, with `label` in {`bona_fide`, `attack`},
-`modality` in {`rgb`, `depth`} and `n_frames` a positive integer. For attack recordings `subject_id` is the identity
-of the mask (the person the mask represents), so a subject whose mask is attacked is kept on the same side of the
-split as their bona fide recordings.
+`modality` in {`rgb`, `depth`} and `n_frames` a positive integer of at most 9 digits. For attack recordings
+`subject_id` is the identity of the mask (the person the mask represents), so a subject whose mask is attacked is
+kept on the same side of the split as their bona fide recordings.
 
 `folds.csv`, one row per fold and subject: `fold, subject_id, group`, with `group` in {`train`, `dev`, `test`}.
-Fold labels are free text (numbers or not), compared after removing surrounding spaces: ` 3` and `3` are the same
-fold, `3` and `03` two different folds; their natural order is used only for the report.
+Fold labels are free text (numbers or not), compared after removing surrounding whitespace: ` 3` and `3` are the
+same fold, `3` and `03` two different folds; their natural order is used only for the report.
 
-Values are compared after removing surrounding spaces; extra columns are ignored. Files are read as UTF-8.
+Values are compared after removing surrounding whitespace; extra columns are ignored. Files are read as UTF-8.
 Identifiers and fold labels are sorted in natural order (`X2` before `X10`; only the ASCII digits 0–9 count as
 numbers); labels with the same numbers, such as `S01` and `S1`, are distinct and ordered by their text, so every
 order in the output is fixed.
@@ -54,15 +60,18 @@ and the rows are written in fold and subject order, so the same subjects give th
 the input. The rule is written once, as `cyclic_groups` in `check_manifest.py`: `make_folds.py` builds its tables
 with it, `make_dummy.py` uses `make_folds.py` for the folds of its valid case, and the check compares every fold
 with it. The authors' scripts (D9 of `SOURCES.md`) use another rule, the `first-last` case of `make_dummy.py`
-(example 6 below); this draft proposes the cyclic rule, as the supervisor asked, for its balanced roles, and the
-choice is to be confirmed (`PROTOCOL.md`). A table built with the authors' rule is unbalanced by design and fails
+(example 6 below); the protocol uses the cyclic rule, for its balanced roles, as the supervisor asked on 12 December
+2026 if no official lists were available (none was found, `SOURCES.md`) and confirmed on 15 December 2026
+(`PROTOCOL.md`). A table built with the authors' rule is unbalanced by design and fails
 the check with either `--rule` value (`UNBALANCED_ROLES`, example 6); keeping that rule would need a third value
 of `--rule`.
 
 - With `--recordings`, every row with a `subject_id` is used, valid or not: run `check_manifest.py` afterwards. A
   row with an empty `subject_id` is an error.
-- With `--subjects`, an identifier given twice (after removing surrounding spaces), an empty one or one that is not
-  valid UTF-8 is an error.
+- With `--subjects`, an identifier given twice (after removing surrounding whitespace), an empty one or one that is
+  not valid UTF-8 is an error.
+- From either source, an identifier with a control or invisible format character (a line break inside quotes, or
+  U+200B, for example) is an error.
 - N must be odd and at least 3.
 - The output must be a file name (not ending with a path separator) and is never the input file (same path,
   symbolic or hard link); if it already exists, it must be a regular file (not a folder or a symbolic link); its
@@ -82,7 +91,7 @@ of `--rule`.
 
 Python 3.9 or later (run with 3.9 and 3.11 on macOS, with 3.12 on Linux and on Windows), standard library only, no
 network, no data. `-B` keeps Python from writing `__pycache__/` into this folder. Each `make_dummy.py` command
-writes the two invented files into `example/` under the current directory and checks them; the last command writes
+writes the two invented files into `example/` under the current directory and checks them; command 9 writes
 `folds17.csv` (delete both afterwards). Output copied from a real run:
 
 1. Valid case, exit code 0:
@@ -221,13 +230,14 @@ Folds 1 and 17 as written in `folds17.csv` (fold 17 shows the turn after the las
 | 1 | 1 | 2, 3, 4, 5, 6, 7, 8, 9 | 10, 11, 12, 13, 14, 15, 16, 17 |
 | 17 | 17 | 1, 2, 3, 4, 5, 6, 7, 8 | 9, 10, 11, 12, 13, 14, 15, 16 |
 
-Tests: `python -B -m unittest discover -s . -p "test_*.py"` from this directory (104 tests). On a POSIX system none
-is skipped for a normal user; run as the superuser, `test_output_folder_not_writable` is skipped, because the
-superuser can write to any folder. Outside POSIX systems two are skipped: `test_output_folder_not_writable` and
-`test_subject_identifier_not_valid_utf8` (its part with byte arguments; the part before it still runs). Where
-symbolic links cannot be created (for example on Windows without the privilege to create them), three more are
-skipped: `test_output_file_that_is_a_symbolic_link`, `test_output_is_a_symbolic_link_to_the_input` and
-`test_output_that_is_a_symbolic_link`.
+Tests: `python -B -m unittest discover -s . -p "test_*.py"` from this directory (187 tests: 113 in
+`test_check_manifest.py`, 74 in `test_check_structure.py`). On a POSIX system none is skipped for a normal user; run
+as the superuser, `test_output_folder_not_writable` is skipped, because the superuser can write to any folder.
+Outside POSIX systems three are skipped: `test_output_folder_not_writable` and the two
+`test_subject_identifier_not_valid_utf8`, one in each file (their part with byte arguments; the part before it still
+runs). Where symbolic links cannot be created (for example on Windows without the privilege to create them), four
+more are skipped: `test_output_file_that_is_a_symbolic_link`, `test_output_is_a_symbolic_link_to_the_input`,
+`test_output_that_is_a_symbolic_link` and `test_inventory_output_that_is_a_symbolic_link`.
 
 The invented valid case has 7 subjects, sessions `s1` and `s2` with bona fide recordings and `s3` with attacks,
 2 recordings per session and both modalities, and the cyclic folds of `make_folds.py`. This is a reduced
@@ -241,12 +251,14 @@ the row order of the files; the check does not stop at the first. Only the balan
 clean, because before that their counts are not defined (see below). Exit codes: 0 no problem, 1 problems found, 2
 input unusable (file missing or unreadable, empty, without data rows, missing a required column or with a required
 column repeated in the header; message on standard error) or a command line not accepted, such as a `--rule` other
-than `cyclic` or `any`, or an abbreviated option such as `--ru` (usage message on standard error; the three scripts
-accept options only in full). If `--rule` is given more than once, the last value counts.
+than `cyclic` or `any`, or an abbreviated option such as `--ru` (usage message on standard error; the five scripts
+accept options only in full). If `--rule` is given more than once, the last value counts. A file name or other
+text from the command line with a control or invisible format character is printed escaped, in report lines and in
+the messages of all five scripts alike, as in `file='f\nx.csv'`.
 
 | Code | Meaning |
 |---|---|
-| `INVALID_VALUE` | Empty field, value outside the allowed set (`label`, `modality`, `group`), `n_frames` not a positive integer, or a row with more fields than the header; gives file, line and column. The row is left out of the other checks, so its partner may also appear as `MISSING_PAIR`. |
+| `INVALID_VALUE` | Empty field, value outside the allowed set (`label`, `modality`, `group`), `n_frames` not a positive integer (`not_positive_integer`) or with more than 9 digits (`more_than_9_digits`), a control or invisible format character in any field (a line break inside quotes, or U+200B, U+202E, U+FEFF, a soft hyphen; reason `control_character` for both), or a row with more fields than the header; gives file, line and column. The row is left out of the other checks, so its partner may also appear as `MISSING_PAIR`. |
 | `DUPLICATE_ROW` | More than one row for the same recording and modality (or the same fold, subject and group); gives the lines. A recording with duplicate rows is not compared for `PAIR_MISMATCH`, so the result does not depend on which duplicate is read first. |
 | `MISSING_PAIR` | A recording has only one of the two modalities; gives the one present, the one missing and every `subject_id` found in its rows. |
 | `PAIR_MISMATCH` | The RGB and depth rows of a recording differ in `subject_id`, `session`, `label` or `n_frames`; one line per field. Checked only when each modality has exactly one row. |
@@ -291,11 +303,330 @@ label (rows of the same recording with different labels), so the three counts ad
 valid rows; the number of complete recordings; subjects and folds; the state of the fold set checks; and the number
 of problems per code; the last line is `RESULT: OK` or `RESULT: n problem(s)`.
 
-## Limits
+## Structure check
+
+`check_structure.py` checks that the files of the dataset have the expected structure: every subject with every
+session and every recording, one file per recording, the files of a session in its folder, both streams (colour and
+depth) with the expected number of frames, no content stored twice. It reads a table, the inventory of the files,
+with one row per file found; it does not open any file. The documented structure (D5 of `SOURCES.md`) is
+17 subjects × 3 sessions × 5 recordings, 255 recordings of 300 frames: these are the defaults (`--sessions 3
+--shots 5 --frames 300`; `--sessions` and `--shots` from 1 to 1000, `--frames` a positive integer of at most 9
+digits); the invented example has 7 subjects and 2 recordings per session (`--shots 2`). That each recording is one
+HDF5 file holding colour, depth and eye positions (D3) and that its name is `<subject>_<session>_<shot>.hdf5` (D7)
+are read in the code of the database interface, not checked on the files; the folders, the names of the datasets
+inside a file and the frame counts of the real files are not known (open checks in `SOURCES.md`). The program that
+will list the real files and write the inventory is not part of this version. The protocol runs the check twice:
+first with `--subjects` and the 17 identifiers, before the manifest is built, then with `--recordings` on the
+manifest, to compare the counts (`PROTOCOL.md`).
+
+`files.csv`, one row per file found: `path, subject_id, session, shot, rgb_frames, depth_frames, sha256`.
+
+- `path`: the relative path of the file as found, with `/` or `\` as separators. Its base name must be
+  `<subject>_<session>_<shot>.hdf5`; its folder is checked as described under "Folders" below (the invented folders
+  are `<subject>/session<n>/`).
+- `subject_id`, `session`, `shot`: the recording the inventory attributes the file to, however the program that
+  writes the inventory reads it (from the folder, from the name or from a list); `session` and `shot` are positive
+  integers of at most 9 digits.
+- `rgb_frames`, `depth_frames`: the frames found in each stream of the file, at most 9 digits; empty or `0` means
+  the stream is absent.
+- `sha256`: the SHA-256 of the file content, 64 lower-case hexadecimal digits.
+
+The expected recordings are every subject × sessions 1 to `--sessions` × shots 1 to `--shots`. The subjects are
+given with `--subjects` or are the distinct `subject_id` values of a recordings CSV given with `--recordings`, as in
+`make_folds.py` (every row with a `subject_id`; an empty one, an identifier given twice or a CSV without the columns
+of `recordings.csv` is an error, exit code 2). With `--recordings`, the number of complete recordings of each subject
+is also compared with the number of recordings of that subject in the CSV that have a valid row of each modality; a
+subject absent from both the CSV and the inventory is then not expected at all (see the limits below).
+
+Spellings. As in `check_manifest.py`, values are compared after removing surrounding whitespace (` 3` and `3` are
+the same), extra columns are ignored and identifiers are compared as text, letter case included (`x01` is not
+`X01`). `session`, `shot` and the frame counts are written as plain integers: `03` is `INVALID_VALUE`, as `n_frames`
+is in `recordings.csv`. Paths are read with `\` as `/`, without repeated separators and without `.` components, so
+`./a/b.hdf5`, `a//b.hdf5` and `a\b.hdf5` are the same path `a/b.hdf5` (two rows with it are `DUPLICATE_ROW`);
+letter case is kept (`a/B.hdf5` and `a/b.hdf5` are two paths, and `.HDF5` is not the expected extension); an
+absolute path, a drive letter or a `..` component is `INVALID_VALUE`, and so is a path that ends with a separator or
+with a `.` component (a folder, not a file). A control or invisible format character in `path` or `subject_id` (a
+line break inside quotes, or U+202E, for example) is `INVALID_VALUE`; in a subject identifier given with `--subjects`
+or read from the recordings CSV it is an error, exit code 2. A `session`, `shot` or frame count of more than 9 digits
+is `INVALID_VALUE` (`more_than_9_digits`). In the base name the session and shot fields are read as numbers
+(`X01_03_1.hdf5` names session 3; more than 9 digits is `BAD_NAME`), because whether the real names have leading
+zeros is not known; the subject field is compared with `subject_id` as text.
+
+Folders. The real layout of the folders is not known (open check 7 of `SOURCES.md`). Without `--layout` the check
+only requires that the files attributed to one subject and session lie in one folder; otherwise it reports
+`SPLIT_SESSION` with the folders (`.` is the root of the inventory), and no file of that subject and session is
+complete, because the check cannot tell which folder is the right one. With `--layout PATTERN` the folder of every
+file, relative to the root of the inventory, must fit the pattern, where `{subject}`, `{session}` and `{shot}` (any
+of them, each at most once, never two in a row without text between them) stand for the values of the file:
+`--layout "{subject}/session{session}"` for the invented folders, `--layout .` or an empty pattern (or one made only
+of whitespace) for files at the root. Session and shot numbers in folders are read as numbers, as in names
+(`session02` is session 2; more than 9 digits is `BAD_FOLDER`); the subject is compared as text. A folder that does
+not fit the pattern is `BAD_FOLDER`; a session in the folder other than the one the inventory attributes to the file
+is `WRONG_SESSION`, the same code as for the name, with `source=folder` (`source=name` for the name, `source=both`
+for both) and the values found; another subject or shot in the folder is `FOLDER_MISMATCH`. With `--layout` the rule
+of `SPLIT_SESSION` is not applied (a pattern with `{shot}` puts the files of one session in several folders by
+design). A pattern that cannot be used (an unknown or repeated placeholder, two placeholders in a row, an unmatched
+brace, an absolute folder, a drive letter, a `..` component or a control or invisible format character) is an error,
+exit code 2. The summary line `folder check:` says which rule was applied.
+
+A file counts for the recording the inventory attributes it to. A file filed under the folder of another session
+and attributed by the inventory to that session is therefore `WRONG_SESSION` by its name and, unless another file
+takes its place, also leaves its own recording without a file (`MISSING_FILE`) and gives the recording it was filed
+under a second one (`DUPLICATE_FILE`), as in example 14. A file left in the folder of another session while its name
+and the inventory give the right session is `SPLIT_SESSION` without `--layout` (example 17) and `WRONG_SESSION` with
+`source=folder` with it (example 18). Two files exchanged between the folders of two sessions, each attributed to the
+session of its new folder, give two `WRONG_SESSION` lines: every recording still has one file, but neither of the
+two recordings is complete (the complete recordings fall from 42 to 40).
+
+Each `make_dummy_structure.py` command writes the invented `files.csv` into `example/` under the current directory
+(delete it afterwards); the first command also writes `recordings.csv` and `folds.csv` with `make_dummy.py`, which
+examples 10 and 16 use with `--recordings`. Output copied from a real run:
+
+10. Valid case, with the subjects of the valid manifest, exit code 0:
+
+```
+$ python -B make_dummy.py example && python -B make_dummy_structure.py example && python -B check_structure.py example/files.csv --recordings example/recordings.csv --shots 2
+case valid: wrote recordings.csv (84 rows) and folds.csv (49 rows)
+case valid: wrote files.csv (42 rows)
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 42, with several 0, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 42
+complete per session: 1 14/14, 2 14/14, 3 14/14
+manifest: 42 recordings with both modalities
+problems by code: none
+RESULT: OK
+```
+
+11. One file missing, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case missing-file && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2
+case missing-file: wrote files.csv (41 rows)
+MISSING_FILE subject=X03 session=2 shot=1
+SUMMARY
+files: 41 (valid rows 41; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 41, with several 0, with none 1
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 41
+complete per session: 1 14/14, 2 13/14, 3 14/14
+manifest: not given
+problems by code: MISSING_FILE 1
+RESULT: 1 problem(s)
+```
+
+12. Two different files for the same recording, the second in a subfolder (so the files of that session lie in two folders), exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case duplicate-file && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2
+case duplicate-file: wrote files.csv (43 rows)
+SPLIT_SESSION subject=X03 session=2 folders=X03/session2,X03/session2/old
+DUPLICATE_FILE subject=X03 session=2 shot=1 paths=X03/session2/X03_2_1.hdf5,X03/session2/old/X03_2_1.hdf5
+SUMMARY
+files: 43 (valid rows 43; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 41, with several 1, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 40
+complete per session: 1 14/14, 2 12/14, 3 14/14
+manifest: not given
+problems by code: SPLIT_SESSION 1, DUPLICATE_FILE 1
+RESULT: 2 problem(s)
+```
+
+13. The content of one recording copied under the name of another, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case copied-file && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2
+case copied-file: wrote files.csv (42 rows)
+DUPLICATE_CONTENT sha256=97c9436beb7a5745f5d58883e077e2b0f7206e5b9577dfaf44cca0840a73e8bd paths=X05/session1/X05_1_1.hdf5,X05/session1/X05_1_2.hdf5
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 42, with several 0, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 40
+complete per session: 1 12/14, 2 14/14, 3 14/14
+manifest: not given
+problems by code: DUPLICATE_CONTENT 1
+RESULT: 1 problem(s)
+```
+
+14. A file of session 2 filed under session 3 and attributed by the inventory to session 3, with the invented layout, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case wrong-session && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2 --layout "{subject}/session{session}"
+case wrong-session: wrote files.csv (42 rows)
+WRONG_SESSION path=X04/session3/X04_2_1.hdf5 source=name name=2 folder=3 inventory=3
+MISSING_FILE subject=X04 session=2 shot=1
+DUPLICATE_FILE subject=X04 session=3 shot=1 paths=X04/session3/X04_2_1.hdf5,X04/session3/X04_3_1.hdf5
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: --layout {subject}/session{session}
+recordings with one file 40, with several 1, with none 1
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 40
+complete per session: 1 14/14, 2 13/14, 3 13/14
+manifest: not given
+problems by code: WRONG_SESSION 1, MISSING_FILE 1, DUPLICATE_FILE 1
+RESULT: 3 problem(s)
+```
+
+15. A file without its depth stream, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case missing-stream && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2
+case missing-stream: wrote files.csv (42 rows)
+MISSING_STREAM path=X06/session3/X06_3_2.hdf5 stream=depth
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 42, with several 0, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 41
+complete per session: 1 14/14, 2 14/14, 3 13/14
+manifest: not given
+problems by code: MISSING_STREAM 1
+RESULT: 1 problem(s)
+```
+
+16. A whole session of one subject missing, compared with the valid manifest of example 10, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case missing-session && python -B check_structure.py example/files.csv --recordings example/recordings.csv --shots 2
+case missing-session: wrote files.csv (40 rows)
+MISSING_SESSION subject=X02 session=3 files_missing=2
+COUNT_MISMATCH subject=X02 complete=4 manifest=6
+SUMMARY
+files: 40 (valid rows 40; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 40, with several 0, with none 2
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 40
+complete per session: 1 14/14, 2 14/14, 3 12/14
+manifest: 42 recordings with both modalities
+problems by code: MISSING_SESSION 1, COUNT_MISMATCH 1
+RESULT: 2 problem(s)
+```
+
+17. A file left in the folder of session 3 while its name and the inventory say session 2, without `--layout`, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case wrong-folder && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2
+case wrong-folder: wrote files.csv (42 rows)
+SPLIT_SESSION subject=X04 session=2 folders=X04/session2,X04/session3
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: files of one subject and session share a folder (no --layout)
+recordings with one file 42, with several 0, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 40
+complete per session: 1 14/14, 2 12/14, 3 14/14
+manifest: not given
+problems by code: SPLIT_SESSION 1
+RESULT: 1 problem(s)
+```
+
+18. The same file, with the invented layout, exit code 1:
+
+```
+$ python -B make_dummy_structure.py example --case wrong-folder && python -B check_structure.py example/files.csv --subjects X01 X02 X03 X04 X05 X06 X07 --shots 2 --layout "{subject}/session{session}"
+case wrong-folder: wrote files.csv (42 rows)
+WRONG_SESSION path=X04/session3/X04_2_1.hdf5 source=folder name=2 folder=3 inventory=2
+SUMMARY
+files: 42 (valid rows 42; outside the expected grid 0)
+expected recordings: 42 (7 subjects x 3 sessions x 2 shots)
+folder check: --layout {subject}/session{session}
+recordings with one file 42, with several 0, with none 0
+complete recordings (one file, right name, folder and session, both streams with 300 frames, content not shared): 41
+complete per session: 1 14/14, 2 13/14, 3 14/14
+manifest: not given
+problems by code: WRONG_SESSION 1
+RESULT: 1 problem(s)
+```
+
+Problems are reported one per line, as `CODE key=value ...`, in a fixed order: `INVALID_VALUE` (line order) and
+`DUPLICATE_ROW` (path order), then the problems of each file in natural path order, then `SPLIT_SESSION` (in subject
+and session order), then the expected recordings in subject, session and shot order, then `DUPLICATE_CONTENT` (in
+the order of the first path), then `COUNT_MISMATCH` (in subject order). The time and memory the check takes grow
+with the rows of the inventory, the lines it prints and `--sessions` (the line `complete per session` has one count
+per session), not with the product of `--sessions` and `--shots`. The exit codes are those of `check_manifest.py`:
+0 no problem, 1 problems found, 2 input unusable or command line not accepted (also a value of `--sessions` or
+`--shots` that is not an integer from 1 to 1000, a value of `--frames` that is not a positive integer of at most 9
+digits, a pattern of `--layout` that cannot be used, or a subject identifier with a control or invisible format
+character).
+
+| Code | Meaning |
+|---|---|
+| `INVALID_VALUE` | As in `check_manifest.py`: empty field (except the frame counts), `session` or `shot` not a positive integer, frame count not an integer of 0 or more, `session`, `shot` or frame count with more than 9 digits (`more_than_9_digits`), `sha256` not 64 lower-case hexadecimal digits, a path that is not relative (absolute, with a drive letter or a `..` component) or names a folder rather than a file, a control or invisible format character in `path` or `subject_id` (reason `control_character`), or a row with more fields than the header; gives file, line and column. The row is left out of the other checks, so its recording may also appear as missing. |
+| `DUPLICATE_ROW` | As in `check_manifest.py`: more than one row for the same path (after the spellings above); gives the lines and `same_values=yes` if the rows are identical (the file then counts once) or `no` (all its rows are left out, because the right one cannot be chosen; the path still counts once among the files of the summary). |
+| `BAD_NAME` | The base name is not `<subject>_<session>_<shot>.hdf5`: three fields separated by `_`, the last two made of 1 to 9 digits, extension `.hdf5` in lower case. |
+| `BAD_FOLDER` | With `--layout`: the folder of the file does not fit the pattern (a session or shot in it has 1 to 9 digits); gives the folder. |
+| `WRONG_SESSION` | The session in the file name, or with `--layout` the session in its folder, differs from the session the inventory attributes the file to; gives `source=name`, `folder` or `both` and the values (`name=`, `folder=` when the pattern has `{session}` and the folder fits it, `inventory=`). |
+| `NAME_MISMATCH` | The subject or the shot in the file name differs from the recording the inventory attributes the file to; one line per field, with both values. |
+| `FOLDER_MISMATCH` | With `--layout`: the subject or the shot in the folder differs from the recording the inventory attributes the file to; one line per field, with both values. |
+| `UNKNOWN_SUBJECT` | A file is attributed to a subject that is not expected (not in `--subjects`, or with no row in the recordings CSV). |
+| `OUT_OF_RANGE` | A file is attributed to a session above `--sessions` or a shot above `--shots`; gives the field, the value and the expected range. |
+| `MISSING_STREAM` | A stream of a file is absent (frame count empty or 0); one line per stream. |
+| `STREAM_MISMATCH` | Both streams are present with different frame counts; gives both. |
+| `WRONG_FRAME_COUNT` | A stream present has a frame count other than `--frames`; one line per stream. A file with 300 colour and 299 depth frames is reported both as `STREAM_MISMATCH` and for its depth stream here. |
+| `SPLIT_SESSION` | Without `--layout`: the files attributed to one subject and session lie in more than one folder; gives the folders. None of these files is complete. |
+| `MISSING_SUBJECT` | An expected subject has no file for any of its expected recordings; gives the number of missing files, which are not listed one by one. |
+| `MISSING_SESSION` | A subject that has files has none for a whole session; gives the number of missing files, not listed one by one. |
+| `MISSING_FILE` | An expected recording has no file, in a session that has other files. |
+| `DUPLICATE_FILE` | More than one file is attributed to the same recording; gives the paths. |
+| `DUPLICATE_CONTENT` | The same checksum under more than one path; gives the checksum and the paths. |
+| `COUNT_MISMATCH` | With `--recordings`: for a subject, the number of complete recordings differs from the number of recordings of that subject in the recordings CSV with a valid row of each modality; gives both. |
+
+A recording is complete if exactly one file is attributed to it and that file has none of the problems `BAD_NAME`,
+`BAD_FOLDER`, `WRONG_SESSION`, `NAME_MISMATCH`, `FOLDER_MISMATCH`, `MISSING_STREAM`, `STREAM_MISMATCH`,
+`WRONG_FRAME_COUNT`, is not among the files of a `SPLIT_SESSION` and shares its content with no other file (with
+`DUPLICATE_CONTENT` the check cannot tell which file is the right one, so none of them counts). The summary gives
+the number of distinct paths among the valid rows, the valid rows and the files outside the expected grid; the
+expected recordings; the folder check applied; the recordings with one file, with several and with none (they add
+up to the expected ones); the complete recordings, in total and per session out of the expected ones; with
+`--recordings`, the recordings of the CSV with both modalities (otherwise `manifest: not given`); the number of
+problems per code and the `RESULT` line.
+
+### Limits of the structure check
+
+- It reads a table, not the files: the frame counts and checksums are only as right as the program that writes
+  the inventory. That program needs an HDF5 library, which is not in the standard library, and the names of the
+  datasets inside a file, which are not verified; it is not part of this version.
+- The name rule is the one read in the code of D7. If the real names have other fields, padding or extension, the
+  check reports them (`BAD_NAME`, `NAME_MISMATCH`) and the rule is amended before anything else.
+- Without `--layout` the folders are compared only with one another: a whole session moved together into another
+  folder (even the folder of another session), a session whose only file is misplaced and the same wrong layout for
+  every file give no problem. With `--layout` these are seen, but only as far as the pattern goes: a pattern without
+  `{session}` does not compare sessions, one without `{subject}` does not compare subjects, `session2` and
+  `session02` are both session 2, and the pattern itself is as right as the knowledge of the real layout.
+- With `--recordings` the expected subjects are those of the recordings CSV: a subject missing from both the CSV and
+  the inventory gives no problem, only fewer expected recordings in the summary. The protocol therefore runs the
+  check first with `--subjects` and the 17 identifiers, where the line `expected recordings` must read 255.
+- `--sessions` and `--shots` are at most 1000 and `--frames` has at most 9 digits; `session`, `shot` and the frame
+  counts of the inventory, like the session and shot fields of names and folders, have at most 9 digits.
+- Contents exchanged between two files with correct names give no problem: without reference checksums, which this
+  package does not have, they cannot be seen.
+- The comparison with the manifest is per subject only: the session labels of `recordings.csv` are free text (`s1`
+  in the example), not the session numbers of the inventory, and no correspondence between them is fixed.
+- Eye positions, the third content of each file (D3), are not checked; neither are the frame size, the depth values
+  or the registration of depth to colour (open checks in `SOURCES.md`).
+- Paths that differ only in letter case are two paths; on a file system that ignores case they could not both
+  exist, and the check does not report such pairs.
+- If `make_dummy_structure.py` is killed while writing, a hidden temporary file `.tmp-*.csv` may be left in the
+  output folder (delete it).
+- Characters that the encoding of the output cannot represent (for example in a console code page on Windows) are
+  printed as escapes such as `\u0416`; the same holds for `check_manifest.py` and `make_folds.py`.
+
+## Limits of the manifest check
 
 - The check covers the two tables only: it does not open recordings, count frames on disk or compare files.
 - Subjects are matched by identifier; the check cannot tell whether two identifiers are the same person.
-- Sessions are not required to be complete per subject; only class presence in dev and test is checked.
+- The manifest check does not require complete sessions per subject; only class presence in dev and test is
+  checked. The structure check requires them, on the inventory of the files.
 - The check does not know the documented numbers: a recording missing in both modalities or a subject missing from
   both tables shows only in the summary counts, which the protocol compares with the documented ones; a frame count
   other than the documented 300, the same in both modalities, is not reported at all.
