@@ -76,11 +76,13 @@ round-off is below 0.25 (it is many orders of magnitude smaller), so last-bit di
 cannot change it. Every maximum within a scale is taken on these integers; comparisons across scales and with the
 control use their ratio to the edge count, a correctly rounded division, so they are deterministic too. Ties are
 broken in a fixed order (first maximum in row-major order over shifts; smallest scale first). The tables were produced on macOS (arm64)
-with Python 3.11, numpy 1.26.4 and Pillow 11.3.0; the real dataset was processed only there. On a generated dataset of
-18 full-size synthetic pairs (no real data) the script was also run on Linux (aarch64, Python 3.12.3, with numpy
-1.26.4 and Pillow 11.3.0 and with numpy 2.5.5 and Pillow 13.0.0) and on Windows 11 (ARM64, Python 3.12.10, numpy
-2.5.5, Pillow 11.3.0): every table is byte-identical to the macOS one, with the default options, with
-`--skip-alignment` and with `--per-pair-table`, and the tests pass on the three systems.
+with Python 3.11, numpy 1.26.4 and Pillow 11.3.0. The real dataset was then processed again on Linux (Ubuntu 24.04,
+aarch64, Python 3.12.3), with numpy 1.26.4 and Pillow 11.3.0 and with numpy 2.5.5 and Pillow 13.0.0: in both runs the
+37 tables are byte-identical to the ones of this package. On a generated dataset of 18 full-size synthetic pairs (no
+real data) the script was also run on the same two Linux configurations and on Windows 11 (ARM64, Python 3.12.10,
+numpy 2.5.5, Pillow 11.3.0): every table is byte-identical to the macOS one, with the default options, with
+`--skip-alignment` and with `--per-pair-table`, and the tests pass on the three systems. The real dataset was not
+processed on Windows.
 
 ## Methods
 
