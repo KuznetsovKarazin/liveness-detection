@@ -1,0 +1,3 @@
+folder,distance,attack,pairs_in_stratum,band,maps_with_values_in_band,pixels_in_band,min_mm_in_band,max_mm_in_band
+3,c,b,27,7-10 m,1,149,7187,7557
+3,c,b,27,10 m or more,1,96,21866,22838
