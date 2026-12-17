@@ -1,0 +1,5 @@
+folder,person_levels,distance_levels,position_levels,background_levels,attack_levels,full_factorial_cells,observed_cells,pairs,max_pairs_per_cell
+1,a b,a b c,1a 1b 1c 2a 2b 2c 3a 3b 3c,a b,a b,216,108,108,1
+2,a b c d,a b,2b 3c,a,a b c,48,48,48,1
+3,b c d,a b c,1a 1b 1c 2a 2b 2c 3a 3b 3c,a,a b c,243,243,243,1
+all,a b c d,a b c,1a 1b 1c 2a 2b 2c 3a 3b 3c,a b,a b c,648,305,399,3

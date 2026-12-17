@@ -1,0 +1,5 @@
+folder,pairs,pairs_with_full_zero_columns,pairs_with_full_zero_rows,mean_zero_pct_left_band,mean_zero_pct_right_band,mean_zero_pct_top_band,mean_zero_pct_bottom_band,zero_runs_left_of_nearer_surface,zero_runs_right_of_nearer_surface,pct_zero_runs_left_of_nearer_surface
+1,108,0,0,3.4211,3.0159,0.3921,2.6757,54038,33110,62.0072
+2,48,0,0,1.951,0.1963,1.2019,2.9529,28498,11360,71.4988
+3,243,0,0,0.9464,0.9289,0.2772,3.5988,114256,71145,61.6264
+all,399,0,0,1.7371,1.4057,0.4195,3.2713,196792,115615,62.9922

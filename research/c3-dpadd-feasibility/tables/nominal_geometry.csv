@@ -1,0 +1,8 @@
+quantity,value,formula
+colour_focal_length_px,1396.8087,960 / tan(69 deg / 2)
+depth_to_colour_field_ratio,1.3808,tan(87 deg / 2) / tan(69 deg / 2); scale of an unregistered depth map stretched to the colour frame
+block_px_reprojected_from_1280,2.0711,1920 / 1280 * tan(87 deg / 2) / tan(69 deg / 2)
+block_px_resized_from_1280,1.5,1920 / 1280
+block_px_reprojected_from_848,3.1262,1920 / 848 * tan(87 deg / 2) / tan(69 deg / 2)
+block_px_resized_from_848,2.2642,1920 / 848
+parallax_px_at_1000mm,20.9521,colour focal length * 15 mm / 1000 mm

@@ -1,0 +1,5 @@
+distance,pairs,mean_zero_pct,median_zero_pct,min_zero_pct,max_zero_pct,pairs_with_65535,min_valid_mm,median_of_median_mm,max_p99_mm,max_valid_mm,pairs_with_values_ge_7000mm
+a,141,1.209,1.1113,0.1252,3.9138,0,396,1543,3387,4177,0
+b,141,1.2654,0.8794,0.0401,5.1071,0,379,1956,4101,6305,0
+c,117,1.7153,1.5625,0.0224,5.2811,0,348,2423,4894,22838,2
+all,399,1.3774,1.1554,0.0224,5.2811,0,348,1875,4894,22838,2
