@@ -1,0 +1,3 @@
+channel,container,width_x_height,type,files,min_alpha
+depth,npy,1920x1080,uint16,399,
+rgb,png,1920x1080,RGBA 8-bit,399,255

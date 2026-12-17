@@ -1,0 +1,5 @@
+attack,pairs,mean_zero_pct,median_zero_pct,min_zero_pct,max_zero_pct,pairs_with_65535,min_valid_mm,median_of_median_mm,max_p99_mm,max_valid_mm,pairs_with_values_ge_7000mm
+a,151,1.3573,1.0967,0.0401,5.0888,0,348,1882,4894,6305,0
+b,151,1.5476,1.3054,0.0224,5.2811,0,348,1875,4758,22838,2
+c,97,1.1438,0.9547,0.0672,3.0133,0,388,1852,4825,6305,0
+all,399,1.3774,1.1554,0.0224,5.2811,0,348,1875,4894,22838,2

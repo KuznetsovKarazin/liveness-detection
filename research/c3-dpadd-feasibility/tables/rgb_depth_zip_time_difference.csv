@@ -1,0 +1,5 @@
+folder,pairs,pairs_with_different_zip_date,pairs_with_zip_time,median_abs_difference_s,max_abs_difference_s
+1,108,0,108,2,2
+2,48,0,48,0,2
+3,243,0,243,2,4
+all,399,0,399,2,4

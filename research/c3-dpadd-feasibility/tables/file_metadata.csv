@@ -1,0 +1,9 @@
+channel,item,value,files
+depth,npy_format_version,1.0,399
+depth,npy_fortran_order,False,399
+rgb,png_chunk_type,IDAT,399
+rgb,png_chunk_type,IEND,399
+rgb,png_chunk_type,IHDR,399
+rgb,png_chunk_type,pHYs,399
+rgb,png_chunk_type,tEXt,399
+rgb,png_text_keyword,"Software=Matplotlib version3.3.4, https://matplotlib.org/",399

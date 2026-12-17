@@ -1,0 +1,10 @@
+folder,distance,pairs,pairs_side_column,side_column_labelled_nearer_than_mirrored,labelled_sector_nearest_of_nine
+1,a,36,24,24,12
+1,b,36,24,24,12
+1,c,36,24,24,12
+2,a,24,12,12,12
+2,b,24,12,12,13
+3,a,81,54,54,43
+3,b,81,54,54,32
+3,c,81,54,54,27
+all,all,399,258,258,163
