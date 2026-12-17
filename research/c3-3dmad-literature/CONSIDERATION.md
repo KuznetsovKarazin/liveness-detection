@@ -1,7 +1,7 @@
 # Personal consideration
 
 Among the works I read in full, none compares RGB, measured depth and fusion on 3DMAD under one protocol: those with
-grey level and depth have no fusion (W1, W2), the one with fusion does not report depth alone (W3). The first
+grey level and depth have no fusion (W1, W2), those with fusion do not report depth alone (W3, W8). The first
 possible contribution is therefore the complete comparison of the three modalities under one protocol, unless W5–W7,
 which claim fusion in their abstracts and whose full texts I have not read, already provide it.
 

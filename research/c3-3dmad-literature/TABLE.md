@@ -1,13 +1,14 @@
 # 3DMAD: works comparing RGB, depth and their fusion
 
-Literature summary for the 3DMAD part of the study, 16 December 2026. No data opened, nothing trained. Every number
-and quotation has a note letter, (a)–(h), pointing to its source in `NOTES.md` (section or table, page of the PDF);
-references in `REFERENCES.md`. W1–W4 were read in full, W5–W7 only as abstracts; "not read" marks information
-behind a paywall. A personal consideration on the possible original contribution is in `CONSIDERATION.md`.
+Literature summary for the 3DMAD part of the study, 16 December 2026; row W8 added on 17 December 2026 at the
+supervisor's request. No data opened, nothing trained. Every number and quotation has a note letter, (a)–(i),
+pointing to its source in `NOTES.md` (section or table, page of the PDF); references in `REFERENCES.md`. W1–W4 and W8
+were read in full, W5–W7 only as abstracts; "not read" marks information behind a paywall. A personal consideration
+on the possible original contribution is in `CONSIDERATION.md`.
 
 Abbreviations: HTER = half total error rate; EER = equal error rate; FFR/FLR = false fake / false living rate (bona
 fide rejected / attacks accepted); TDR/FDR = true / false discovery rate (W3); LOO = leave one out; dev = development
-set.
+set; BSIF = binarized statistical image features; SVM = support vector machine.
 
 ## Table
 
@@ -20,6 +21,7 @@ set.
 | W5 | Sun, Huang and Liu, ICPR 2018 | RGB and Kinect-type depth, correlation and fusion (abstract) (e) | intra- and cross-dataset with own data and 3DMAD (abstract) | not read | not read | not read | not read | none found | not assessable |
 | W6 | Teng et al., CCBR 2024 | RGB and depth scores, quality-weighted fusion (abstract) (e) | not read | not read | not read | not read | not read | none found | not assessable |
 | W7 | Chen et al., FG 2020 | RGB and geometry "delivered by depth sensors or reconstructed from RGB images"; which one on 3DMAD not stated (e) | not read | not read | not read | not read | not read | none found | not assessable |
+| W8 | Raghavendra and Busch, ICIP 2014 | colour ("RGB Image" in Figure 2) and Kinect depth: periocular spectrogram and global BSIF on both, nose-region area on colour only; four linear SVMs, weighted score fusion; no colour-only or depth-only result (i) | 5/5/7 subjects (train/dev/test), partition repeated 10 times, results averaged; how subjects are drawn, and which sessions and frames are used for detection, not stated (i) | stated ("independent (non-overlapping)" groups); subjects not listed, not verifiable | EER on dev ("EERd"), HTER on test; fusion weights set on dev | HTER (FFR and FLR defined, not reported); no spread over the 10 runs | fused system only: HTER 0.03%; the authors' reimplementations of LBP-SVM 8.14% and of W1's LBP-LDA 9.16% on their protocol (i) | no code, no subject lists, no seed; BSIF filter size, SVM settings and fusion weights not given (i) | no: 10 unlisted splits, unit (frame or video) not stated |
 
 Reference point, not a row: two recent works read in full use only the RGB stream of 3DMAD, although the dataset
 also has depth; the survey by Jia, Guo and Xu makes the same observation for the methods it lists (f).
@@ -33,12 +35,14 @@ also has depth; the survey by Jia, Guo and Xu makes the same observation for the
 - The official access package `bob.db.maskattack` fixes one public split: subjects 1–7 for training, 8–12 dev, 13–17
   test; sessions 1–2 bona fide and session 3 mask (h). Its sizes and session roles match the protocol defined in W1
   (§5.1), which W1 uses for its verification experiment but not for its anti-spoofing results (1000 random splits);
-  W1 does not list the subjects, and no work read in full reports anti-spoofing results on this fixed split (a).
+  W1 does not list the subjects, and no work read in full reports anti-spoofing results on this fixed split (a); W8
+  uses 5/5/7 subjects repeated 10 times (i).
 - Among the works read in full, none gives colour, depth and fusion on 3DMAD under one protocol: W1 and W2 lack
-  fusion, W3 lacks depth alone, W4 has depth noise only. W5–W7 claim fusion in their abstracts.
+  fusion, W3 lacks depth alone, W4 has depth noise only, W8 reports only the fused result. W5–W7 claim fusion in
+  their abstracts.
 - No work read in full publishes its fold lists (none were found for W5–W7); only W2's can be derived. The
   leave-one-out protocols differ (W2: first 8 / last 8; (f): 8/8 and 10/6 random over 20 rounds; W3: unspecified),
-  so rows are not comparable. No code was found for W3–W7.
+  and W8 uses its own 5/5/7 split repeated 10 times, so rows are not comparable. No code was found for W3–W8.
 
 ## What remains open
 
@@ -50,7 +54,8 @@ also has depth; the survey by Jia, Guo and Xu makes the same observation for the
   generalization problem", especially for depth (b). W2 accumulates and smooths depth over 30 frames (at least for
   verification); W1 crops and normalizes each frame, with no accumulation described (a). In W4 the temporal variance
   of depth alone separates masks from faces on 3 held-out subjects (95.11% per noise image), "most likely" through
-  material and reflectivity (d). No work read in full separates facial shape from sensor and material effects.
+  material and reflectivity (d). W8 fuses colour and depth but reports no result for depth alone (i). No work read
+  in full separates facial shape from sensor and material effects.
 - Confounds that none of the works read in full controls: all attacks are worn by a single operator, attacks come
   from a different session than bona fide recordings, one mask supplier and material, one sensor, controlled
   conditions (a).
@@ -61,10 +66,10 @@ also has depth; the survey by Jia, Guo and Xu makes the same observation for the
 
 ## Identified, full text not read
 
-The survey of Jia, Guo and Xu lists three more works on 3DMAD as using 2D and 2.5D images. Their full texts are
-closed and their abstracts do not mention depth, so they are not rows. Figures as reported by the survey, not
-verified at the source (g):
+The survey of Jia, Guo and Xu lists three more works on 3DMAD as using 2D and 2.5D images. One of them, Raghavendra
+and Busch, ICIP 2014, has since been read in full and is row W8. The full texts of the other two are closed and their
+abstracts do not mention depth, so they are not rows. Figures as reported by the survey, not verified at the source
+(g):
 
-- Raghavendra and Busch, ICIP 2014 (DOI 10.1109/ICIP.2014.7025064): HTER 0.03%, random partition.
 - Raghavendra and Busch, FUSION 2014 (IEEE Xplore 6916069): ACER 4.78%, protocol not given.
 - Naveen, Fathima and Moni, ComNet 2016 (DOI 10.1109/CSN.2016.7823994): HTER 7.65%, random partition.

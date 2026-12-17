@@ -39,14 +39,18 @@ numbers in `NOTES.md` refer to it); "metadata" means only the bibliographic reco
   Texture and Shape Clues", 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG), 2020,
   pp. 314–321. DOI 10.1109/FG47880.2020.00019. Metadata: https://ieeexplore.ieee.org/document/9320244 (authors and
   abstract, read 16 December 2026; closed access) and the OpenAlex record (pages).
+- **W8.** R. Raghavendra and C. Busch, "Novel Presentation Attack Detection Algorithm for Face Recognition System:
+  Application to 3D Face Mask Attack", 2014 IEEE International Conference on Image Processing (ICIP), pp. 323–327.
+  DOI 10.1109/ICIP.2014.7025064 (Crossref; the DOI is not printed in the PDF). Metadata:
+  https://ieeexplore.ieee.org/document/7025064 and Crossref (checked 16 December 2026). Read on 17 December 2026:
+  conference proceedings copy, PDF of five pages; title, authors (Norwegian Biometric Laboratory, Gjøvik University
+  College), printed pages 323–327, footer "ICIP 2014" and ISBN 978-1-4799-5751-4 as printed in it. Page numbers in
+  `NOTES.md` are those of the PDF (p. 1 = printed p. 323).
 
 ## Identified, full text not read
 
 Access checked on 16 December 2026 on IEEE Xplore (full text behind sign-in) and in OpenAlex (status "closed").
 
-- R. Raghavendra and C. Busch, "Novel presentation attack detection algorithm for face recognition system:
-  Application to 3D face mask attack", 2014 IEEE International Conference on Image Processing (ICIP), pp. 323–327.
-  DOI 10.1109/ICIP.2014.7025064. Metadata: https://ieeexplore.ieee.org/document/7025064 and Crossref.
 - R. Raghavendra and C. Busch, "Robust 2D/3D face mask presentation attack detection scheme by exploring multiple
   features and comparison score level fusion", 17th International Conference on Information Fusion (FUSION), 2014,
   pp. 1–7 (pages: OpenAlex record). No DOI found in Crossref, OpenAlex or on the publisher page. Metadata:

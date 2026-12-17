@@ -131,7 +131,7 @@ Publisher PDF (open access), §5 "Distinguishing Real from Fake Faces Using Sens
   (the type of threshold is not stated). Table 2 (p. 9, intra-3DMAD), their method: HTER 0.33 ± 0.56% (test,
   threshold from development data), EER 0.11% (development set), AUC 100.00%. Table 3 (p. 10): HTER 2.13 ± 2.14%
   (HKBU-MARs V1+ → 3DMAD). Table 4 (p. 10): HTER 1.04% (HiFiMask → 3DMAD). Section 2.1.2 (p. 3) describes its
-  reference [39], Raghavendra and Busch, ICIP 2014.
+  reference [39], Raghavendra and Busch, ICIP 2014 (now W8, see (i)).
 - Jia et al. (TCSVT), PDF of arXiv 2005.06514 v3 (13 December 2020). Inputs in RGB and YCbCr colour spaces (§IV,
   p. 5). §V-A (p. 6): "20 rounds of LOOCV with each round randomly selecting 10 subjects for training and 6 for
   validation". Table VIII (p. 10): APCER, BPCER and ACER 0.00 ± 0.0 for MC FBC-VGG-16 and MC FBC-ResNet-50.
@@ -141,13 +141,15 @@ Publisher PDF (open access), §5 "Distinguishing Real from Fake Faces Using Sens
 ## (g) Identified works, as reported by the survey
 
 Jia, Guo and Xu, Pattern Recognition 98 (2020) 107032, PDF. These values are second-hand and were not verified at
-the source.
+the source, except those of ICIP 2014, later checked against the full text (i).
 
 - Raghavendra and Busch, ICIP 2014 (survey reference [30], p. 12): text, p. 5, features "extracted from both 2D color
   and depth images on 3DMAD", HTER 0.03% with linear SVM; the publisher abstract itself reports "HTER = 0.03%" on
   3DMAD; Jiang et al. (Section 2.1.2, p. 3, their reference [39]) also describe it as using depth maps; Table 3 (p. 5): "Local features + global BSIF on 2D and
   2.5D images", "HTER = 0.03% (SVM)"; Table 11 (p. 10): images "2D+2.5D", protocol "RP" (random partition), HTER
-  0.03.
+  0.03. This work was later read in full and is row W8 (see (i)); the full text agrees on depth, linear SVM and HTER
+  0.03%, while "random partition" is the survey's wording: the paper says the partition is repeated 10 times, without
+  saying how the subjects are drawn.
 - Raghavendra and Busch, FUSION 2014 (survey reference [31], p. 12): Table 3 (p. 5): "Local and global LBP + BSIF on
   2D and 2.5D images", 3DMAD, "ACER = 4.78% (SVM)"; not in Table 11; protocol not given.
 - Naveen, Fathima and Moni, ComNet 2016 (survey reference [33], p. 12): Table 3 (p. 5): "Local and global LBP + BSIF
@@ -155,6 +157,7 @@ the source.
 - The abstracts on the publisher pages (IEEE Xplore, read 16 December 2026) of the three works do not mention depth,
   Kinect or 2.5D; the FUSION 2014 abstract speaks of 2D and 3D masks (attack types), not of depth data.
 - Full texts: closed access for all three (IEEE Xplore sign-in; OpenAlex status "closed"), checked 16 December 2026.
+  The ICIP 2014 full text was later obtained as a conference proceedings copy (see (i)).
 
 ## (h) Official split: `bob.db.maskattack`
 
@@ -164,3 +167,60 @@ Package page https://pypi.org/project/bob.db.maskattack/ (version 0.0.5, release
 "verification" and "classification"; in "classification" each group takes sessions [1, 2] for the bona fide purposes
 ("trainReal", "classifyReal") and session [3] for the mask purposes ("trainMask", "classifyMask"). The session roles
 are inferred from these purpose names; the code does not label the sessions.
+
+## (i) W8. Raghavendra and Busch, ICIP 2014
+
+Conference proceedings copy, PDF of five pages (printed pages 323–327; PDF p. 1 = printed p. 323). Added at the
+supervisor's request on 17 December 2026.
+
+- Data, §3 (p. 3): 3DMAD as in W1 (17 subjects, Kinect, masks from one supplier, three sessions, 5 videos per subject
+  and session, "255 color and depth videos with 300 frames each").
+- Modalities, Figure 2 (p. 2): the Kinect capture feeds an "RGB Image" branch and a "Depth Image" branch, each with
+  local and global features and one SVM per feature type. Whether the colour image is converted to grey level before
+  feature extraction is not stated (§2.1.1 and §2.1.2 speak of the "2D image").
+- Local features, §2.1.1 (p. 2): periocular region found with a Haar cascade detector; spectrogram by STFT of the
+  region turned into a vector (Hamming window, "25msec" with 50% overlap; the meaning of a time duration on an image
+  vector is not explained); ratio of low- to high-frequency power, computed on the 2D image and on the depth image;
+  nose region found with a Haar cascade, its area used as a feature on the 2D image only ("only from the 2D image").
+- Global features, §2.1.2 (pp. 2–3): BSIF histograms with open-source filters, on the 2D image and on the depth image.
+  Filter size and number of bits are not given.
+- Fusion, §2.1.3 (p. 3): four linear SVMs (2D local, depth local, 2D global, depth global), combined by a weighted sum
+  (Equation 6); weights from the individual performance of each classifier "on the development database". The
+  weight values and the SVM settings are not given.
+- Protocol, §3.1 (p. 3): three "independent (non-overlapping)" groups: 5 subjects for training (SVMs only), 5 for
+  development (parameters such as fusion weights), 7 for testing ("solely used to report the performance"); "We
+  repeat this data partition for 10 times" and average over the runs. How the subjects are assigned in each
+  repetition (random or not, seed) is not stated; no subject lists. For the vulnerability of the face recognition
+  baseline, dev and test are split into reference (session 1) and probes (session 2 bona fide, session 3 mask); which
+  sessions and frames are used to train and score the detector is not stated. The sizes 5/5/7 differ from the 7/5/5
+  of W1 (a), which W8 cites for the dataset. §3.2 (p. 3) adds that the results are presented "assuming the
+  verification protocol", without saying which protocol this is; these sizes differ from those of the
+  fixed split of `bob.db.maskattack` (7/5/5), which also has a protocol named "verification" (h).
+- Metrics and threshold, §3.2 (pp. 3–4): FFR (bona fide classified as mask; NPCER in the ISO/IEC working draft
+  30107-3:2014 cited by the authors) and FLR (mask classified as bona fide; APCER); HTER = (FFR + FLR)/2 on the test
+  set at the dev EER threshold ("EERd"). For the detector, only HTER is reported numerically; no spread over the 10
+  runs.
+- Results, Table 1 (p. 4), HTER (%): "Proposed scheme" 0.03; LBP-SVM (their reference [4]) 8.14; LBP-LDA (W1's method)
+  9.16, both marked as reimplemented in Matlab and computed on the authors' protocol. Abstract (p. 1) and conclusion
+  (p. 4) repeat 0.03%. No result is given for colour alone, depth alone or a single feature type, so the paper does
+  not show what depth adds. The paper does not say on which image (colour, depth or both) the two reimplementations
+  are run. The 9.16% for W1's method is far from W1's own figures (0.95% grey level and 1.27% depth, (a)); the paper
+  does not discuss this.
+- Vulnerability, §3.2 (p. 4): at the dev threshold the baseline face recognition system accepts "84.12%" of mask
+  attacks in the test set (Figure 5); Figure 6 shows verification curves with and without the detector.
+- Unit of evaluation: features are computed per "face image"; whether errors are counted per frame or per video,
+  and how many frames per video are used, is not stated. Derived: with 7 test subjects there are 35 mask videos
+  and at most 70 bona fide videos per run, so one misclassified video in a single run, averaged over 10 runs, would
+  already give an HTER of at least about 0.07%; a mean of 0.03% therefore suggests counting on frames or on some
+  other unit finer than the video, if the runs are averaged with equal weight.
+- Code and data: no code address, no subject lists, no seed; the paper points to a video for "additional
+  comprehensive results" (p. 4), which was not viewed.
+- Internal inconsistencies, not resolved: §2.1.3 (p. 3) says the "comparison scores" are combined, while the sentence
+  introducing Equation 6 speaks of combining the "decision" of the four classifiers; the legend of Figure 6 (p. 4)
+  lists three curves, but the dashed curve of the baseline with the detector lies on the baseline curve, so only two
+  curves can be told apart; the caption of Figure 6 mentions "different FFR" while its axes are FAR and FRR of the
+  verification system; one sentence (p. 4) says the detector should reduce the spoof false acceptance rate "to make
+  the overall system vulnerable to the attacks"; the abstract (p. 1) describes one linear
+  SVM per feature type (local, global), while §2.1.3 (p. 3) uses four, one per feature type and image.
+- Not stated: frames used per video, face detection and cropping of the whole face, image size, normalisation of depth,
+  BSIF parameters, SVM cost, fusion weights, subject assignment per run.
