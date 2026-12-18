@@ -27,11 +27,13 @@ could learn acquisition conditions, not faces.
 
 Depth only, one value per pair, aggregated per type × distance (27 pairs per cell†).
 
-- **Region.** The 3×3 sector named by the position label (640×360 px†); the depth data confirm its column, not its
+- **Region.** (Replaced by `PROTOCOL_ADDENDUM.md`, point 1.)
+  The 3×3 sector named by the position label (640×360 px†); the depth data confirm its column, not its
   row. Foreground: valid pixels within N mm of the sector's 10th depth percentile, i.e. the nearest object (possibly
   neck, hands or the sheet); two more values of N fixed in advance. The sector is not the nearest in 38, 49, 54 of
   81 pairs at 1, 1.5, 2 m (†, from [`labelled_sector_vs_other_sectors.csv`]): the subject often extends beyond it.
-- **M1, plane residual.** Least-squares plane on the foreground; root-mean-square and interquartile range (mm).
+- **M1, plane residual.** (Replaced by `PROTOCOL_ADDENDUM.md`, point 3.)
+  Least-squares plane on the foreground; root-mean-square and interquartile range (mm).
 - **M2, fine and coarse scale.** After removing the plane: *fine* = mean absolute difference between valid samples
   2 px apart (median only if not stuck at 0–1 mm on synthetic tests); *coarse* = interquartile range of the
   residual smoothed over a fixed physical window, scaled with the measured foreground depth (focal length 1,396.8 px
@@ -44,6 +46,8 @@ Depth only, one value per pair, aggregated per type × distance (27 pairs per ce
 Aggregates: median and interquartile range per cell; matched differences within the 81 sets† (one pair per type,
 same label, distance and position); direction per label. Rules fixed on synthetic maps first; one run; aggregate
 tables only.
+
+**Addendum:** `PROTOCOL_ADDENDUM.md` replaces the *Region* and *M1* items and fixes the minimum number of samples.
 
 ## 5. Controls
 

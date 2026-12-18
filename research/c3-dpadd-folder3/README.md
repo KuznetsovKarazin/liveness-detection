@@ -3,7 +3,8 @@
 Short descriptive analysis of folder 3 of the Depth Presentation Attack Detection Dataset (DPADD), requested by the
 supervisor: share of missing depth values as a function of nominal distance and presentation type. It uses only
 aggregate tables already produced by the feasibility package `c3-dpadd-feasibility`; no image, depth map or other
-dataset file is read, and no model is trained. Results: `REPORT.md`; protocol: `PROTOCOL.md`.
+dataset file is read, and no model is trained. Results: `REPORT.md`; protocol: `PROTOCOL.md`, with the addendum
+`PROTOCOL_ADDENDUM.md` (face region, minimum number of samples, M1), whose examples use only synthetic depth maps.
 
 ## Files
 
@@ -11,10 +12,17 @@ dataset file is read, and no model is trained. Results: `REPORT.md`; protocol: `
 |---|---|
 | `REPORT.md` | Descriptive report on folder 3 (missing depth by distance and presentation type; other tables; limits) |
 | `PROTOCOL.md` | Proposal of an experimental protocol for folder 3, with controls to separate geometric from sensor effects (no results) |
+| `PROTOCOL_ADDENDUM.md` | Addendum to the protocol: face region and exclusions, minimum number of valid samples, definition of M1 and comparison of block spacings (synthetic examples only) |
 | `plot_missing_depth.py` | Checks the input tables, writes the derived table and the figure |
 | `test_plot_missing_depth.py` | Unit tests on synthetic tables created in a temporary folder |
+| `synthetic_region_m1.py` | Builds synthetic depth maps, applies the rules of the addendum, writes the seven `tables/synthetic_*.csv` |
+| `test_synthetic_region_m1.py` | Unit tests of the addendum's rules, with hand-computed and closed-form values; regenerates the seven tables and compares them with the shipped ones; three tests compare the script's constants with the feasibility tables when that package is in the parent folder |
 | `input_tables/*.csv` | Byte-identical copies of the 7 feasibility-package tables used here (copied so that this package is self-contained) |
 | `tables/missing_depth_folder3_by_distance_attack.csv` | Derived table: 9 rows (3 distances × 3 presentation types) of folder 3 |
+| `tables/synthetic_region_scenes.csv`, `tables/synthetic_region_summary.csv` | Point 1: one row per synthetic scene (81 localisation scenes, 8 exclusion scenes × 3 distances); summary per band, distance and presentation type |
+| `tables/synthetic_window_samples.csv`, `tables/synthetic_threshold_precision.csv` | Point 2: samples in a complete face window by distance and spacing; precision of M1 against the number of samples (formula and simulation) |
+| `tables/synthetic_window_shift.csv` | Point 1: M1 of the synthetic face with the window moved 0–40 mm down |
+| `tables/synthetic_plane_fit.csv`, `tables/synthetic_m1_spacing.csv` | Point 3: plane fitted in 1/Z or in Z, and on all pixels; M1 for 2, 3 and 4 px blocks, decimation and averaging |
 | `figures/missing_depth_folder3.png` | Figure: zero-valued depth pixels (% of frame) vs nominal distance, one series per presentation type |
 | `SHA256SUMS` | SHA-256 of the files of this package |
 
@@ -43,6 +51,19 @@ Tried with:
 - On Linux and Windows the regenerated figure has the same pixels as the shipped one (1280×880) but different file
   bytes. Other Python or matplotlib versions have not been tried.
 
+`synthetic_region_m1.py` and its tests need only numpy and the standard library (no matplotlib, no SciPy); the script
+reads no file and writes only `tables/synthetic_*.csv`. The addendum also cites feasibility-package tables that are
+not copied here (`nominal_geometry.csv`, `depth_value_change_spacing.csv`, `labelled_sector_vs_other_sectors.csv`,
+`alignment_summary.csv`, `upsampling_signature_by_folder.csv`): `input_tables/` holds exactly the tables whose SHA-256
+`plot_missing_depth.py` checks. Tried with:
+
+- macOS (arm64): Python 3.11.16, numpy 1.26.4; tests pass, tables as shipped; the script runs in about 10 s.
+- Linux (Ubuntu 24.04, aarch64): Python 3.12.3 with numpy 1.26.4 and with numpy 2.5.5; tests pass, the seven tables
+  byte-identical to the shipped ones.
+- Windows 11 (ARM64): Python 3.12.10, numpy 2.5.5; tests pass (three skipped: the two on POSIX permission bits and the
+  one with a symbolic link), the seven tables byte-identical to the shipped ones.
+- Not tried on x86-64.
+
 ## Commands
 
 From this folder:
@@ -50,6 +71,8 @@ From this folder:
 ```
 python -B plot_missing_depth.py
 python -B test_plot_missing_depth.py -v
+python -B synthetic_region_m1.py
+python -B test_synthetic_region_m1.py -v
 sha256sum -c SHA256SUMS        # on macOS: shasum -a 256 -c SHA256SUMS
 ```
 
@@ -68,6 +91,19 @@ more fields than the header, a number of folder-3 rows other than 9, unknown or 
 percentages outside 0–100, mean or median outside the minimum–maximum range, pairs not a positive integer); 4 SHA-256
 mismatch. Errors are printed on stderr.
 
+`synthetic_region_m1.py` builds the synthetic depth maps with a fixed seed, applies the rules of
+`PROTOCOL_ADDENDUM.md` and writes the seven tables in `tables/` next to the script; option `--out-dir DIR` (an existing
+folder; `tables/` is created inside it). Expected output: `tables: 7; wrote tables/synthetic_region_scenes.csv, ...`
+(the seven names), exit code 0. Exit codes: 0 success; 1 unexpected error; 2 invalid arguments, output folder missing,
+`tables/` not writable, or an output table that exists but is not a writable regular file (all checked before any
+computation); 3 a value within 1e-5 of a rounding boundary of its last printed digit (the table would not be
+portable). Tables are written only after all values are computed, each to a temporary file in `tables/` with the
+permissions of a new file, and renamed at the end; if writing a table fails, the temporary files are removed and the
+old tables stay. The tests print `Ran 66 tests` and `OK` (about 10 s: one test runs the whole script). Some tests are
+skipped, and `OK (skipped=N)` is printed: the three tests on the feasibility tables if `c3-dpadd-feasibility` is not in
+the parent folder; on Windows, the two tests on POSIX permission bits, and the test with a symbolic link if symbolic
+links are not permitted; when run as root, the two tests on read-only files.
+
 ## Figure
 
 Mean: open marker joined by a line; minimum–maximum range: vertical bar; median: cross drawn just right of the mean,
@@ -82,3 +118,10 @@ the matplotlib version. The figure is drawn with matplotlib's default style, so 
 change it, at a fixed size (6.4 × 4.4 in) and resolution (200 dpi, 1280 × 880 px) and without a software tag;
 regenerated with another matplotlib version or other fonts, it may differ in its bytes (and in small rendering
 details) while showing the same values.
+
+The synthetic tables are meant to be byte-identical across platforms and numpy versions: random numbers come from the
+raw 64-bit stream of numpy's PCG64 generator (fixed seed), turned into uniform values by integer shifts; normal noise
+is the sum of 12 uniform values minus 6 (an approximation with excess kurtosis −0.1); the maps use only arithmetic
+and square roots; planes are fitted with closed-form normal equations (no LAPACK). Values are written with fixed
+decimals, and the script stops (exit code 3) rather than print a value within 1e-5 of a half unit of its last digit,
+where a difference in the last bits between platforms could change the printed digit.
