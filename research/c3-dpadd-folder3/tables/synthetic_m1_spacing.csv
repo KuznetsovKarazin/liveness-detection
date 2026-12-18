@@ -1,0 +1,49 @@
+distance_m,z_mm,surface,noise_sd_mm,configuration,samples_per_phase_median,m1_median_mm,m1_p2_5_mm,m1_p97_5_mm,ratio_to_2px_native
+1,948,sheet,1.797,"2 px native, stride 2",4336.5,1.819,1.789,1.858,1.000
+1,948,sheet,1.797,"3 px native, stride 3",1911.0,1.820,1.766,1.874,1.000
+1,948,sheet,1.797,"4 px native, stride 4",1076.5,1.819,1.742,1.897,1.000
+1,948,sheet,1.797,"2 px decimated to 3 px density, stride 3",1911.0,1.827,1.779,1.868,1.004
+1,948,sheet,1.797,"2 px decimated to 4 px density, stride 4",1076.5,1.822,1.783,1.863,1.001
+1,948,sheet,1.797,"4 px as mean of 2x2 samples of 2 px, stride 4",1076.5,0.941,0.906,0.974,0.517
+1,948,sheet,1.797,"2 px, all pixels (n_eff = pixels / 4)",4336.5,1.823,1.785,1.859,1.002
+1,948,sheet,1.797,"4 px, all pixels (n_eff = pixels / 16)",1084.1,1.832,1.771,1.908,1.007
+1,948,face,1.797,"2 px native, stride 2",4336.5,4.939,4.888,4.990,1.000
+1,948,face,1.797,"3 px native, stride 3",1911.0,4.909,4.825,4.989,0.994
+1,948,face,1.797,"4 px native, stride 4",1076.5,4.919,4.807,5.029,0.996
+1,948,face,1.797,"2 px decimated to 3 px density, stride 3",1911.0,4.926,4.875,4.986,0.997
+1,948,face,1.797,"2 px decimated to 4 px density, stride 4",1076.5,4.939,4.876,5.001,1.000
+1,948,face,1.797,"4 px as mean of 2x2 samples of 2 px, stride 4",1076.5,4.655,4.596,4.712,0.943
+1,948,face,1.797,"2 px, all pixels (n_eff = pixels / 4)",4336.5,4.936,4.888,4.990,0.999
+1,948,face,1.797,"4 px, all pixels (n_eff = pixels / 16)",1084.1,4.952,4.847,5.042,1.003
+1.5,1338,sheet,3.580,"2 px native, stride 2",2184.0,3.592,3.487,3.693,1.000
+1.5,1338,sheet,3.580,"3 px native, stride 3",980.0,3.590,3.419,3.728,0.999
+1.5,1338,sheet,3.580,"4 px native, stride 4",546.0,3.585,3.380,3.787,0.998
+1.5,1338,sheet,3.580,"2 px decimated to 3 px density, stride 3",980.0,3.596,3.495,3.740,1.001
+1.5,1338,sheet,3.580,"2 px decimated to 4 px density, stride 4",546.0,3.586,3.481,3.699,0.998
+1.5,1338,sheet,3.580,"4 px as mean of 2x2 samples of 2 px, stride 4",546.0,1.799,1.707,1.938,0.501
+1.5,1338,sheet,3.580,"2 px, all pixels (n_eff = pixels / 4)",2184.0,3.597,3.487,3.717,1.001
+1.5,1338,sheet,3.580,"4 px, all pixels (n_eff = pixels / 16)",546.0,3.604,3.423,3.831,1.003
+1.5,1338,face,3.580,"2 px native, stride 2",2184.0,5.864,5.700,6.005,1.000
+1.5,1338,face,3.580,"3 px native, stride 3",980.0,5.873,5.644,6.073,1.002
+1.5,1338,face,3.580,"4 px native, stride 4",546.0,5.872,5.577,6.123,1.001
+1.5,1338,face,3.580,"2 px decimated to 3 px density, stride 3",980.0,5.856,5.726,5.995,0.999
+1.5,1338,face,3.580,"2 px decimated to 4 px density, stride 4",546.0,5.846,5.709,6.008,0.997
+1.5,1338,face,3.580,"4 px as mean of 2x2 samples of 2 px, stride 4",546.0,4.949,4.821,5.093,0.844
+1.5,1338,face,3.580,"2 px, all pixels (n_eff = pixels / 4)",2184.0,5.838,5.733,5.989,0.995
+1.5,1338,face,3.580,"4 px, all pixels (n_eff = pixels / 16)",546.0,5.861,5.631,6.187,1.000
+2,1787,sheet,6.387,"2 px native, stride 2",1228.5,6.395,6.150,6.593,1.000
+2,1787,sheet,6.387,"3 px native, stride 3",546.0,6.401,6.032,6.764,1.001
+2,1787,sheet,6.387,"4 px native, stride 4",304.0,6.407,5.937,6.929,1.002
+2,1787,sheet,6.387,"2 px decimated to 3 px density, stride 3",546.0,6.409,6.176,6.613,1.002
+2,1787,sheet,6.387,"2 px decimated to 4 px density, stride 4",304.0,6.392,6.167,6.672,1.000
+2,1787,sheet,6.387,"4 px as mean of 2x2 samples of 2 px, stride 4",304.0,3.196,2.925,3.481,0.500
+2,1787,sheet,6.387,"2 px, all pixels (n_eff = pixels / 4)",1228.5,6.389,6.158,6.641,0.999
+2,1787,sheet,6.387,"4 px, all pixels (n_eff = pixels / 16)",307.1,6.400,5.982,6.842,1.001
+2,1787,face,6.387,"2 px native, stride 2",1228.5,7.867,7.608,8.189,1.000
+2,1787,face,6.387,"3 px native, stride 3",546.0,7.913,7.469,8.380,1.006
+2,1787,face,6.387,"4 px native, stride 4",304.0,7.909,7.380,8.522,1.005
+2,1787,face,6.387,"2 px decimated to 3 px density, stride 3",546.0,7.914,7.657,8.167,1.006
+2,1787,face,6.387,"2 px decimated to 4 px density, stride 4",304.0,7.896,7.549,8.194,1.004
+2,1787,face,6.387,"4 px as mean of 2x2 samples of 2 px, stride 4",304.0,5.575,5.302,5.964,0.709
+2,1787,face,6.387,"2 px, all pixels (n_eff = pixels / 4)",1228.5,7.914,7.638,8.224,1.006
+2,1787,face,6.387,"4 px, all pixels (n_eff = pixels / 16)",307.1,7.893,7.312,8.520,1.003

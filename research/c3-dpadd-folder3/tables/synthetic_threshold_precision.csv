@@ -1,0 +1,5 @@
+samples,noise,replicates,formula_halfwidth_pct,m1_over_sigma_p2_5,m1_over_sigma_p50,m1_over_sigma_p97_5,empirical_halfwidth_pct,equivalent_independent_samples
+200,independent,4000,9.87,0.9006,0.9975,1.0952,9.73,206
+400,independent,4000,6.96,0.9286,0.9991,1.0690,7.02,393
+800,independent,4000,4.91,0.9526,1.0010,1.0505,4.90,805
+400,correlated (2x2 moving average),4000,6.96,0.8906,0.9872,1.0926,10.10,191
