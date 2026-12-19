@@ -15,6 +15,8 @@ import stat
 import sys
 import tempfile
 import unittest
+import warnings
+from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
@@ -75,7 +77,7 @@ class FullRunTests(unittest.TestCase):
     def test_run_succeeds_and_reports(self):
         self.assertEqual(self.code, 0, self.stderr)
         self.assertEqual(self.stderr, "")
-        self.assertIn("tables: 7;", self.stdout)
+        self.assertIn("tables: 8;", self.stdout)
         self.assertEqual(sorted(p.name for p in (self.out / "tables").iterdir()), sorted(srm.TABLE_NAMES))
         for name in srm.TABLE_NAMES:
             raw = (self.out / "tables" / name).read_bytes()
@@ -96,6 +98,7 @@ class FullRunTests(unittest.TestCase):
             "synthetic_plane_fit.csv": 3 * 4,
             "synthetic_window_shift.csv": 3 * 4,
             "synthetic_m1_spacing.csv": 3 * 2 * 8,              # distances x surfaces x configurations
+            "synthetic_degenerate_phases.csv": 3 + 2 + 3 + 7 * 2 * 2,   # regression, edge, strip, thin phases
         }
         for name, count in expected_rows.items():
             header, rows = read_table(self.out, name)
@@ -249,6 +252,37 @@ class FullRunTests(unittest.TestCase):
                 if key[0] == band:
                     ref = by_key[("200", key[1], key[2])]
                     self.assertEqual(row["max_abs_error_y_mm"], ref["max_abs_error_y_mm"])
+
+    def test_degenerate_phase_table(self):
+        _, rows = read_table(self.out, "synthetic_degenerate_phases.csv")
+        by_group = {}
+        for row in rows:
+            by_group.setdefault(row["group"], []).append(row)
+        self.assertEqual([(r["k"], r["phases_used"], r["m1_mm"]) for r in by_group["regression"]],
+                         [("2", "3", "0.000"), ("4", "15", "0.000"), ("4", "15", "0.000")])
+        self.assertEqual([r["phases_used"] for r in by_group["spread edge"]], ["1", "0"])
+        self.assertEqual(by_group["spread edge"][0]["spread_ratio_min"], "0.001029")
+        # The strip windows keep a defined M1 (ratio between 0.001 and 0.01), equal to the scenes table.
+        _, scenes = read_table(self.out, "synthetic_region_scenes.csv")
+        strip_scenes = [r for r in scenes if r["scene"].startswith("missing")]
+        self.assertEqual([r["m1_mm"] for r in by_group["strip"]], [r["m1_mm"] for r in strip_scenes])
+        for r in by_group["strip"]:
+            self.assertTrue(0.001 <= float(r["spread_ratio_min"]) < 0.01)
+        thin = {r["case"]: r for r in by_group["thin phases"]}
+        for k, total in ((2, 4), (4, 16)):
+            for thinned in range(1, total):
+                key = f"{thinned} of {total} phases with 4 samples, rule"
+                if key in thin:
+                    defined = int(thin[key]["windows_m1_defined"])
+                    self.assertEqual(defined, 200 if total - thinned >= total / 2 else 0, key)
+        # Without the minimum, half or more thin phases widen the range; with the rule they do not.
+        wide = thin["2 of 4 phases with 4 samples, no minimum"]
+        narrow = thin["2 of 4 phases with 4 samples, rule"]
+        self.assertGreater(float(wide["m1_over_sigma_p97_5"]) - float(wide["m1_over_sigma_p2_5"]),
+                           3 * (float(narrow["m1_over_sigma_p97_5"]) - float(narrow["m1_over_sigma_p2_5"])))
+        for row in by_group["thin phases"]:
+            if row["windows_m1_defined"] != "0":
+                self.assertLess(abs(float(row["m1_over_sigma_p50"]) - 1), 0.3, row["case"])
 
     def test_region_scenes_decisions(self):
         _, rows = read_table(self.out, "synthetic_region_scenes.csv")
@@ -504,7 +538,7 @@ class FitTests(unittest.TestCase):
         mask = np.ones((40, 40), bool)
         win[:5, :5] = 1300
         mask[:5, :5] = False
-        self.assertEqual(srm.m1_window(win, mask, 2), (0.0, 0.0))
+        self.assertEqual(srm.m1_window(win, mask, 2)[:3], (0.0, 0.0, 4))
 
     def test_m1_window_is_median_over_phases(self):
         # Only phase (0, 0) carries a checkerboard of +-3 mm (in its own sample grid): its M1 is positive, the other
@@ -515,13 +549,13 @@ class FitTests(unittest.TestCase):
         sub += np.where((ii + jj) % 2 == 0, 3.0, -3.0)
         win[0::2, 0::2] = sub
         mask = np.ones((40, 40), bool)
-        m1, iqr = srm.m1_window(win, mask, 2)
+        m1, iqr, _, _ = srm.m1_window(win, mask, 2)
         self.assertEqual(m1, 0.0)
         self.assertEqual(iqr, 0.0)
         # Three phases with the checkerboard: median = their value; IQR of +-3 mm residuals = 6 mm.
         for a, b in ((0, 1), (1, 0)):
             win[a::2, b::2] = sub
-        m1, iqr = srm.m1_window(win, mask, 2)
+        m1, iqr, _, _ = srm.m1_window(win, mask, 2)
         self.assertAlmostEqual(m1, 3.0 * math.sqrt(400 / 397), places=3)
         self.assertAlmostEqual(iqr, 6.0, places=3)
 
@@ -537,19 +571,299 @@ class FitTests(unittest.TestCase):
         q1, q3 = np.percentile(r, [25, 75])
         p20, p80 = np.percentile(r, [20, 80])
         self.assertGreater(abs((p80 - p20) - (q3 - q1)), 0.2)
-        m1, iqr = srm.m1_window(win, np.ones((20, 20), bool), 1, "z")
+        m1, iqr, used, _ = srm.m1_window(win, np.ones((20, 20), bool), 1, "z")
+        self.assertEqual(used, 1)
         self.assertAlmostEqual(iqr, q3 - q1, places=6)
         self.assertAlmostEqual(m1, math.sqrt(float(r @ r) / 397), places=6)
 
-    def test_m1_window_uses_small_phases(self):
-        # 6 x 6 window at stride 2: 9 samples per phase (>= 4), so every phase is used.
+    def test_phase_minimum_samples(self):
+        # 6 x 6 window at stride 2: 9 samples per phase. With the minimum of 4 every phase is used; with the rule's
+        # minimum of 50 none is, and M1 is not defined. 14 x 16 window: 7 x 8 = 56 samples per phase (>= 50), used;
+        # 14 x 14: 49 samples per phase (< 50), not used.
         win = np.full((6, 6), 1000.0)
-        win[0::2, 0::2] += np.array([[1, -1, 1], [-1, 1, -1], [1, -1, 1]], float)
-        win[1::2, 1::2] += np.array([[1, -1, 1], [-1, 1, -1], [1, -1, 1]], float)
-        win[0::2, 1::2] += np.array([[1, -1, 1], [-1, 1, -1], [1, -1, 1]], float)
-        m1, _ = srm.m1_window(win, np.ones((6, 6), bool), 2)
-        self.assertTrue(math.isfinite(m1))
+        for a, b in ((0, 0), (1, 1), (0, 1)):
+            win[a::2, b::2] += np.array([[1, -1, 1], [-1, 1, -1], [1, -1, 1]], float)
+        m1, _, used, _ = srm.m1_window(win, np.ones((6, 6), bool), 2, min_samples=4)
+        self.assertEqual(used, 4)
         self.assertGreater(m1, 0.5)
+        m1, iqr, used, spread = srm.m1_window(win, np.ones((6, 6), bool), 2)
+        self.assertEqual(used, 0)
+        self.assertTrue(math.isnan(m1) and math.isnan(iqr) and math.isnan(spread))
+        self.assertEqual(srm.m1_window(np.full((14, 16), 1000.0), np.ones((14, 16), bool), 2)[2], 4)
+        self.assertEqual(srm.m1_window(np.full((14, 14), 1000.0), np.ones((14, 14), bool), 2)[2], 0)
+        # Exactly 50 samples per phase (10 x 5): used.
+        self.assertEqual(srm.m1_window(np.full((20, 10), 1000.0), np.ones((20, 10), bool), 2)[2], 4)
+
+    def test_phase_fraction(self):
+        # At least ceil(k^2 / 2) phases: 2 of 4 at k = 2, 5 of 9 at k = 3, 8 of 16 at k = 4.
+        for k, needed in ((2, 2), (3, 5), (4, 8)):
+            size = 20 * k
+            win = np.full((size, size), 1000.0)
+            for kept in (needed - 1, needed):
+                mask = np.zeros((size, size), bool)
+                for index in range(kept):
+                    a, b = divmod(index, k)
+                    mask[a::k, b::k] = True
+                m1, _, used, _ = srm.m1_window(win, mask, k)
+                self.assertEqual(used, kept)
+                self.assertEqual(math.isfinite(m1), kept >= needed, (k, kept))
+
+    def test_regression_case_of_the_supervisor(self):
+        # Constant 1000 mm, 128 x 128; phase (0, 0) keeps only row 0 (64 or 32 samples on one line): not used, the
+        # other phases give M1 = IQR = 0 exactly. The previous version returned (nan, nan).
+        for k, used in ((2, 3), (4, 15)):
+            win = np.full((128, 128), 1000.0)
+            mask = srm.supervisor_mask(k)
+            self.assertEqual(int(mask[::k, ::k].sum()), 128 // k)
+            self.assertEqual(srm.m1_window(win, mask, k), (0.0, 0.0, used, 1.0))
+            # At k = 4 the line has 32 samples and the minimum of 50 removes it; at k = 2 (64) the spread ratio does.
+            # The line alone (only phase (0, 0) present): no phase used, M1 not defined.
+            alone = np.zeros_like(mask)
+            alone[0, ::k] = True
+            m1, iqr, n_used, _ = srm.m1_window(win, alone, k, min_samples=4, min_fraction=0.0)
+            self.assertEqual(n_used, 0)
+            self.assertTrue(math.isnan(m1) and math.isnan(iqr))
+
+    def test_regression_case_256_spread_decides(self):
+        # 256 x 256 at k = 4: the phase on row 0 has 64 samples (above 50), so here the spread ratio removes it.
+        mask = srm.supervisor_mask(4, 256)
+        self.assertEqual(int(mask[::4, ::4].sum()), 64)
+        self.assertEqual(srm.m1_window(np.full((256, 256), 1000.0), mask, 4), (0.0, 0.0, 15, 1.0))
+        self.assertEqual(srm.phase_spread(np.arange(0.0, 256, 4), np.zeros(64)), 0.0)
+        # With the minimum lowered to 32 the 128 x 128 case is decided by the spread ratio as well: same result.
+        mask128 = srm.supervisor_mask(4)
+        self.assertEqual(srm.m1_window(np.full((128, 128), 1000.0), mask128, 4, min_samples=32), (0.0, 0.0, 15, 1.0))
+
+    def test_overflowing_phase_is_not_used(self):
+        # Depth above 65535 mm is refused at the input, so an overflowing phase is forced here: the first phase's
+        # residuals are 1e200 (r^2 overflows). That phase is not used (3 of 4); the median comes from the others, 0.
+        real = srm.plane_residual
+        calls = []
+
+        def fake(u, v, z, fit="inverse"):
+            calls.append(1)
+            r = real(u, v, z, fit)
+            return r + 1e200 if len(calls) == 1 else r
+
+        with mock.patch.object(srm, "plane_residual", side_effect=fake), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            m1, iqr, used, _ = srm.m1_window(np.full((40, 40), 1000.0), np.ones((40, 40), bool), 2)
+        self.assertEqual((m1, iqr, used), (0.0, 0.0, 3))
+
+    def test_mask_all_false(self):
+        m1, iqr, used, spread = srm.m1_window(np.full((20, 20), 1000.0), np.zeros((20, 20), bool), 2)
+        self.assertEqual(used, 0)
+        self.assertTrue(all(math.isnan(x) for x in (m1, iqr, spread)))
+
+    def test_invalid_depth_inside_the_mask(self):
+        # 65535 mm, the largest uint16 value, is still valid depth.
+        self.assertEqual(srm.m1_window(np.full((20, 20), 65535.0), np.ones((20, 20), bool), 2, "z")[2], 4)
+        for bad in (0.0, -5.0, float("nan"), float("inf"), 65536.0, 1.0e160):
+            win = np.full((20, 20), 1000.0)
+            win[3, 3] = bad
+            with self.assertRaises(ValueError):
+                srm.m1_window(win, np.ones((20, 20), bool), 2)
+            if bad > 65535:
+                continue    # plane_residual itself accepts any finite positive depth
+            with self.assertRaises(ValueError):
+                srm.plane_residual(np.arange(4.0), np.array([0.0, 1, 0, 1]), np.array([1000.0, bad, 1000, 1000]))
+        win = np.full((20, 20), 1000.0)
+        win[3, 3] = 0.0
+        mask = np.ones((20, 20), bool)
+        mask[3, 3] = False
+        self.assertEqual(srm.m1_window(win, mask, 1, min_samples=4)[:3], (0.0, 0.0, 1))
+
+    def test_reweighting_needs_a_positive_first_fit(self):
+        # 'refined' reweights by the first Z_hat: if the first fit gives a non-positive 1/Z, the weights would come
+        # from an invalid Z_hat, so it stops there, even if the reweighted fit happened to be positive.
+        u, v = np.array([0.0, 1, 0, 1, 2]), np.array([0.0, 0, 1, 1, 2])
+        z = np.full(5, 1000.0)
+        calls = []
+
+        def fake(u_, v_, y, w=None):
+            calls.append(w is None)
+            return np.array([1.0, 1, 1, 1, -1.0]) if w is None else np.full(5, 1.0)
+
+        with mock.patch.object(srm, "affine_fit", side_effect=fake):
+            with self.assertRaises(srm.DegenerateFitError):
+                srm.plane_residual(u, v, z, "refined")
+        self.assertEqual(calls, [True])
+
+    def test_invalid_depth_in_a_phase_too_small_to_be_used(self):
+        # 6 x 6 window at stride 2 (9 samples per phase, below 50): an invalid depth inside the mask is still an
+        # input error, whether or not its phase would be used.
+        win = np.full((6, 6), 1000.0)
+        win[1, 1] = 0.0
+        with self.assertRaises(ValueError):
+            srm.m1_window(win, np.ones((6, 6), bool), 2)
+
+    def test_smallest_spread_among_used_phases(self):
+        # 40 x 40 window at stride 2: phase (0, 0) loses its last 14 rows (6 x 20 samples left, ratio
+        # (6^2 - 1) / (20^2 - 1)); the other phases keep 20 x 20 (ratio 1). Reported: the smallest, 35 / 399.
+        win = np.full((40, 40), 1000.0)
+        mask = np.ones((40, 40), bool)
+        mask[12::2, 0::2] = False
+        m1, _, used, spread = srm.m1_window(win, mask, 2)
+        self.assertEqual(used, 4)
+        self.assertAlmostEqual(spread, 35 / 399, places=12)
+
+    def test_fitted_inverse_depth_not_positive(self):
+        # One sample at 1 mm (1/Z = 10^6 / 1) and nine at 65,535 mm on two rows: the plane in 1/Z, pulled by the
+        # first sample, falls below zero at the far end, so Z_hat would be negative: DegenerateFitError, never a
+        # negative or infinite Z_hat. The plane in Z has no such step.
+        u = np.arange(10.0)
+        v = np.array([0.0, 1] * 5)
+        z = np.array([1.0] + [65535.0] * 9)
+        q = 1.0e6 / z
+        design = np.column_stack([np.ones(10), u, v])
+        self.assertLess(float((design @ np.linalg.lstsq(design, q, rcond=None)[0]).min()), 0.0)
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.plane_residual(u, v, z)
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.plane_residual(u, v, z, "refined")
+        self.assertTrue(np.all(np.isfinite(srm.plane_residual(u, v, z, "z"))))
+
+
+class DegenerateFitTests(unittest.TestCase):
+    def test_lines_and_coincident_points(self):
+        n = np.arange(10.0)
+        y = 1000.0 + n
+        cases = {
+            "horizontal": (n, np.zeros(10)),
+            "vertical": (np.zeros(10), n),
+            "diagonal": (n, n),
+            "diagonal 3:7": (3 * n, 7 * n + 2),
+            "coincident": (np.full(10, 4.0), np.full(10, 9.0)),
+            "one point": (n[:1], n[:1]),
+            "two points": (n[:2], n[1:3]),
+        }
+        for name, (u, v) in cases.items():
+            with self.assertRaises(srm.DegenerateFitError, msg=name):
+                srm.affine_fit(u, v, y[: u.size])
+            self.assertEqual(srm.phase_spread(u, v), 0.0, name)
+
+    def test_spread_ratio_closed_form_and_edge(self):
+        # R x C samples at stride 1: variances (R^2 - 1) / 12 and (C^2 - 1) / 12, no covariance, ratio
+        # (R^2 - 1) / (C^2 - 1). R = 2: C = 54 gives 3 / 2915 = 0.001029 >= 0.001, C = 55 gives 3 / 3024 = 0.000992.
+        for cols, used in ((54, 1), (55, 0)):
+            ii, jj = np.meshgrid(np.arange(2), np.arange(cols), indexing="ij")
+            ratio = srm.phase_spread(jj.ravel() + 0.0, ii.ravel() + 0.0)
+            self.assertAlmostEqual(ratio, 3 / (cols * cols - 1), places=12)
+            self.assertEqual(srm.m1_window(1000.0 + (ii + jj) % 2, np.ones((2, cols), bool), 1)[2], used)
+        # Exact tie: 8 x 251 gives (64 - 1) / (251^2 - 1) = 63 / 63000 = 0.001, computed exactly; a tie is used.
+        ii, jj = np.meshgrid(np.arange(8), np.arange(251), indexing="ij")
+        self.assertEqual(srm.phase_spread(jj.ravel() + 0.0, ii.ravel() + 0.0), 0.001)
+        self.assertEqual(srm.m1_window(1000.0 + (ii + jj) % 2, np.ones((8, 251), bool), 1)[2], 1)
+        self.assertAlmostEqual(srm.phase_spread(np.array([0.0, 1, 0, 1]), np.array([0.0, 0, 1, 1])), 1.0, places=15)
+        # Rotation does not change it: the same rectangle tilted by a 3-4-5 rotation.
+        ii, jj = np.meshgrid(np.arange(2.0), np.arange(54.0), indexing="ij")
+        u, v = 0.8 * jj - 0.6 * ii, 0.6 * jj + 0.8 * ii
+        self.assertAlmostEqual(srm.phase_spread(u.ravel(), v.ravel()), 3 / 2915, places=10)
+
+    def test_too_few_samples_for_m1(self):
+        u, v = np.array([0.0, 1, 0]), np.array([0.0, 0, 1])
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.m1_from_samples(u, v, np.array([1000.0, 1001, 1002]))
+        u4, v4 = np.array([0.0, 1, 0, 1]), np.array([0.0, 0, 1, 1])
+        # Four corners, values 0, 0, 0, 4 above 1000: the plane leaves +-1 at every corner, M1 = sqrt(4 / 1) = 2.
+        self.assertAlmostEqual(float(srm.m1_from_samples(u4, v4, np.array([1000.0, 1000, 1000, 1004]), "z")), 2.0)
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.m1_pixels(np.full((1, 3, 2), 1000.0), 2)       # 6 pixels / 4 = 1.5 samples
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.m1_pixels(np.full((1, 4, 3), 1000.0), 2)       # 12 pixels / 4 = 3 samples: n - 3 = 0
+        with self.assertRaises(ValueError):
+            srm.ci_halfwidth(3)
+        self.assertAlmostEqual(srm.ci_halfwidth(4), 1.96 / math.sqrt(2.0))
+
+    def test_zero_weight_and_vectorised_fit(self):
+        u, v = np.array([0.0, 1, 0, 1]), np.array([0.0, 0, 1, 1])
+        # Checked before any division: no 0/0 warning, an explicit error naming the cause.
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            with self.assertRaisesRegex(srm.DegenerateFitError, "total weight"):
+                srm.affine_fit(u, v, np.full(4, 1000.0), np.zeros(4))
+        # Two maps fitted together: if one is degenerate (weights on a line), the whole call raises, no NaN row.
+        y = np.full((2, 4), 1000.0)
+        w = np.array([[1.0, 1, 1, 1], [1.0, 1, 0, 0]])
+        with self.assertRaises(srm.DegenerateFitError):
+            srm.affine_fit(u, v, y, w)
+        self.assertTrue(np.all(srm.affine_fit(u, v, y) == 1000.0))
+
+    def test_negative_weights_and_overflow(self):
+        u, v = np.array([0.0, 1, 0, 1, 2]), np.array([0.0, 0, 1, 1, 2])
+        y = np.arange(1.0, 6.0)
+        for bad in (np.array([1.0, 1, 1, 1, -0.5]), np.array([1.0, 1, 1, 1, np.nan])):
+            with self.assertRaisesRegex(ValueError, "non-negative"):
+                srm.affine_fit(u, v, y, bad)
+        # Overflow is reported as overflow, not as samples on a line.
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for args in ((u * 1e160, v * 1e160, y), (u, v, y, np.array([1.0, 1, 1, 1, np.inf])),
+                         (u, v, y, np.full(5, 1e308))):    # total weight 5e308 overflows
+                with self.assertRaisesRegex(srm.DegenerateFitError, "non-finite sums"):
+                    srm.affine_fit(*args)
+            with self.assertRaisesRegex(srm.DegenerateFitError, r"non-finite sums \(NaN"):
+                srm.affine_fit(u, v, np.array([1.0, 2, np.nan, 4, 5]))
+            # Sums finite (values 1e302, positions up to 200) but svv * suy overflows: the slope, and so the fitted
+            # values, are not finite.
+            with self.assertRaisesRegex(srm.DegenerateFitError, "fitted values"):
+                srm.affine_fit(u * 100, v * 100, np.array([0.0, 1, 0, 1, 4]) * 1e302)
+
+    def test_thin_phase_matches_exact_arithmetic(self):
+        # 2 x 600 samples rotated by a 3-4-5 rotation (spread ratio 8.3e-6, far below SPREAD_MIN, which is set to 0
+        # here): the closed-form fit agrees with exact rational arithmetic (fractions) on the same floating-point
+        # inputs to a few units in the last place: below 1e-12 on values near 1000 (one unit is 1.1e-13).
+        ii, jj = np.meshgrid(np.arange(2), np.arange(600), indexing="ij")
+        ii, jj = ii.ravel(), jj.ravel()
+        u, v = 0.8 * jj - 0.6 * ii, 0.6 * jj + 0.8 * ii
+        y = 1000.0 + (ii * 7 + jj * 3) % 5
+        self.assertAlmostEqual(srm.phase_spread(u, v), 3 / (600 * 600 - 1), delta=1e-9)
+        with mock.patch.object(srm, "SPREAD_MIN", 0.0):
+            fit = srm.affine_fit(u, v, y)
+        U, V, Y = ([Fraction(x) for x in a] for a in (u, v, y))
+        n = len(U)
+        mu, mv, my = sum(U) / n, sum(V) / n, sum(Y) / n
+        uc, vc, yc = [a - mu for a in U], [a - mv for a in V], [a - my for a in Y]
+        suu, svv = sum(a * a for a in uc), sum(a * a for a in vc)
+        suv = sum(a * b for a, b in zip(uc, vc))
+        suy, svy = sum(a * b for a, b in zip(uc, yc)), sum(a * b for a, b in zip(vc, yc))
+        det = suu * svv - suv * suv
+        b, c = (svv * suy - suv * svy) / det, (suu * svy - suv * suy) / det
+        error = max(abs(float(Fraction(f) - (my + b * p + c * q))) for f, p, q in zip(fit, uc, vc))
+        self.assertLess(error, 1e-12)
+
+    def test_constant_values_give_zero_exactly(self):
+        # 1/Z = 1000 exactly at 1000 mm: the centred values are 0, the slopes 0, the residual exactly 0. At 1500 mm
+        # 1/Z is not a binary fraction, so the plane in 1/Z leaves rounding noise; the plane in Z leaves exactly 0.
+        maps = np.full((1, 12, 10), 1000.0)
+        self.assertEqual(float(srm.m1_strided(maps, 2)[0][0]), 0.0)
+        self.assertEqual(float(srm.m1_pixels(maps, 2)[0]), 0.0)
+        self.assertEqual(float(srm.m1_strided(np.full((1, 12, 10), 1500.0), 2, "z")[0][0]), 0.0)
+        self.assertLess(float(srm.m1_strided(np.full((1, 12, 10), 1500.0), 2)[0][0]), 1e-9)
+
+    def test_quartiles_on_the_smallest_phase(self):
+        # Four samples (the smallest allowed with min_samples=4), plane in Z: residuals +-e, IQR from numpy's
+        # percentile of the independently computed residuals.
+        win = np.array([[1000.0, 1001.0], [1003.0, 1000.0]])
+        design = np.column_stack([np.ones(4), [0.0, 1, 0, 1], [0.0, 0, 1, 1]])
+        z = win.ravel()
+        r = z - design @ np.linalg.lstsq(design, z, rcond=None)[0]
+        q1, q3 = np.percentile(r, [25, 75])
+        m1, iqr, used, _ = srm.m1_window(win, np.ones((2, 2), bool), 1, "z", min_samples=4)
+        self.assertEqual(used, 1)
+        self.assertAlmostEqual(iqr, q3 - q1, places=9)
+        self.assertAlmostEqual(m1, math.sqrt(float(r @ r)), places=9)
+
+    def test_decision_rejects_non_finite_m1(self):
+        base = {"reason": None, "n_eff": 1000.0, "m1_mm": 2.0}
+        self.assertEqual(srm.decision(base, 400), "included")
+        for bad in (float("nan"), float("inf"), -float("inf"), None, "2.0", True):
+            self.assertEqual(srm.decision(dict(base, m1_mm=bad), 400), "m1_not_finite", repr(bad))
+            self.assertEqual(srm.decision(dict(base, m1_mm=bad), 200), "m1_not_finite", repr(bad))
+        no_key = {"reason": None, "n_eff": 1000.0}
+        self.assertEqual(srm.decision(no_key, 400), "m1_not_finite")
+        self.assertEqual(srm.decision(dict(base, m1_mm=np.float64(2.0)), 400), "included")
+        self.assertEqual(srm.decision(dict(base, n_eff=10.0), 400), "too_few_samples")
 
 
 class ComponentTests(unittest.TestCase):
@@ -671,6 +985,55 @@ class RegionRuleTests(unittest.TestCase):
         # has no pixel in the window rows (84-223). The top-row check comes first: head_cut_by_frame.
         depth = put_rect(blank_map(), 0, 80, 855, 1065, 1000)
         self.assertEqual(self.locate(depth)["reason"], "head_cut_by_frame")
+
+    def test_window_without_usable_phases_is_excluded(self):
+        # Head of head_map with the window columns emptied except the two head edges (855, 1064; outside the window
+        # 904-1015) and, in a second map, also column 960 (inside, one column = samples on a vertical line): the
+        # component and its width are unchanged (210 px), but no phase is usable: too_few_phases, never included.
+        for keep_middle in (False, True):
+            depth = head_map()
+            depth[284:424, 856:1064] = 0
+            if keep_middle:
+                depth[284:424, 960] = 1000
+            res = self.locate(depth)
+            self.assertEqual(res["reason"], "too_few_phases", keep_middle)
+            self.assertEqual(res["phases_used"], 0)
+            self.assertTrue(math.isnan(res["m1_mm"]))
+            for t in (200, 400, 800):
+                self.assertEqual(srm.decision(res, t), "too_few_phases")
+
+    def test_diagonal_strip_and_threshold(self):
+        # head_map with the window emptied and a diagonal strip of valid depth from its top-left to its bottom-right
+        # corner (w px along the rows). 7 px: 966 pixels, n_eff 241.5 >= 200, but every phase has spread ratio below
+        # 0.001: too_few_phases at every threshold. 12 px: n_eff 409.25, ratio 0.0028: included at 200 and 400.
+        def strip(width):
+            depth = head_map()
+            depth[284:424, 856:1064] = 0
+            for i in range(140):
+                c = 904 + int(round(i * 111 / 139))
+                depth[284 + i, max(904, c - width // 2): min(1016, c - width // 2 + width)] = 1000
+            return self.locate(depth)
+
+        res = strip(7)
+        self.assertEqual(res["n_eff"], 241.5)
+        self.assertEqual((res["reason"], res["phases_used"]), ("too_few_phases", 0))
+        self.assertEqual(srm.decision(res, 200), "too_few_phases")
+        res = strip(12)
+        self.assertEqual(res["n_eff"], 409.25)
+        self.assertIsNone(res["reason"])
+        self.assertTrue(0.001 <= res["spread_min"] < 0.003)
+        self.assertEqual([srm.decision(res, t) for t in (200, 400, 800)], ["included", "included", "too_few_samples"])
+
+    def test_locate_reports_phase_diagnostics(self):
+        res = self.locate(head_map())
+        self.assertEqual(res["phases_used"], 4)
+        # Complete window 112 x 140 px at stride 2: 56 x 70 samples per phase, ratio (56^2 - 1) / (70^2 - 1).
+        self.assertAlmostEqual(res["spread_min"], (56 * 56 - 1) / (70 * 70 - 1), places=12)
+        for m1 in (float("nan"), float("inf")):
+            with mock.patch.object(srm, "m1_window", return_value=(m1, float("nan"), 1, 0.5)):
+                res = self.locate(head_map())
+                self.assertEqual(res["reason"], "too_few_phases")
+                self.assertEqual(srm.decision(res, 200), "too_few_phases")
 
     def test_depth_out_of_range(self):
         self.assertEqual(self.locate(head_map(2000))["reason"], "depth_out_of_range")

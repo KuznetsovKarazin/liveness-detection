@@ -1,0 +1,37 @@
+group,case,k,phases_total,phases_used,spread_ratio_min,m1_mm,iqr_mm,windows,windows_with_degenerate_phase,windows_m1_defined,m1_over_sigma_p2_5,m1_over_sigma_p50,m1_over_sigma_p97_5
+regression,"constant 1000 mm, 128 x 128, phase (0, 0) on row 0 only (64 samples on a line, spread ratio 0)",2,4,3,1.000000,0.000,0.000,,,,,,
+regression,"constant 1000 mm, 128 x 128, phase (0, 0) on row 0 only (32 samples, fewer than 50)",4,16,15,1.000000,0.000,0.000,,,,,,
+regression,"constant 1000 mm, 256 x 256, phase (0, 0) on row 0 only (64 samples on a line, spread ratio 0)",4,16,15,1.000000,0.000,0.000,,,,,,
+spread edge,"2 x 54 samples, stride 1",1,1,1,0.001029,0.507,1.000,,,,,,
+spread edge,"2 x 55 samples, stride 1",1,1,0,,,,,,,,,
+strip,valid samples in a strip at 1 m (exclusion scene),2,4,4,0.002821,2.841,3.276,,,,,,
+strip,valid samples in a strip at 1.5 m (exclusion scene),2,4,4,0.002999,4.475,6.556,,,,,,
+strip,valid samples in a strip at 2 m (exclusion scene),2,4,4,0.001974,6.371,8.430,,,,,,
+thin phases,"1 of 4 phases with 4 samples, rule",2,4,,,,,200,0,200,0.976,0.999,1.027
+thin phases,"1 of 4 phases with 4 samples, no minimum",2,4,,,,,200,0,200,0.970,0.995,1.026
+thin phases,"1 of 4 phases with 50 samples, rule",2,4,,,,,200,0,200,0.975,1.001,1.028
+thin phases,"1 of 4 phases with 50 samples, no minimum",2,4,,,,,200,0,200,0.975,1.001,1.028
+thin phases,"2 of 4 phases with 4 samples, rule",2,4,,,,,200,1,200,0.969,1.000,1.027
+thin phases,"2 of 4 phases with 4 samples, no minimum",2,4,,,,,200,1,200,0.618,0.986,1.281
+thin phases,"2 of 4 phases with 50 samples, rule",2,4,,,,,200,0,200,0.944,1.000,1.055
+thin phases,"2 of 4 phases with 50 samples, no minimum",2,4,,,,,200,0,200,0.944,1.000,1.055
+thin phases,"3 of 4 phases with 4 samples, rule",2,4,,,,,200,2,0,,,
+thin phases,"3 of 4 phases with 4 samples, no minimum",2,4,,,,,200,2,200,0.294,0.798,1.370
+thin phases,"3 of 4 phases with 50 samples, rule",2,4,,,,,200,0,200,0.912,1.002,1.084
+thin phases,"3 of 4 phases with 50 samples, no minimum",2,4,,,,,200,0,200,0.912,1.002,1.084
+thin phases,"1 of 16 phases with 4 samples, rule",4,16,,,,,200,0,200,0.972,0.999,1.022
+thin phases,"1 of 16 phases with 4 samples, no minimum",4,16,,,,,200,0,200,0.970,0.997,1.020
+thin phases,"1 of 16 phases with 50 samples, rule",4,16,,,,,200,0,200,0.973,0.997,1.022
+thin phases,"1 of 16 phases with 50 samples, no minimum",4,16,,,,,200,0,200,0.973,0.997,1.022
+thin phases,"8 of 16 phases with 4 samples, rule",4,16,,,,,200,4,200,0.967,1.000,1.031
+thin phases,"8 of 16 phases with 4 samples, no minimum",4,16,,,,,200,4,200,0.930,0.982,1.025
+thin phases,"8 of 16 phases with 50 samples, rule",4,16,,,,,200,0,200,0.959,0.995,1.031
+thin phases,"8 of 16 phases with 50 samples, no minimum",4,16,,,,,200,0,200,0.959,0.995,1.031
+thin phases,"12 of 16 phases with 4 samples, rule",4,16,,,,,200,5,0,,,
+thin phases,"12 of 16 phases with 4 samples, no minimum",4,16,,,,,200,5,200,0.507,0.933,1.038
+thin phases,"12 of 16 phases with 50 samples, rule",4,16,,,,,200,0,200,0.951,0.996,1.039
+thin phases,"12 of 16 phases with 50 samples, no minimum",4,16,,,,,200,0,200,0.951,0.996,1.039
+thin phases,"15 of 16 phases with 4 samples, rule",4,16,,,,,200,8,0,,,
+thin phases,"15 of 16 phases with 4 samples, no minimum",4,16,,,,,200,8,200,0.433,0.730,1.053
+thin phases,"15 of 16 phases with 50 samples, rule",4,16,,,,,200,0,200,0.937,0.990,1.046
+thin phases,"15 of 16 phases with 50 samples, no minimum",4,16,,,,,200,0,200,0.937,0.990,1.046

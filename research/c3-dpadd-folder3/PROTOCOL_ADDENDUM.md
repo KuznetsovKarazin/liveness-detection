@@ -13,6 +13,7 @@ Answers the supervisor's three points, same numbering: rules **defined** here, s
 | Reference depth *Z*ref | 10th percentile of valid depth in the search area | as in PROTOCOL.md §4, on the search area |
 | Band *N* | 200 mm (alternatives 150, 300) | head relief plus a sheet held in front of the body |
 | Window | 80 × 100 mm, 60–160 mm below the top | inside a head of 150 × 230 mm (assumed, no anthropometric source) |
+| Phases of M1 | each used if ≥ 50 samples, spread ratio ≥ 0.001 and fitted 1/*Z* positive; at least half of the *k*² used | point 3 |
 
 Lengths become pixels as *L* · *f* / *Z*. At the folder-3 medians of the labelled sector's 10th percentile (948 /
 1,338 / 1,787 mm [`labelled_sector_depth_by_folder_distance.csv`]) the window is 118 × 147, 84 × 104 and 63 × 78 px.
@@ -52,12 +53,14 @@ control 5 uses the window mirrored about the frame centre, without the component
 | `head_cut_by_frame` | candidate at the side of the search area in the window rows, or window outside the search area | — |
 | `implausible_width` | width outside 110–320 mm | flat object 500 mm wide at the face; raised arm (80 mm) |
 | `two_surfaces` | \|median(upper half) − median(lower half)\| > 40 mm; not checked if a half has no valid sample | sheet held low: window on forehead and sheet (step 61–62 mm) |
+| `too_few_phases` | fewer than half of the *k*² phases usable for M1 (point 3) | — |
 | `too_few_samples` | fewer samples than the threshold (point 2) | missing depth over most of the window (288 / 176 / 98 samples) |
 
-—: tested on hand-made maps. Exclusions are counted per type × distance and never recovered by hand; at the first run on
-the real maps these counts are examined before any M1. A matched set (one pair per type) or a distance triplet with an
-excluded member is dropped from the matched analyses and from control 7; the numbers of complete sets and triplets are
-reported per distance, and per-cell medians use all included pairs.
+—: tested on hand-made maps. A window is included only if M1 is a finite number (checked again at the decision).
+Exclusions are counted per type × distance and never recovered by hand; at the first run on the real maps these counts
+are examined before any M1. A matched set (one pair per type) or a distance triplet with an excluded member is dropped
+from the matched analyses and from control 7; the numbers of complete sets and triplets are reported per distance, and
+per-cell medians use all included pairs.
 
 **Synthetic** [`synthetic_region_scenes.csv`, `synthetic_region_summary.csv`]. At the threshold of 400 every exclusion
 scene fails for its intended reason at all distances. In 81 localisation scenes (9 placements per type and distance; 1 %
@@ -113,9 +116,47 @@ is fitted by least squares to 1/*Z* as an affine function of the pixel coordinat
 along the optical axis, 1/*Z* of a plane is exactly affine in *u*, *v*, so no focal length or principal point is needed
 (lens distortion and a depth–colour rotation are ignored). Residual *r* = *Z* − *Ẑ* (mm, along the axis: the relief of a
 surface tilted by θ is enlarged by 1/cos θ); M1 = √(Σ*r*² / (*n* − 3)), with the interquartile range of *r*; both are
-medians over the *k*² phases (with non-integer blocks the phases differ slightly). On a face M1 is dominated by the
+medians over the phases used (with non-integer blocks the phases differ slightly). On a face M1 is dominated by the
 curvature of forehead and cheeks in the window (4.6 mm on the synthetic face without noise), so it depends on where the
 window falls; fine relief is measured by M2.
+
+**Degenerate and thin phases (defined).** A phase is used only if it has at least 50 samples (95 % half-width of its M1
+about 20 %; a choice, not derived from the simulation below) and its plane is determined: the spread ratio of its sample
+positions (smallest over largest eigenvalue of their centred 2 × 2 scatter matrix: 0 on a line, about 0.64 for a
+complete window) is at least 0.001, i.e. the condition number of that matrix is at most 1000, and the fitted 1/*Z* is
+positive; depth inside the window must lie in 0 < *Z* ≤ 65,535 mm, the range of a uint16 map (an input error otherwise).
+The threshold is a safety margin, not the limit of floating-point precision: samples on a line give ratios below 10⁻¹⁶,
+and on a thin rotated rectangle with ratio 8 × 10⁻⁶ (a test of the package) the fit still matches exact rational
+arithmetic to a few units in the last place (below 10⁻¹² on values near 1000). M1 and the interquartile range are
+defined only if at least half of the *k*² phases are used; otherwise the window is excluded as `too_few_phases` (point
+1). For each window the number of phases used out of *k*² and the smallest spread ratio among them are reported, and the
+distribution of the latter per type × distance with the exclusion counts (a diagnostic, with no further threshold);
+since `too_few_phases` is checked before the sample threshold, the exclusion counts by reason are reported for each
+threshold. The spread ratio decides whether the plane is determined, not whether the samples represent the window, which
+is left to the sample threshold. With every threshold and stride of this protocol the mean number of samples per phase
+is at least 200, but the threshold does not imply the rule: a window with 200 samples at stride 4, all in 7 of the 16
+phases, fails it, and so does a diagonal strip about 5.5 px wide (7 px along the rows) at 1 m with 241.5 samples at
+stride 2 (spread ratio below 0.001 in every phase). In the same construction at 400, the thinnest strip that reaches the
+threshold (12 px along the rows, about 9.4 px wide, ratio 0.0028) meets the rule.
+
+**Synthetic** [`synthetic_degenerate_phases.csv`]: in the supervisor's case (constant 1000 mm, 128 × 128, phase (0, 0)
+only on row 0) M1 and the interquartile range were NaN and the window could be included; now that phase is not used and
+both are 0 from 3 of 4 (*k* = 2) and 15 of 16 (*k* = 4) phases. At *k* = 2 the phase on row 0 (64 samples on a line) is
+removed by the spread ratio, at *k* = 4 (32 samples) by the minimum of 50; on 256 × 256 at *k* = 4 (64 samples) by the
+spread ratio, with the same result. Edge: 2 × 54 samples (ratio 0.001029) are used, 2 × 55 (0.000992) are not. The
+defect is not limited to hand-made masks: with phases reduced to 4 random samples, up to 8 of 200 windows had a phase on
+a line or nearly so. Thin phases (flat window 64 × 80 px, unit noise, 200 windows; 2.5 and 97.5 % points uncertain by up
+to about 0.1): with fewer than half of the phases thin, the 95 % range of M1/σ is 0.97–1.03 with or without the
+50-sample minimum; with half or more thin phases of 4 samples it widens without the minimum (2 of 4: 0.62–1.28; 3 of 4:
+0.29–1.37; 15 of 16: 0.43–1.05), and its median falls to 0.80 (3 of 4) and 0.73 (15 of 16): M1 is underestimated, not
+only scattered. With the rule they are dropped (2 of 4: 0.97–1.03) or M1 is not defined; phases of 50 samples are kept
+(worst case, 3 of 4: 0.91–1.08). This matters because mean missing depth differs between presentation types (at 1 m,
+mean 1.42 % of the frame on printed photos against 0.95 % on bona fide
+[`missing_depth_folder3_by_distance_attack.csv`]): an underestimate tied to missing values could then be read as a
+difference in geometry. Limit: in the exclusion scene with missing depth over most of the window the valid samples form
+a vertical strip about 6 mm wide (5–8 px; smallest ratios 0.0020–0.0030): the plane is determined and M1 is defined, but
+a strip does not measure the flatness of the window; at 400 it is excluded for too few samples at all distances, at the
+alternative 200 it would be included at 1 m (288 samples).
 
 **Synthetic** [`synthetic_plane_fit.csv`]: on planes tilted by 27° and 45° about the vertical axis M1 is 0.000 mm before
 and 0.23–0.32 mm after rounding to 1 mm (about 1/√12 = 0.29 mm; disparity quantisation, growing with *Z*², not

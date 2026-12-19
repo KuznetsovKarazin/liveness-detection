@@ -63,6 +63,16 @@ REPLICATES_M1 = 200
 
 ROUND_MARGIN = 1e-5        # refuse values within 1e-5 of the last digit's half unit
 
+# Degenerate phases (PROTOCOL_ADDENDUM.md, point 3). Spread ratio of the sample positions of a phase: smallest over
+# largest eigenvalue of their 2x2 centred scatter matrix (thinnest over widest variance; 0 if all samples lie on a
+# line or coincide, about 0.64 for a complete 80 x 100 mm window). Below SPREAD_MIN (condition number of that 2x2
+# matrix above 1000) the phase is not used: a wide margin above the ratios of samples on a line (below 1e-16 in
+# floating point). It decides whether the plane is determined, not how well the samples cover the window.
+SPREAD_MIN = 0.001
+DEPTH_MAX_MM = 65535       # largest value of a uint16 depth map; deeper values inside a window are an input error
+PHASE_MIN_SAMPLES = 50     # a phase with fewer samples is not used (95 % half-width of its M1 about 20 %)
+PHASE_MIN_FRACTION = 0.5   # M1 is defined only if at least half of the k^2 phases are used
+
 TABLE_NAMES = (
     "synthetic_region_scenes.csv",
     "synthetic_region_summary.csv",
@@ -71,6 +81,7 @@ TABLE_NAMES = (
     "synthetic_plane_fit.csv",
     "synthetic_window_shift.csv",
     "synthetic_m1_spacing.csv",
+    "synthetic_degenerate_phases.csv",
 )
 
 
@@ -80,6 +91,11 @@ class OutputError(Exception):
 
 class RoundingError(Exception):
     """A value lies too close to a rounding boundary (exit code 3)."""
+
+
+class DegenerateFitError(ValueError):
+    """The plane is not determined: fewer than 4 samples, sample positions on a line or nearly so (spread ratio below
+    SPREAD_MIN), zero total weight, or a fitted 1/Z that is not positive."""
 
 
 # ---------------------------------------------------------------- numbers
@@ -124,21 +140,44 @@ def noise_sd(z_mm):
 
 def ci_halfwidth(n):
     """Relative half-width of the 95 % interval of a root-mean-square with n - 3 degrees of freedom."""
+    if not n > 3:
+        raise ValueError(f"at least 4 samples needed, got {n!r}")
     return 1.96 / math.sqrt(2.0 * (n - 3))
 
 
 # ---------------------------------------------------------------- plane fit and M1
 
+def spread_ratio(suu, svv, suv):
+    """Smallest over largest eigenvalue of the centred scatter matrix [[suu, suv], [suv, svv]] (arrays broadcast).
+
+    0 when the positions lie on a line or coincide. Only arithmetic and one square root (correctly rounded in IEEE
+    754), so the value is the same on every platform; the smallest eigenvalue is computed as det / largest, without
+    the cancellation of (trace - root) / 2."""
+    trace = suu + svv
+    root = np.sqrt((suu - svv) * (suu - svv) + 4.0 * suv * suv)
+    largest = (trace + root) / 2.0
+    det = suu * svv - suv * suv
+    positive = largest > 0
+    safe = np.where(positive, largest, 1.0)
+    return np.where(positive, det / safe / safe, 0.0)
+
+
 def affine_fit(u, v, y, w=None):
     """Weighted least-squares y ~ a + b u + c v along the last axis, normal equations on centred coordinates.
 
-    u, v broadcast against y (shape (..., n)); w has the shape of y or is None. Returns the fitted values.
+    u, v broadcast against y (shape (..., n)); w has the shape of y or is None. Returns the fitted values. Raises
+    DegenerateFitError (never returns NaN) if a total weight is not positive, a sum overflows, or a spread ratio of
+    the (weighted) positions is below SPREAD_MIN; ValueError if a weight is negative or NaN.
     """
     if w is None:
         w = np.ones_like(y)
+    elif np.any(np.isnan(w) | (w < 0)):
+        raise ValueError("weights must be non-negative numbers")
     u = np.broadcast_to(u, y.shape)
     v = np.broadcast_to(v, y.shape)
     sw = w.sum(axis=-1, keepdims=True)
+    if not np.all(sw > 0):
+        raise DegenerateFitError("plane not determined: total weight not positive")
     uc = u - (w * u).sum(axis=-1, keepdims=True) / sw
     vc = v - (w * v).sum(axis=-1, keepdims=True) / sw
     ym = (w * y).sum(axis=-1, keepdims=True) / sw
@@ -148,32 +187,50 @@ def affine_fit(u, v, y, w=None):
     suv = (w * uc * vc).sum(axis=-1, keepdims=True)
     suy = (w * uc * yc).sum(axis=-1, keepdims=True)
     svy = (w * vc * yc).sum(axis=-1, keepdims=True)
+    with np.errstate(over="ignore", invalid="ignore"):
+        finite = all(np.all(np.isfinite(x)) for x in (sw, ym, suu, svv, suv, suy, svy))
+    if not finite:
+        raise DegenerateFitError("plane not determined: non-finite sums (NaN, or values or weights too large)")
+    if not np.all(spread_ratio(suu, svv, suv) >= SPREAD_MIN):
+        raise DegenerateFitError("plane not determined: sample positions on a line or nearly so")
     det = suu * svv - suv * suv
     b = (svv * suy - suv * svy) / det
     c = (suu * svy - suv * suy) / det
-    return ym + b * uc + c * vc
+    with np.errstate(over="ignore", invalid="ignore"):
+        fitted = ym + b * uc + c * vc
+    if not np.all(np.isfinite(fitted)):
+        raise DegenerateFitError("plane not determined: overflow in the fitted values")
+    return fitted
 
 
 def plane_residual(u, v, z, fit="inverse"):
     """Residual Z - Z_hat (mm). fit: 'inverse' (plane in 1/Z, the protocol's choice), 'z' (plane in Z),
     'refined' (1/Z with one reweighting step by Z_hat^4, i.e. least squares on the depth residual)."""
     z = np.asarray(z, dtype=np.float64)
+    if fit not in ("inverse", "z", "refined"):
+        raise ValueError(f"unknown fit {fit!r}")
+    if not np.all(np.isfinite(z) & (z > 0)):
+        raise ValueError("depth must be finite and positive at every sample")
     if fit == "z":
         return z - affine_fit(u, v, z)
     q = 1.0e6 / z
-    zhat = 1.0e6 / affine_fit(u, v, q)
+    qhat = affine_fit(u, v, q)
     if fit == "refined":
-        weights = (zhat / 1000.0) ** 4
-        zhat = 1.0e6 / affine_fit(u, v, q, weights)
-    elif fit != "inverse":
-        raise ValueError(f"unknown fit {fit!r}")
-    return z - zhat
+        if not np.all(qhat > 0):
+            raise DegenerateFitError("fitted 1/Z not positive")
+        weights = (1.0e6 / qhat / 1000.0) ** 4
+        qhat = affine_fit(u, v, q, weights)
+    if not np.all(qhat > 0):
+        raise DegenerateFitError("fitted 1/Z not positive")
+    return z - 1.0e6 / qhat
 
 
 def m1_from_samples(u, v, z, fit="inverse"):
     """M1 = sqrt(sum r^2 / (n - 3)) over distinct samples (last axis)."""
+    n = np.shape(z)[-1]
+    if n < 4:
+        raise DegenerateFitError(f"at least 4 samples needed, got {n}")
     r = plane_residual(u, v, z, fit)
-    n = r.shape[-1]
     return np.sqrt((r * r).sum(axis=-1) / (n - 3))
 
 
@@ -200,28 +257,57 @@ def m1_pixels(maps, spacing, fit="inverse"):
     r = plane_residual(cols.ravel().astype(float), rows.ravel().astype(float), z, fit)
     n_px = r.shape[-1]
     n_eff = n_px / spacing ** 2
+    if not n_eff > 3:
+        raise DegenerateFitError(f"n_eff = {n_eff} samples, at least 4 needed")
     return np.sqrt((r * r).sum(axis=-1) / n_px * n_eff / (n_eff - 3))
 
 
-def m1_window(win, mask, k, fit="inverse"):
-    """M1 and interquartile range of the residual (mm) of a window of a depth map: valid pixels in mask at stride
-    k, each of the k^2 phases separately (phases with fewer than 4 samples are skipped), median over the phases."""
-    values, iqrs = [], []
+def phase_spread(u, v):
+    """Spread ratio of sample positions u, v (1-D arrays): see spread_ratio."""
+    uc = u - u.mean()
+    vc = v - v.mean()
+    return float(spread_ratio((uc * uc).sum(), (vc * vc).sum(), (uc * vc).sum()))
+
+
+def m1_window(win, mask, k, fit="inverse", min_samples=PHASE_MIN_SAMPLES, min_fraction=PHASE_MIN_FRACTION):
+    """M1 and interquartile range of the residual (mm) of a window of a depth map, with phase diagnostics.
+
+    Valid pixels in mask at stride k, each of the k^2 phases separately. A phase is used if it has at least
+    max(4, min_samples) samples and its plane is determined (affine_fit does not raise DegenerateFitError: spread
+    ratio of the positions at least SPREAD_MIN, fitted 1/Z positive) and its M1 and IQR are finite (no overflow).
+    M1 and IQR are medians over the used phases; both are NaN if fewer than ceil(min_fraction * k^2) phases (at
+    least 1) are used. Depth inside the mask must be in 0 < Z <= 65535 mm, the range of a uint16 map (ValueError
+    otherwise). Returns (m1, iqr,
+    phases_used, smallest spread ratio among the used phases, NaN if none).
+    """
+    needed = max(1, int(math.ceil(min_fraction * k * k)))
+    values, iqrs, spreads = [], [], []
     for a in range(k):
         for b in range(k):
             sub_mask = mask[a::k, b::k]
             rows, cols = np.nonzero(sub_mask)
-            if rows.size < 4:
-                continue
             z = win[a::k, b::k][sub_mask].astype(np.float64)
+            if not np.all(np.isfinite(z) & (z > 0) & (z <= DEPTH_MAX_MM)):
+                raise ValueError(f"depth must be in 0 < Z <= {DEPTH_MAX_MM} mm inside the mask")
+            if rows.size < max(4, min_samples):
+                continue
             u, v = cols * k + b + 0.0, rows * k + a + 0.0
-            r = plane_residual(u, v, z, fit)
-            values.append(float(np.sqrt((r * r).sum() / (r.size - 3))))
-            q1, q3 = np.percentile(r, [25, 75])
+            try:
+                r = plane_residual(u, v, z, fit)
+            except DegenerateFitError:
+                continue
+            with np.errstate(over="ignore", invalid="ignore"):
+                value = float(np.sqrt((r * r).sum() / (r.size - 3)))
+                q1, q3 = np.percentile(r, [25, 75])
+            if not (math.isfinite(value) and math.isfinite(q3 - q1)):
+                continue    # overflow (depth far outside any map): the phase is not used
+            values.append(value)
             iqrs.append(float(q3 - q1))
-    if not values:
-        return float("nan"), float("nan")
-    return float(np.median(values)), float(np.median(iqrs))
+            spreads.append(phase_spread(u, v))
+    spread = min(spreads) if spreads else float("nan")
+    if len(values) < needed:
+        return float("nan"), float("nan"), len(values), spread
+    return float(np.median(values)), float(np.median(iqrs)), len(values), spread
 
 
 # ---------------------------------------------------------------- connected components
@@ -285,7 +371,8 @@ def locate_face_window(depth, column, nominal_mm, spacing, band_mm=BAND_MM):
     area = depth[:, a0:a1]
     valid = area > 0
     out = {"reason": None, "z_ref": float("nan"), "z_head": float("nan"), "n_eff": 0.0, "window": None,
-           "width_mm": float("nan"), "step_mm": float("nan"), "m1_mm": float("nan"), "iqr_mm": float("nan")}
+           "width_mm": float("nan"), "step_mm": float("nan"), "m1_mm": float("nan"), "iqr_mm": float("nan"),
+           "phases_used": 0, "spread_min": float("nan")}
     if not valid.any():
         out["reason"] = "no_component"
         return out
@@ -361,13 +448,21 @@ def locate_face_window(depth, column, nominal_mm, spacing, band_mm=BAND_MM):
             out["reason"] = "two_surfaces"
             return out
     out["n_eff"] = int(wmask.sum()) / spacing ** 2
-    out["m1_mm"], out["iqr_mm"] = m1_window(win, wmask, spacing)
+    out["m1_mm"], out["iqr_mm"], out["phases_used"], out["spread_min"] = m1_window(win, wmask, spacing)
+    if not math.isfinite(out["m1_mm"]):
+        out["reason"] = "too_few_phases"
     return out
 
 
 def decision(result, threshold):
+    """Final decision for one sample threshold. A window is included only if no rule failed, M1 is a finite number
+    and n_eff reaches the threshold; a non-finite or missing M1 (which the rules above already exclude) gives
+    'm1_not_finite'."""
     if result["reason"] is not None:
         return result["reason"]
+    m1 = result.get("m1_mm")
+    if isinstance(m1, bool) or not isinstance(m1, (int, float, np.integer, np.floating)) or not math.isfinite(m1):
+        return "m1_not_finite"
     return "included" if result["n_eff"] >= threshold else "too_few_samples"
 
 
@@ -815,10 +910,92 @@ HEADERS = {
         "m1_all_pixels_4px_exact_mm"],
     "synthetic_window_shift.csv": [
         "distance_m", "z_mm", "shift_down_mm", "m1_rounded_mm", "ratio_to_no_shift"],
+    "synthetic_degenerate_phases.csv": [
+        "group", "case", "k", "phases_total", "phases_used", "spread_ratio_min", "m1_mm", "iqr_mm", "windows",
+        "windows_with_degenerate_phase", "windows_m1_defined", "m1_over_sigma_p2_5", "m1_over_sigma_p50",
+        "m1_over_sigma_p97_5"],
     "synthetic_m1_spacing.csv": [
         "distance_m", "z_mm", "surface", "noise_sd_mm", "configuration", "samples_per_phase_median", "m1_median_mm",
         "m1_p2_5_mm", "m1_p97_5_mm", "ratio_to_2px_native"],
 }
+
+
+THIN_WINDOW_PX = (80, 64)     # rows, columns: a window of about 2 m (63 x 78 px)
+THIN_CASES = ((2, 1), (2, 2), (2, 3), (4, 1), (4, 8), (4, 12), (4, 15))   # (k, phases thinned)
+THIN_SAMPLES = (4, 50)
+REPLICATES_THIN = 200
+
+
+def supervisor_mask(k, size=128):
+    """Mask of the regression case: phase (0, 0) keeps only row 0, so its samples lie on one line."""
+    mask = np.ones((size, size), dtype=bool)
+    mask[::k, ::k] = False
+    mask[0, ::k] = True
+    return mask
+
+
+def degenerate_phase_table():
+    """Phase rule shown on hand-made windows and a simulation (PROTOCOL_ADDENDUM.md, point 3)."""
+    rows = []
+
+    def single(group, case, k, win, mask):
+        m1, iqr, used, spread = m1_window(win, mask, k)
+        rows.append([group, case, str(k), str(k * k), str(used), fmt(spread, 6) if math.isfinite(spread) else "",
+                     fmt(m1, 3) if math.isfinite(m1) else "", fmt(iqr, 3) if math.isfinite(iqr) else "",
+                     "", "", "", "", "", ""])
+
+    # The supervisor's case: the phase on row 0 has 64 samples on a line at k = 2 (not used: spread ratio 0) and 32
+    # at k = 4 (not used: fewer than 50); on 256 x 256 at k = 4 it has 64 samples and the spread ratio decides.
+    for size, k, why in ((128, 2, "64 samples on a line, spread ratio 0"), (128, 4, "32 samples, fewer than 50"),
+                         (256, 4, "64 samples on a line, spread ratio 0")):
+        single("regression", f"constant 1000 mm, {size} x {size}, phase (0, 0) on row 0 only ({why})", k,
+               np.full((size, size), 1000.0), supervisor_mask(k, size))
+    # Edge of the spread criterion: R x C samples at stride 1 have spread ratio (R^2 - 1) / (C^2 - 1); with R = 2,
+    # C = 54 gives 3 / 2915 = 0.001029 (used) and C = 55 gives 3 / 3024 = 0.000992 (not used).
+    for cols in (54, 55):
+        ii, jj = np.meshgrid(np.arange(2), np.arange(cols), indexing="ij")
+        win = 1000.0 + ((ii + jj) % 2)
+        single("spread edge", f"2 x {cols} samples, stride 1", 1, win, np.ones((2, cols), bool))
+    e_index = [i for i, e in enumerate(EXCLUSION_SCENES) if e[0] == "too_few_samples"][0]
+    for d_index, (d_m, nominal, z0) in enumerate(DISTANCES):
+        gen = generator(2, e_index, d_index)
+        depth, _, _ = make_region_scene("bona fide", z0, 960.0, 300.0, 0.0, gen, variant="too_few_samples")
+        res = locate_face_window(depth, 1, nominal, 2, BAND_MM)
+        rows.append(["strip", f"valid samples in a strip at {d_m} m (exclusion scene)", "2", "4",
+                     str(res["phases_used"]), fmt(res["spread_min"], 6), fmt(res["m1_mm"], 3),
+                     fmt(res["iqr_mm"], 3), "", "", "", "", "", ""])
+    h, w = THIN_WINDOW_PX
+    for c_index, (k, thinned) in enumerate(THIN_CASES):
+        for m in THIN_SAMPLES:
+            for rule, (min_samples, min_fraction) in (("rule", (PHASE_MIN_SAMPLES, PHASE_MIN_FRACTION)),
+                                                      ("no minimum", (4, 0.0))):
+                gen = generator(9, c_index, m)
+                values, degenerate = [], 0
+                for _ in range(REPLICATES_THIN):
+                    win = 1000.0 + normal(gen, (h, w))
+                    mask = np.ones((h, w), bool)
+                    for index in range(thinned):
+                        a, b = divmod(index, k)
+                        sub = mask[a::k, b::k]
+                        keep = np.zeros(sub.size, bool)
+                        keep[np.argsort(uniform(gen, (sub.size,)), kind="stable")[:m]] = True
+                        mask[a::k, b::k] = keep.reshape(sub.shape)
+                    spreads = []
+                    for index in range(thinned):
+                        a, b = divmod(index, k)
+                        rr, cc = np.nonzero(mask[a::k, b::k])
+                        spreads.append(phase_spread(cc * k + b + 0.0, rr * k + a + 0.0))
+                    degenerate += min(spreads) < SPREAD_MIN if spreads else 0
+                    m1 = m1_window(win, mask, k, "inverse", min_samples, min_fraction)[0]
+                    if math.isfinite(m1):
+                        values.append(m1)
+                cells = ["", "", ""]
+                if values:
+                    cells = [fmt(x, 3) for x in np.percentile(values, [2.5, 50, 97.5])]
+                rows.append(["thin phases", f"{thinned} of {k * k} phases with {m} samples, {rule}", str(k),
+                             str(k * k), "", "", "", "", str(REPLICATES_THIN), str(degenerate), str(len(values)),
+                             *cells])
+    return rows
 
 
 def build_tables():
@@ -831,6 +1008,7 @@ def build_tables():
         "synthetic_plane_fit.csv": plane_fit_table(),
         "synthetic_window_shift.csv": window_shift_table(),
         "synthetic_m1_spacing.csv": m1_spacing_table(),
+        "synthetic_degenerate_phases.csv": degenerate_phase_table(),
     }
 
 
