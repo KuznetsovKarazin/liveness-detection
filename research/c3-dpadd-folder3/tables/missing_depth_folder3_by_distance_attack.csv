@@ -1,0 +1,10 @@
+distance_code,distance_m,attack_code,presentation,pairs,mean_zero_pct,median_zero_pct,min_zero_pct,max_zero_pct
+a,1,a,bona fide,27,0.9539,0.8559,0.1252,1.9841
+a,1,b,printed photo,27,1.4203,1.3611,0.4634,2.5253
+a,1,c,cut photo with eye holes,27,1.1783,1.2162,0.2153,2.4221
+b,1.5,a,bona fide,27,1.0774,0.838,0.1071,3.1691
+b,1.5,b,printed photo,27,1.1759,0.9062,0.3092,2.5761
+b,1.5,c,cut photo with eye holes,27,1.0978,0.7923,0.1275,3.0133
+c,2,a,bona fide,27,1.4421,1.4007,0.103,3.9719
+c,2,b,printed photo,27,1.363,1.2075,0.1527,3.0977
+c,2,c,cut photo with eye holes,27,1.3561,1.282,0.1476,2.9721
