@@ -315,9 +315,38 @@ epochs = 20
 early_stopping_patience = 10
 ```
 
+## Publications
+
+- **Cross-dataset evaluation.** Kuznetsov et al. [Deep learning models for robust facial liveness detection](https://doi.org/10.1007/s11042-026-21445-w). *Multimedia Tools and Applications* (2026).
+- **Residual models and skip connections.** Nurpeisova et al. [Deep Residual Learning for Face Anti-Spoofing: A Mathematical Framework for Optimized Skip Connections](https://doi.org/10.3390/technologies13090413). *Technologies* (2025).
+
+### Related research
+
+- **Original architecture.** Kuznetsov et al. [AttackNet: Enhancing biometric security via tailored convolutional neural network architectures for liveness detection](https://doi.org/10.1016/j.cose.2024.103828). *Computers & Security* (2024).
+
 ## 📝 Citation
 
-If you use this code in your research, please cite:
+<details>
+<summary>Cite the residual learning article (BibTeX)</summary>
+
+```bibtex
+@article{nurpeisova2025residual,
+  author  = {Nurpeisova, Ardak and Shaushenova, Anargul and Kuznetsov, Oleksandr and
+             Ispussinov, Aidar and Mutalova, Zhazira and Kassymova, Akmaral},
+  title   = {{Deep Residual Learning for Face Anti-Spoofing: A Mathematical Framework for
+             Optimized Skip Connections}},
+  journal = {Technologies},
+  year    = {2025},
+  volume  = {13},
+  number  = {9},
+  pages   = {413},
+  doi     = {10.3390/technologies13090413}
+}
+```
+
+</details>
+
+For the cross-dataset study, cite the following article.
 
 ```bibtex
 @article{Kuznetsov_Frontoni_Romeo_Rosati_Maranesi_Muscatello_2026, 
